@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>robot_navigation</name><version>0.1.0</version>
+  <description>ROSWork current real-robot robot_navigation package.</description>
+  <maintainer email="maintainer@example.invalid">ROSWork maintainer</maintainer>
+  <license>TODO</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>tf</depend>
+  <depend>rosgraph</depend>
+  <depend>actionlib_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>chassis_bringup</depend>
+  <depend>map_server</depend>
+  <depend>amcl</depend>
+  <depend>gmapping</depend>
+  <depend>move_base</depend>
+  <depend>global_planner</depend>
+  <depend>dwa_local_planner</depend>
+  <depend>clear_costmap_recovery</depend>
+  <depend>move_base_msgs</depend>
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>manager_pkg</exec_depend>
+</package>

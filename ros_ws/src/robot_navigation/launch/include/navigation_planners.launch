@@ -1,0 +1,43 @@
+<launch>
+  <group><remap from="cmd_vel" to="/navigation/raw_cmd_vel"/>
+    <!-- Supervisor submits an explicit MoveBaseActionGoal on /move_base/goal.
+         /navigation/validated_goal remains audit-only: feeding it to the
+         simple-goal adapter would create a second action with an empty ID. -->
+    <remap from="move_base_simple/goal" to="/navigation/unused_simple_goal"/>
+    <include file="$(find robot_navigation)/launch/include/move_base.launch"/>
+  </group>
+  <param name="/move_base/local_costmap/global_frame" value="odom"/>
+  <param name="/move_base/local_costmap/transform_tolerance" value="1.0"/>
+  <param name="/move_base/DWAPlannerROS/global_frame_id" value="odom"/>
+  <param name="/move_base/controller_frequency" value="10.0"/>
+  <param name="/move_base/DWAPlannerROS/max_vel_x" value="0.20"/>
+  <param name="/move_base/DWAPlannerROS/min_vel_x" value="0.0"/>
+  <param name="/move_base/DWAPlannerROS/max_vel_trans" value="0.20"/>
+  <param name="/move_base/DWAPlannerROS/min_vel_trans" value="0.015"/>
+  <param name="/move_base/DWAPlannerROS/trans_stopped_vel" value="0.005"/>
+  <param name="/move_base/DWAPlannerROS/max_vel_theta" value="1.0"/>
+  <!-- Retain the reviewed A+B pure-rotation minimum above the
+       v9 1..60 counts/s band. Translating turns can still enter that band. -->
+  <param name="/move_base/DWAPlannerROS/min_vel_theta" value="0.13"/>
+  <param name="/move_base/DWAPlannerROS/theta_stopped_vel" value="0.02"/>
+  <!-- At 10Hz these limits must reach the minimum sampled speeds from rest. -->
+  <param name="/move_base/DWAPlannerROS/acc_lim_x" value="0.20"/>
+  <param name="/move_base/DWAPlannerROS/acc_lim_theta" value="1.5"/>
+  <param name="/move_base/DWAPlannerROS/twirling_scale" value="1.0"/>
+  <param name="/move_base/DWAPlannerROS/sim_time" value="1.8"/>
+  <param name="/move_base/DWAPlannerROS/vx_samples" value="6"/>
+  <param name="/move_base/DWAPlannerROS/vth_samples" value="20"/>
+  <param name="/move_base/DWAPlannerROS/forward_point_distance" value="0.10"/>
+  <param name="/move_base/DWAPlannerROS/xy_goal_tolerance" value="0.15"/>
+  <param name="/move_base/DWAPlannerROS/yaw_goal_tolerance" value="0.35"/>
+  <param name="/move_base/DWAPlannerROS/latch_xy_goal_tolerance" value="true"/>
+  <param name="/move_base/oscillation_timeout" value="40.0"/>
+  <param name="/move_base/oscillation_distance" value="0.01"/>
+  <param name="/move_base/recovery_behavior_enabled" value="true"/>
+  <param name="/move_base/clearing_rotation_allowed" value="false"/>
+  <param name="/move_base/controller_patience" value="4.0"/>
+  <rosparam param="/move_base/recovery_behaviors">
+    - {name: clear_dynamic_costmap, type: clear_costmap_recovery/ClearCostmapRecovery}
+  </rosparam>
+  <param name="/move_base/clear_dynamic_costmap/reset_distance" value="0.50"/>
+</launch>

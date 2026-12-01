@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(manager_msgs)
+find_package(catkin REQUIRED COMPONENTS message_generation std_msgs nav_msgs)
+add_service_files(FILES DeleteMap.srv ListMaps.srv LoadMap.srv SaveMap.srv StartMapping.srv StopMapping.srv)
+generate_messages(DEPENDENCIES std_msgs nav_msgs)
+catkin_package(CATKIN_DEPENDS message_runtime std_msgs nav_msgs)

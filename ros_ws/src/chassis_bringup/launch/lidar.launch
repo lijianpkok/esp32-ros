@@ -1,0 +1,12 @@
+<launch>
+  <arg name="host" default=""/>
+  <arg name="connection_config" default="$(find chassis_bringup)/config/connection.yaml"/>
+  <arg name="port" default=""/>
+  <node pkg="chassis_driver" type="lidar_bridge_node.py" name="lidar_bridge" output="screen" required="true">
+    <rosparam command="load" file="$(arg connection_config)"/>
+    <param if="$(eval arg('host') != '')" name="host" value="$(arg host)"/>
+    <param if="$(eval arg('port') != '')" name="port" value="$(arg port)"/>
+    <param name="frame_id" value="laser_link"/>
+    <param name="topic" value="scan"/>
+  </node>
+</launch>

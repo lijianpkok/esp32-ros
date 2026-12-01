@@ -1,0 +1,4 @@
+<launch>
+  <arg name="output"/>
+  <node pkg="map_server" type="map_saver" name="map_saver" args="-f $(arg output)"/>
+</launch>

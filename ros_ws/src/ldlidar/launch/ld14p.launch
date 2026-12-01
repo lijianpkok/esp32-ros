@@ -1,0 +1,16 @@
+<launch>
+  <arg name="port_name"/>
+  <arg name="frame_id" default="laser_link"/>
+  <arg name="topic_name" default="scan"/>
+  <arg name="data_timeout_ms" default="3000"/>
+  <node pkg="ldlidar" type="ldlidar" name="ld14p" output="screen" required="true">
+    <param name="product_name" value="LDLiDAR_LD14P"/>
+    <param name="port_name" value="$(arg port_name)"/>
+    <param name="frame_id" value="$(arg frame_id)"/>
+    <param name="topic_name" value="$(arg topic_name)"/>
+    <param name="data_timeout_ms" value="$(arg data_timeout_ms)"/>
+    <param name="laser_scan_dir" value="true"/>
+    <param name="flag_parted" value="false"/>
+    <param name="enable_angle_crop_func" value="false"/>
+  </node>
+</launch>

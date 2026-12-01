@@ -1,0 +1,22 @@
+<launch>
+  <!-- Compatibility arguments retained for the original course launch wrappers. -->
+  <arg name="planner" default="dwa"/>
+  <arg name="simulation" default="false"/>
+  <arg name="use_dijkstra" default="true"/>
+  <rosparam file="$(find robot_navigation)/config/move_base_params.yaml"
+            command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/config/base_global_planner_param.yaml"
+            command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/config/dwa_local_planner_params.yaml"
+            command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/config/costmap_common_params.yaml"
+            command="load" ns="move_base/global_costmap"/>
+  <rosparam file="$(find robot_navigation)/config/costmap_common_params.yaml"
+            command="load" ns="move_base/local_costmap"/>
+  <rosparam file="$(find robot_navigation)/config/global_costmap_params.yaml"
+            command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/config/local_costmap_params.yaml"
+            command="load" ns="move_base"/>
+  <node pkg="move_base" type="move_base" name="move_base"
+        output="screen" clear_params="false"/>
+</launch>

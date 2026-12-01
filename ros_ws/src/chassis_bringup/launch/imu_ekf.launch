@@ -1,0 +1,13 @@
+<launch>
+  <arg name="host" default=""/>
+  <arg name="connection_config" default="$(find chassis_bringup)/config/connection.yaml"/>
+  <node pkg="chassis_driver" type="bmi270_node.py" name="bmi270_tcp" output="screen" required="true">
+    <rosparam command="load" file="$(arg connection_config)"/>
+    <param if="$(eval arg('host') != '')" name="host" value="$(arg host)"/>
+    <param name="frame_id" value="imu_link"/>
+    <param name="topic" value="/imu/imu_raw"/>
+  </node>
+  <node pkg="robot_localization" type="ekf_localization_node" name="ekf" output="screen" required="true">
+    <rosparam command="load" file="$(find chassis_bringup)/config/ekf.yaml"/>
+  </node>
+</launch>

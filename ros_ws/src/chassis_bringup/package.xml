@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>chassis_bringup</name><version>0.1.0</version>
+  <description>ROSWork current real-robot chassis_bringup package.</description>
+  <maintainer email="maintainer@example.invalid">ROSWork maintainer</maintainer>
+  <license>TODO</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>chassis_driver</depend>
+  <depend>robot_description</depend>
+  <depend>robot_localization</depend>
+</package>
