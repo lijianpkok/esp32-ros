@@ -1,0 +1,358 @@
+{
+  "repository": "https://github.com/ros-planning/navigation",
+  "release": "1.17.3",
+  "commit": "f13af47ee2bca6c3bf99db2965e46e55303f6e66",
+  "archive_sha256": "bf4f715e60c78fe1f61407087cb6aba1105e471f4dc3379b29db1c145b26499b",
+  "files": [
+    {
+      "file": "blp_plugin.xml",
+      "upstream_sha256": "1a2dc6033581c569d6fc2559c16e6e5356b51f41b1ab8261443512b7de5b4fd1",
+      "working_sha256": "1a2dc6033581c569d6fc2559c16e6e5356b51f41b1ab8261443512b7de5b4fd1"
+    },
+    {
+      "file": "cfg\\BaseLocalPlanner.cfg",
+      "upstream_sha256": "5fffa93cfc657244785b43200ae1190bcf843a4e7fa8b439084758fe9f839a3b",
+      "working_sha256": "5fffa93cfc657244785b43200ae1190bcf843a4e7fa8b439084758fe9f839a3b"
+    },
+    {
+      "file": "cfg\\LocalPlannerLimits.cfg",
+      "upstream_sha256": "9242a328a345692dc25845c9bc20cc04f43aa6179d9e09c30aa429e334b98a39",
+      "working_sha256": "9242a328a345692dc25845c9bc20cc04f43aa6179d9e09c30aa429e334b98a39"
+    },
+    {
+      "file": "CHANGELOG.rst",
+      "upstream_sha256": "d7e696d0cfbb8c4115f383b69cb65ab82ab0115e1baa795e9dcaea9a6d8a410a",
+      "working_sha256": "d7e696d0cfbb8c4115f383b69cb65ab82ab0115e1baa795e9dcaea9a6d8a410a"
+    },
+    {
+      "file": "CMakeLists.txt",
+      "upstream_sha256": "9c2f7756ce06f19bdf27c7586c1d6017b4fe47dbb02466e1990480e4f362f333",
+      "working_sha256": "9c2f7756ce06f19bdf27c7586c1d6017b4fe47dbb02466e1990480e4f362f333"
+    },
+    {
+      "file": "include\\base_local_planner\\costmap_model.h",
+      "upstream_sha256": "a2eb31771aae66c13279d496d3f5aeb4f3cdec35dff9813991b9e3d7326bf28d",
+      "working_sha256": "a2eb31771aae66c13279d496d3f5aeb4f3cdec35dff9813991b9e3d7326bf28d"
+    },
+    {
+      "file": "include\\base_local_planner\\footprint_helper.h",
+      "upstream_sha256": "db7f590bff781fa9415e9d7b97923a249e608763cf25b8ca605493497a26d0f6",
+      "working_sha256": "db7f590bff781fa9415e9d7b97923a249e608763cf25b8ca605493497a26d0f6"
+    },
+    {
+      "file": "include\\base_local_planner\\goal_functions.h",
+      "upstream_sha256": "90ac3b59e97d827d58101f4fa6f1d85e2784c0ee97a2729837e9725adff22ef4",
+      "working_sha256": "90ac3b59e97d827d58101f4fa6f1d85e2784c0ee97a2729837e9725adff22ef4"
+    },
+    {
+      "file": "include\\base_local_planner\\latched_stop_rotate_controller.h",
+      "upstream_sha256": "734cb5d14c2e209ab78429f5d79ec029c816f0360fca8936b96901b0c745eb95",
+      "working_sha256": "734cb5d14c2e209ab78429f5d79ec029c816f0360fca8936b96901b0c745eb95"
+    },
+    {
+      "file": "include\\base_local_planner\\line_iterator.h",
+      "upstream_sha256": "609304f8030f3e81c298c339e264c89c605408289d2c8adb2663a619d57900c6",
+      "working_sha256": "609304f8030f3e81c298c339e264c89c605408289d2c8adb2663a619d57900c6"
+    },
+    {
+      "file": "include\\base_local_planner\\local_planner_limits.h",
+      "upstream_sha256": "8a4b620e81ec4c2437c621de4fcfdb8066b6f71b9c25d3e5a3a6130a561a441f",
+      "working_sha256": "8a4b620e81ec4c2437c621de4fcfdb8066b6f71b9c25d3e5a3a6130a561a441f"
+    },
+    {
+      "file": "include\\base_local_planner\\local_planner_util.h",
+      "upstream_sha256": "85c6c236065cf6f3b31001d7ab2bb8513a5c8d236d1c3f59630891acdb12ac5b",
+      "working_sha256": "85c6c236065cf6f3b31001d7ab2bb8513a5c8d236d1c3f59630891acdb12ac5b"
+    },
+    {
+      "file": "include\\base_local_planner\\map_cell.h",
+      "upstream_sha256": "6608493dd77860c39c7cd9fac4df8a37e7985dbb7ee86bdf5769cd6eef963432",
+      "working_sha256": "6608493dd77860c39c7cd9fac4df8a37e7985dbb7ee86bdf5769cd6eef963432"
+    },
+    {
+      "file": "include\\base_local_planner\\map_grid.h",
+      "upstream_sha256": "e58aa2e87b6fc7542238d328dccd4f9a6542b2e32fd98f0defcb13d188e2ee51",
+      "working_sha256": "e58aa2e87b6fc7542238d328dccd4f9a6542b2e32fd98f0defcb13d188e2ee51"
+    },
+    {
+      "file": "include\\base_local_planner\\map_grid_cost_function.h",
+      "upstream_sha256": "22b48dbcdc9eb6c2b9987147413bed51f45ebdb3ea716f620052e6ed911cf94f",
+      "working_sha256": "22b48dbcdc9eb6c2b9987147413bed51f45ebdb3ea716f620052e6ed911cf94f"
+    },
+    {
+      "file": "include\\base_local_planner\\map_grid_visualizer.h",
+      "upstream_sha256": "83acb6e65626ca97ad09ac50c05ac955dcac2636c4385a1cd28cc84b418fd1b6",
+      "working_sha256": "83acb6e65626ca97ad09ac50c05ac955dcac2636c4385a1cd28cc84b418fd1b6"
+    },
+    {
+      "file": "include\\base_local_planner\\obstacle_cost_function.h",
+      "upstream_sha256": "26c46a31e5fc501b6f4a575a5d9646292010091f0e0a61e015dc23cd1f5c5ce5",
+      "working_sha256": "26c46a31e5fc501b6f4a575a5d9646292010091f0e0a61e015dc23cd1f5c5ce5"
+    },
+    {
+      "file": "include\\base_local_planner\\odometry_helper_ros.h",
+      "upstream_sha256": "7f2770537f813356f953efd2fb02b2adaed2fd5927338b85ce7eb77acb257916",
+      "working_sha256": "7f2770537f813356f953efd2fb02b2adaed2fd5927338b85ce7eb77acb257916"
+    },
+    {
+      "file": "include\\base_local_planner\\oscillation_cost_function.h",
+      "upstream_sha256": "f295547382958a381512d8ce4cf7f18534cec9b68b4d826c2715e335acc375d5",
+      "working_sha256": "f295547382958a381512d8ce4cf7f18534cec9b68b4d826c2715e335acc375d5"
+    },
+    {
+      "file": "include\\base_local_planner\\planar_laser_scan.h",
+      "upstream_sha256": "ec3d8c553ad2feea6ae318d5fa96f6b6eeb67e506210e7d626f5a80caf7b552f",
+      "working_sha256": "ec3d8c553ad2feea6ae318d5fa96f6b6eeb67e506210e7d626f5a80caf7b552f"
+    },
+    {
+      "file": "include\\base_local_planner\\point_grid.h",
+      "upstream_sha256": "0f1c1b469f411c52c36e628952eeed3a7b03e799818defa0c85a067550040046",
+      "working_sha256": "0f1c1b469f411c52c36e628952eeed3a7b03e799818defa0c85a067550040046"
+    },
+    {
+      "file": "include\\base_local_planner\\prefer_forward_cost_function.h",
+      "upstream_sha256": "96a8479ffc5d0acbf7cf4149e327fd4efd72cdc4deb32f298bb869f156578e0d",
+      "working_sha256": "96a8479ffc5d0acbf7cf4149e327fd4efd72cdc4deb32f298bb869f156578e0d"
+    },
+    {
+      "file": "include\\base_local_planner\\simple_scored_sampling_planner.h",
+      "upstream_sha256": "50db42e8328ef2c48d2fbea679cf0c43cd998a2682e0717b4ef4d9cc8574fd2f",
+      "working_sha256": "50db42e8328ef2c48d2fbea679cf0c43cd998a2682e0717b4ef4d9cc8574fd2f"
+    },
+    {
+      "file": "include\\base_local_planner\\simple_trajectory_generator.h",
+      "upstream_sha256": "73fa3282f4f913316bb86717c2b820b31dd4279fda6ffe85654888b5a73346be",
+      "working_sha256": "73fa3282f4f913316bb86717c2b820b31dd4279fda6ffe85654888b5a73346be"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory.h",
+      "upstream_sha256": "cd14a154df4458b180440ffab40eaf9f1be66bac3b449b9c4837ed09ed5986d0",
+      "working_sha256": "cd14a154df4458b180440ffab40eaf9f1be66bac3b449b9c4837ed09ed5986d0"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory_cost_function.h",
+      "upstream_sha256": "84bc35777d51c60009bf27b96ed27f9da4049d21929fe8dc8fc5c056ecd004fb",
+      "working_sha256": "84bc35777d51c60009bf27b96ed27f9da4049d21929fe8dc8fc5c056ecd004fb"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory_inc.h",
+      "upstream_sha256": "d02a9d291285eefe114f85b7f2ee6f682b86ddf80429b2f21a329166a85f13ed",
+      "working_sha256": "d02a9d291285eefe114f85b7f2ee6f682b86ddf80429b2f21a329166a85f13ed"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory_planner.h",
+      "upstream_sha256": "bc8343de934ab2c0a234c5ca77d3f31a50b64fecf4aca48d6c9c78cf23524d25",
+      "working_sha256": "bc8343de934ab2c0a234c5ca77d3f31a50b64fecf4aca48d6c9c78cf23524d25"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory_planner_ros.h",
+      "upstream_sha256": "c6b94b54de0b3085e7bd3fcc2865bedbe203a3558617eb904c6e5670e0fbf9f9",
+      "working_sha256": "c6b94b54de0b3085e7bd3fcc2865bedbe203a3558617eb904c6e5670e0fbf9f9"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory_sample_generator.h",
+      "upstream_sha256": "d218a2784e0d5ee49d8479620585ff3f4fb31c3b63b5c73c2e853af0f7b859e6",
+      "working_sha256": "d218a2784e0d5ee49d8479620585ff3f4fb31c3b63b5c73c2e853af0f7b859e6"
+    },
+    {
+      "file": "include\\base_local_planner\\trajectory_search.h",
+      "upstream_sha256": "517d600cc83083dbfbfb0fc436eaef635e4babe9e4c41676d50d179c889199d2",
+      "working_sha256": "517d600cc83083dbfbfb0fc436eaef635e4babe9e4c41676d50d179c889199d2"
+    },
+    {
+      "file": "include\\base_local_planner\\twirling_cost_function.h",
+      "upstream_sha256": "2cec37462c90385a0c65f4584a21967a51cfa7963c0c1cd0c46682201301d026",
+      "working_sha256": "2cec37462c90385a0c65f4584a21967a51cfa7963c0c1cd0c46682201301d026"
+    },
+    {
+      "file": "include\\base_local_planner\\velocity_iterator.h",
+      "upstream_sha256": "16647ead518b442abdb382a0424c6fec3f3ce938bacc5af81a17f7427549b9aa",
+      "working_sha256": "dc20643e76b72a0e71b91e9dbf0f40c55367f7b5f227f4113d564cd50593c7a5"
+    },
+    {
+      "file": "include\\base_local_planner\\voxel_grid_model.h",
+      "upstream_sha256": "54a105f29d0f71aaecb47602c8446912170db2d0ab627df586c19f4fa9a01eca",
+      "working_sha256": "54a105f29d0f71aaecb47602c8446912170db2d0ab627df586c19f4fa9a01eca"
+    },
+    {
+      "file": "include\\base_local_planner\\world_model.h",
+      "upstream_sha256": "9c76e45ce181cbd018d53ece4a552f067bf9a108a02466356cb4e458a77edba3",
+      "working_sha256": "9c76e45ce181cbd018d53ece4a552f067bf9a108a02466356cb4e458a77edba3"
+    },
+    {
+      "file": "msg\\Position2DInt.msg",
+      "upstream_sha256": "f13ae5ad19da73e11f62190a7d9b4e80ccf030dc095e024130d9a62fb3b32a2e",
+      "working_sha256": "f13ae5ad19da73e11f62190a7d9b4e80ccf030dc095e024130d9a62fb3b32a2e"
+    },
+    {
+      "file": "package.xml",
+      "upstream_sha256": "88cf92b0aa7c8e5ce08c5fe8ebd218a8e0889bfbd17a446de3b293f7ec77f2fb",
+      "working_sha256": "88cf92b0aa7c8e5ce08c5fe8ebd218a8e0889bfbd17a446de3b293f7ec77f2fb"
+    },
+    {
+      "file": "setup.py",
+      "upstream_sha256": "23909d50d5bd745c8f000d49ffd4dbcec19c07d69287bef26ad9d63145b38060",
+      "working_sha256": "23909d50d5bd745c8f000d49ffd4dbcec19c07d69287bef26ad9d63145b38060"
+    },
+    {
+      "file": "src\\costmap_model.cpp",
+      "upstream_sha256": "afd5e27d9d4d6e6373eef6f8af6169916c38f580fb37b11910e130d5b3c20de8",
+      "working_sha256": "afd5e27d9d4d6e6373eef6f8af6169916c38f580fb37b11910e130d5b3c20de8"
+    },
+    {
+      "file": "src\\footprint_helper.cpp",
+      "upstream_sha256": "ab55a35c356cf49959178720cbbe6ae14e41485934ee4a4e39a3517587ba4783",
+      "working_sha256": "ab55a35c356cf49959178720cbbe6ae14e41485934ee4a4e39a3517587ba4783"
+    },
+    {
+      "file": "src\\goal_functions.cpp",
+      "upstream_sha256": "f5a70494941609acb048611c41991b1c205b2bfdb4200091d1c974169b3e95a8",
+      "working_sha256": "f5a70494941609acb048611c41991b1c205b2bfdb4200091d1c974169b3e95a8"
+    },
+    {
+      "file": "src\\latched_stop_rotate_controller.cpp",
+      "upstream_sha256": "40be0483fe6d6cf456c05d27a1428c15380cef5099205f7f85154ab140179ab7",
+      "working_sha256": "40be0483fe6d6cf456c05d27a1428c15380cef5099205f7f85154ab140179ab7"
+    },
+    {
+      "file": "src\\local_planner_limits\\.gitignore",
+      "upstream_sha256": "094c25031dcfe5c288666671bc2012866293b3797ea53c796af798bda4c32f01",
+      "working_sha256": "094c25031dcfe5c288666671bc2012866293b3797ea53c796af798bda4c32f01"
+    },
+    {
+      "file": "src\\local_planner_limits\\__init__.py",
+      "upstream_sha256": "75ecf8fff826e3c7b167edd4892c0c082563adbb95095dcba53c1b8d5afe5be3",
+      "working_sha256": "75ecf8fff826e3c7b167edd4892c0c082563adbb95095dcba53c1b8d5afe5be3"
+    },
+    {
+      "file": "src\\local_planner_util.cpp",
+      "upstream_sha256": "c4f969d0a2550cb08f2067a4695854b937b4b26674680a9c84d288a49a62315f",
+      "working_sha256": "c4f969d0a2550cb08f2067a4695854b937b4b26674680a9c84d288a49a62315f"
+    },
+    {
+      "file": "src\\map_cell.cpp",
+      "upstream_sha256": "444df4713ab71b15c9c3e614bed00cf69b949338b60a6842561b9e27c2b2db2e",
+      "working_sha256": "444df4713ab71b15c9c3e614bed00cf69b949338b60a6842561b9e27c2b2db2e"
+    },
+    {
+      "file": "src\\map_grid.cpp",
+      "upstream_sha256": "66aa7fddc694940abaffa9a44bf6e56cbfcd45997d3db9ff5a6e9adbd72f8c33",
+      "working_sha256": "66aa7fddc694940abaffa9a44bf6e56cbfcd45997d3db9ff5a6e9adbd72f8c33"
+    },
+    {
+      "file": "src\\map_grid_cost_function.cpp",
+      "upstream_sha256": "66f8544e33412164c76166250f8c2ea8fac9e5c1d7856135019f83c43e5589dc",
+      "working_sha256": "66f8544e33412164c76166250f8c2ea8fac9e5c1d7856135019f83c43e5589dc"
+    },
+    {
+      "file": "src\\map_grid_visualizer.cpp",
+      "upstream_sha256": "52af82c2b8af49d164c88c4b3f3cbb69d76caf4f9b6f2b02dffda9247630cced",
+      "working_sha256": "52af82c2b8af49d164c88c4b3f3cbb69d76caf4f9b6f2b02dffda9247630cced"
+    },
+    {
+      "file": "src\\obstacle_cost_function.cpp",
+      "upstream_sha256": "9410461d0348e0f7eafdd27e214006e4da7eddbe5d3e1a523d4dcae2ed7c80b9",
+      "working_sha256": "9410461d0348e0f7eafdd27e214006e4da7eddbe5d3e1a523d4dcae2ed7c80b9"
+    },
+    {
+      "file": "src\\odometry_helper_ros.cpp",
+      "upstream_sha256": "857613213fc9be73e63b240cb9678b5584db377d02c402d91f64172b107b8577",
+      "working_sha256": "857613213fc9be73e63b240cb9678b5584db377d02c402d91f64172b107b8577"
+    },
+    {
+      "file": "src\\oscillation_cost_function.cpp",
+      "upstream_sha256": "3bc1d154b203b75cdaae36426bd80559cc40e8358fd0b8e4e8119b1eabdc4c41",
+      "working_sha256": "3bc1d154b203b75cdaae36426bd80559cc40e8358fd0b8e4e8119b1eabdc4c41"
+    },
+    {
+      "file": "src\\point_grid.cpp",
+      "upstream_sha256": "a29afd0b26bf8b43eb7e3955e2717d9dd97fa697268a97d205c517060b38ec18",
+      "working_sha256": "a29afd0b26bf8b43eb7e3955e2717d9dd97fa697268a97d205c517060b38ec18"
+    },
+    {
+      "file": "src\\point_grid_node.cpp",
+      "upstream_sha256": "4da3b780ab90e44710be1df914ca58324ebd21b8ca688d3b58f3c6e975ffadbc",
+      "working_sha256": "4da3b780ab90e44710be1df914ca58324ebd21b8ca688d3b58f3c6e975ffadbc"
+    },
+    {
+      "file": "src\\prefer_forward_cost_function.cpp",
+      "upstream_sha256": "b745681afb008cd776b880079f97d98af98d7e5a7a04a0a1a410d547ac0ad308",
+      "working_sha256": "b745681afb008cd776b880079f97d98af98d7e5a7a04a0a1a410d547ac0ad308"
+    },
+    {
+      "file": "src\\simple_scored_sampling_planner.cpp",
+      "upstream_sha256": "c4e229d80ce5970222dc1700f94fe2edf2b8c5bbf75c639693fa8d14c9f9c8e2",
+      "working_sha256": "c4e229d80ce5970222dc1700f94fe2edf2b8c5bbf75c639693fa8d14c9f9c8e2"
+    },
+    {
+      "file": "src\\simple_trajectory_generator.cpp",
+      "upstream_sha256": "584e776487561956f6fb678c034d9c4f9dc5799452943e1bcd79bf1b8d080860",
+      "working_sha256": "584e776487561956f6fb678c034d9c4f9dc5799452943e1bcd79bf1b8d080860"
+    },
+    {
+      "file": "src\\trajectory.cpp",
+      "upstream_sha256": "d144c9e84ae571e143d6591c753906df5d8c7546b96aeb1a70936ceb0ef127e3",
+      "working_sha256": "d144c9e84ae571e143d6591c753906df5d8c7546b96aeb1a70936ceb0ef127e3"
+    },
+    {
+      "file": "src\\trajectory_planner.cpp",
+      "upstream_sha256": "4b9aabd688bee76f1453c8e39bc6e172d7793722884118defdaaeae68934964e",
+      "working_sha256": "4b9aabd688bee76f1453c8e39bc6e172d7793722884118defdaaeae68934964e"
+    },
+    {
+      "file": "src\\trajectory_planner_ros.cpp",
+      "upstream_sha256": "7f374f7c7f370c9d086a1637aaee85e838182bfa4ffcde2593afd15857762a40",
+      "working_sha256": "7f374f7c7f370c9d086a1637aaee85e838182bfa4ffcde2593afd15857762a40"
+    },
+    {
+      "file": "src\\twirling_cost_function.cpp",
+      "upstream_sha256": "d8d39cc9ddfa68ea50862ce509074a73acc60a4cb099aec19c5569a23346c095",
+      "working_sha256": "d8d39cc9ddfa68ea50862ce509074a73acc60a4cb099aec19c5569a23346c095"
+    },
+    {
+      "file": "src\\voxel_grid_model.cpp",
+      "upstream_sha256": "de6b66fdfaf59092e514fdffb671672825b8479c9594e31d93dac616f6844253",
+      "working_sha256": "de6b66fdfaf59092e514fdffb671672825b8479c9594e31d93dac616f6844253"
+    },
+    {
+      "file": "test\\footprint_helper_test.cpp",
+      "upstream_sha256": "1b826cdbc0d1ada695299f913f86a0f5a207cbcb977591368b6ac6c237825690",
+      "working_sha256": "1b826cdbc0d1ada695299f913f86a0f5a207cbcb977591368b6ac6c237825690"
+    },
+    {
+      "file": "test\\gtest_main.cpp",
+      "upstream_sha256": "316b6be9d097f1a661924321c138a4a46098107ac21b4ebbe87f022fe7e5af33",
+      "working_sha256": "316b6be9d097f1a661924321c138a4a46098107ac21b4ebbe87f022fe7e5af33"
+    },
+    {
+      "file": "test\\line_iterator_test.cpp",
+      "upstream_sha256": "c52762c1096f9dfb096f7744e39d90d2b1b99a413f6f102b93ee8761c5c42a34",
+      "working_sha256": "c52762c1096f9dfb096f7744e39d90d2b1b99a413f6f102b93ee8761c5c42a34"
+    },
+    {
+      "file": "test\\map_grid_test.cpp",
+      "upstream_sha256": "2d4d4fbc5a3c88555d3c37d686b540b9f0b6bb3af619acbaf98f895e35bb4c97",
+      "working_sha256": "2d4d4fbc5a3c88555d3c37d686b540b9f0b6bb3af619acbaf98f895e35bb4c97"
+    },
+    {
+      "file": "test\\trajectory_generator_test.cpp",
+      "upstream_sha256": "1458cf3814287b1810fe195ce10deda20d49807b1fbac2c1e976d376b67f3f6d",
+      "working_sha256": "1458cf3814287b1810fe195ce10deda20d49807b1fbac2c1e976d376b67f3f6d"
+    },
+    {
+      "file": "test\\utest.cpp",
+      "upstream_sha256": "313c885c5ec3779cfafe8c6c7b09172cb9e118efbc069e922f7f9b0b1d80b35c",
+      "working_sha256": "313c885c5ec3779cfafe8c6c7b09172cb9e118efbc069e922f7f9b0b1d80b35c"
+    },
+    {
+      "file": "test\\velocity_iterator_test.cpp",
+      "upstream_sha256": "bd5d130ea0a5f57941d794d7298e93558fecdfcccc0646aa83409b152eb97d16",
+      "working_sha256": "bd5d130ea0a5f57941d794d7298e93558fecdfcccc0646aa83409b152eb97d16"
+    },
+    {
+      "file": "test\\wavefront_map_accessor.h",
+      "upstream_sha256": "f57dd34a0b26c1b6801399dfffa8073030846c059ca3ff5a2ea95ae2ed16b0aa",
+      "working_sha256": "f57dd34a0b26c1b6801399dfffa8073030846c059ca3ff5a2ea95ae2ed16b0aa"
+    }
+  ]
+}

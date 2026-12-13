@@ -1,0 +1,287 @@
+{
+  "workspace": "D:\\baidunetdiskdownload\\ROS\\ROSWork\\.migration\\reference_ws",
+  "files": [
+    {
+      "file": "chassis_bringup/cfg/CalibrateAngular.cfg",
+      "original_sha256": "47c4be408b801a32d8194bad62949d2fb786d5d1fc0fa301b2f5a2364fc8aafc",
+      "working_sha256": "47c4be408b801a32d8194bad62949d2fb786d5d1fc0fa301b2f5a2364fc8aafc",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/cfg/CalibrateLinear.cfg",
+      "original_sha256": "5d5b368a10a0d582c33980577d51dfba67c3acd267fdff93bf8fbc68a878b4ab",
+      "working_sha256": "5d5b368a10a0d582c33980577d51dfba67c3acd267fdff93bf8fbc68a878b4ab",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/CMakeLists.txt",
+      "original_sha256": "5769ad887bae99e7a38e4db615f119fdf2d80aa49b6f4cda393f5346adf7674d",
+      "working_sha256": "5769ad887bae99e7a38e4db615f119fdf2d80aa49b6f4cda393f5346adf7674d",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/include/chassis_drive.h",
+      "original_sha256": "39bcc338c32526cc15dca83a0f358bfa2a9f822c21a51d1e474db7adc81ce84b",
+      "working_sha256": "39bcc338c32526cc15dca83a0f358bfa2a9f822c21a51d1e474db7adc81ce84b",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/include/Quaternion_Solution.h",
+      "original_sha256": "fa7f9d572817cdff6b41183ec126529f742eed6305aa8a8fdc8628a207a26b90",
+      "working_sha256": "fa7f9d572817cdff6b41183ec126529f742eed6305aa8a8fdc8628a207a26b90",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/launch/bringup.launch",
+      "original_sha256": "1631f9a2c891ffe65a2b2d30ead8b85a748b6d61b7748b0d950f839909f9cf78",
+      "working_sha256": "1631f9a2c891ffe65a2b2d30ead8b85a748b6d61b7748b0d950f839909f9cf78",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/launch/calibrate_angular.launch",
+      "original_sha256": "bd34177bfbf2909a124b5b8245ea9c75ab74122921a931c8aeac2916acd2621f",
+      "working_sha256": "bd34177bfbf2909a124b5b8245ea9c75ab74122921a931c8aeac2916acd2621f",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/launch/calibrate_imu.launch",
+      "original_sha256": "5d2495efba30022b2983b650e8ad04e27d3446fc5552097f53a604f140f182bf",
+      "working_sha256": "5d2495efba30022b2983b650e8ad04e27d3446fc5552097f53a604f140f182bf",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/launch/calibrate_linear.launch",
+      "original_sha256": "5b0e93eaa282db12ea47369afdf915b5dfe79c845d1541b84879abfc3229bdf0",
+      "working_sha256": "5b0e93eaa282db12ea47369afdf915b5dfe79c845d1541b84879abfc3229bdf0",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/launch/legacy_serial_bringup.launch",
+      "original_sha256": "49126c5b1e156b7857665ec3ed5ca24d4d3ad96cedb8b077098eb33ebef57392",
+      "working_sha256": "49126c5b1e156b7857665ec3ed5ca24d4d3ad96cedb8b077098eb33ebef57392",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/launch/view_imu.launch",
+      "original_sha256": "25c40467ef5f647ee7716f269ec16d0d95e1e791b3079ee4f42e060ffb748742",
+      "working_sha256": "25c40467ef5f647ee7716f269ec16d0d95e1e791b3079ee4f42e060ffb748742",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/package.xml",
+      "original_sha256": "b4f3a4ee559bcf3f72fe00128856d7d0d5d3b959b553d64f4935671ac3e02735",
+      "working_sha256": "b4f3a4ee559bcf3f72fe00128856d7d0d5d3b959b553d64f4935671ac3e02735",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/param/ekf.yaml",
+      "original_sha256": "13bc0243977e8ea5ce0d1a0f82d36d0eca59360d5367cd8d0c232300d1b2e732",
+      "working_sha256": "13bc0243977e8ea5ce0d1a0f82d36d0eca59360d5367cd8d0c232300d1b2e732",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/param/imu_calib.yaml",
+      "original_sha256": "d1602ffc495031e2529137734716bcbfd782be102dc4984c542460932a4d7b23",
+      "working_sha256": "d1602ffc495031e2529137734716bcbfd782be102dc4984c542460932a4d7b23",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/rviz/calib_imu.rviz",
+      "original_sha256": "a19ce7024bf103470088bb3acf2f04a842c6a9c636c9e13b81e7c6abe421e66e",
+      "working_sha256": "a19ce7024bf103470088bb3acf2f04a842c6a9c636c9e13b81e7c6abe421e66e",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/bmi270_protocol.py",
+      "original_sha256": "937c8586fef2b680e26f5b43b7902f2f749a78f6721d16c3410120a476a92b65",
+      "working_sha256": "937c8586fef2b680e26f5b43b7902f2f749a78f6721d16c3410120a476a92b65",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/bmi270_tcp_node.py",
+      "original_sha256": "cea056a11d4210b32c5b8e0e00b7ca7663a07b96f45ddb1d1c09fc931b4fdc57",
+      "working_sha256": "cea056a11d4210b32c5b8e0e00b7ca7663a07b96f45ddb1d1c09fc931b4fdc57",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/calibrate_angular.py",
+      "original_sha256": "acd611f0ac8aac61e032ea0a8f00891ce2e6a3c98b15e99bda9264bd97b98d7c",
+      "working_sha256": "acd611f0ac8aac61e032ea0a8f00891ce2e6a3c98b15e99bda9264bd97b98d7c",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/calibrate_linear.py",
+      "original_sha256": "13497675925d824ccf5c07c09ae7669edcf1302a8f955197dfe5bd97fcf6cf49",
+      "working_sha256": "13497675925d824ccf5c07c09ae7669edcf1302a8f955197dfe5bd97fcf6cf49",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/encoder_velocity.py",
+      "original_sha256": "ac031a515a6b1a6d5729d3556164f6f1ecd1061b22daae4a825d84688ac0b8dd",
+      "working_sha256": "ac031a515a6b1a6d5729d3556164f6f1ecd1061b22daae4a825d84688ac0b8dd",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/esp32_drive_node.py",
+      "original_sha256": "9effd3311b5f1fed5e9cfdb147409a2e66a91bc6a26d48411f75e8715f49b0d6",
+      "working_sha256": "9effd3311b5f1fed5e9cfdb147409a2e66a91bc6a26d48411f75e8715f49b0d6",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/esp32_lidar_bridge.py",
+      "original_sha256": "40ee15dd6c4f496185b379e2f07c95c68b0c2e16dd473a7081f59eac191f1654",
+      "working_sha256": "40ee15dd6c4f496185b379e2f07c95c68b0c2e16dd473a7081f59eac191f1654",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/firmware_odometry.py",
+      "original_sha256": "1253fee4078ea35c13fbd979b0e28856cd4c5899da6fe37bb8f057e373825ce6",
+      "working_sha256": "1253fee4078ea35c13fbd979b0e28856cd4c5899da6fe37bb8f057e373825ce6",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/navigation_heartbeat.py",
+      "original_sha256": "c79d7865ec4d89800d76d2dab36948e42e03d77db407618fa76f76f312ae3b0b",
+      "working_sha256": "c79d7865ec4d89800d76d2dab36948e42e03d77db407618fa76f76f312ae3b0b",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/navigation_safety.py",
+      "original_sha256": "923df77132efb6d204ad87b4fc73891e8ad485e005c0fe1c3bf716b77a5a06a0",
+      "working_sha256": "923df77132efb6d204ad87b4fc73891e8ad485e005c0fe1c3bf716b77a5a06a0",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/scripts/transform_utils.py",
+      "original_sha256": "57a0e0f7b76431ee7ce45e8314ebb749f3044b2b1a0a526af69f7d26c01c39c5",
+      "working_sha256": "57a0e0f7b76431ee7ce45e8314ebb749f3044b2b1a0a526af69f7d26c01c39c5",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/src/chassis_drive.cpp",
+      "original_sha256": "0e1d124188e08dd900338068dac619c2e8a92ee992f0684c0ddfa56f895b410d",
+      "working_sha256": "0e1d124188e08dd900338068dac619c2e8a92ee992f0684c0ddfa56f895b410d",
+      "modified": false
+    },
+    {
+      "file": "chassis_bringup/src/Quaternion_Solution.cpp",
+      "original_sha256": "6aa43dbc2053807977f978e21feab8f9a91e7d52c43b0ce77eba0d7fb4eb96f9",
+      "working_sha256": "6aa43dbc2053807977f978e21feab8f9a91e7d52c43b0ce77eba0d7fb4eb96f9",
+      "modified": false
+    },
+    {
+      "file": "robot_description/CMakeLists.txt",
+      "original_sha256": "41844880ee86c3a07a687ce05e9fed941659f0388130ad6e3ff00f77e3f453da",
+      "working_sha256": "41844880ee86c3a07a687ce05e9fed941659f0388130ad6e3ff00f77e3f453da",
+      "modified": false
+    },
+    {
+      "file": "robot_description/config/control.yaml",
+      "original_sha256": "60686b3daade8b5138b406605c047ec9aa4f56be2479cfe8f0747530df23fd9c",
+      "working_sha256": "60686b3daade8b5138b406605c047ec9aa4f56be2479cfe8f0747530df23fd9c",
+      "modified": false
+    },
+    {
+      "file": "robot_description/config/joint_names_robot_description.yaml",
+      "original_sha256": "f4f40677d124fd328ca792f2743cb4a6e2316f219685b97a9703b0aac6fa94f4",
+      "working_sha256": "f4f40677d124fd328ca792f2743cb4a6e2316f219685b97a9703b0aac6fa94f4",
+      "modified": false
+    },
+    {
+      "file": "robot_description/export.log",
+      "original_sha256": "b34cc614c20ec91a5e918800979a0a127929caafd03ba66b3c15791905b0254f",
+      "working_sha256": "b34cc614c20ec91a5e918800979a0a127929caafd03ba66b3c15791905b0254f",
+      "modified": false
+    },
+    {
+      "file": "robot_description/launch/display.launch",
+      "original_sha256": "05ec2d0de1b9c200e16d2e31657e9680df965bf7cfa08b80f7e409d2247e869f",
+      "working_sha256": "05ec2d0de1b9c200e16d2e31657e9680df965bf7cfa08b80f7e409d2247e869f",
+      "modified": false
+    },
+    {
+      "file": "robot_description/launch/gazebo.launch",
+      "original_sha256": "719a502c480a0fac3fd4b1131867650201f0c15740a7aa28f03c822dc54e57a8",
+      "working_sha256": "719a502c480a0fac3fd4b1131867650201f0c15740a7aa28f03c822dc54e57a8",
+      "modified": false
+    },
+    {
+      "file": "robot_description/launch/robot_model.launch",
+      "original_sha256": "7dc217841ad241632e95e6031759d9979a7dbaeef18e511dbda144881981f7b7",
+      "working_sha256": "7dc217841ad241632e95e6031759d9979a7dbaeef18e511dbda144881981f7b7",
+      "modified": false
+    },
+    {
+      "file": "robot_description/meshes/base_link.STL",
+      "original_sha256": "24700f32cd6c120306365dc0c8f37005aa26b41b3b6cec10bce0cf02287c4823",
+      "working_sha256": "24700f32cd6c120306365dc0c8f37005aa26b41b3b6cec10bce0cf02287c4823",
+      "modified": false
+    },
+    {
+      "file": "robot_description/meshes/imu_Link.STL",
+      "original_sha256": "1ae54e4c870bda65ab37a578d92b7484cb256f7acd142abdb7ee48a3c806d259",
+      "working_sha256": "1ae54e4c870bda65ab37a578d92b7484cb256f7acd142abdb7ee48a3c806d259",
+      "modified": false
+    },
+    {
+      "file": "robot_description/meshes/laser_Link.STL",
+      "original_sha256": "18c0fb1e3974763493522de0a606d37440c23dc15dd247ee13c7c5d804dd14af",
+      "working_sha256": "18c0fb1e3974763493522de0a606d37440c23dc15dd247ee13c7c5d804dd14af",
+      "modified": false
+    },
+    {
+      "file": "robot_description/meshes/wheel_left_Link.STL",
+      "original_sha256": "85f295d1b54039b4c608f5c82e76e11c9cd9bfd325b377ba7a9ba1eaf1064abb",
+      "working_sha256": "85f295d1b54039b4c608f5c82e76e11c9cd9bfd325b377ba7a9ba1eaf1064abb",
+      "modified": false
+    },
+    {
+      "file": "robot_description/meshes/wheel_right_Link.STL",
+      "original_sha256": "ebb4300a4ce152665ccaf8180e5993dcf6a4c1918e8cdfb81a20abd8f4564791",
+      "working_sha256": "ebb4300a4ce152665ccaf8180e5993dcf6a4c1918e8cdfb81a20abd8f4564791",
+      "modified": false
+    },
+    {
+      "file": "robot_description/meshes/wheel_universal_Link.STL",
+      "original_sha256": "068580e62ca8341d3f4a553d175c1dbcde3894eb0f09db781e0c4da04f8e844c",
+      "working_sha256": "068580e62ca8341d3f4a553d175c1dbcde3894eb0f09db781e0c4da04f8e844c",
+      "modified": false
+    },
+    {
+      "file": "robot_description/package.xml",
+      "original_sha256": "f95c4642bf42fd1cc5de13cdfc6b02e827bbe8e41849d3081de56edec6d1dd56",
+      "working_sha256": "f95c4642bf42fd1cc5de13cdfc6b02e827bbe8e41849d3081de56edec6d1dd56",
+      "modified": false
+    },
+    {
+      "file": "robot_description/urdf/robot_description.csv",
+      "original_sha256": "95d6a4988efc69d291a026cafefe09c6bfd06fcb0708ba086633cb4a0aeecf29",
+      "working_sha256": "95d6a4988efc69d291a026cafefe09c6bfd06fcb0708ba086633cb4a0aeecf29",
+      "modified": false
+    },
+    {
+      "file": "robot_description/urdf/robot_description.gv",
+      "original_sha256": "d93a3979c0984941096b7ff71f14bd8dc2660195c13ddc66baecb6d018763084",
+      "working_sha256": "d93a3979c0984941096b7ff71f14bd8dc2660195c13ddc66baecb6d018763084",
+      "modified": false
+    },
+    {
+      "file": "robot_description/urdf/robot_description.pdf",
+      "original_sha256": "85e2a794fd9c71f6c913233fbaef84c8959463241fe8dc06cc6eb0e728517c66",
+      "working_sha256": "85e2a794fd9c71f6c913233fbaef84c8959463241fe8dc06cc6eb0e728517c66",
+      "modified": false
+    },
+    {
+      "file": "robot_description/urdf/robot_description.urdf",
+      "original_sha256": "61beb7ce947a2cb6d02753906073bd37134dd324bd3c5334f06fd5f44c359870",
+      "working_sha256": "61beb7ce947a2cb6d02753906073bd37134dd324bd3c5334f06fd5f44c359870",
+      "modified": false
+    },
+    {
+      "file": "robot_description/urdf.rviz",
+      "original_sha256": "469aae3f8b2381f6dd9804358ad43364b7ff19087c8d5e051a59b4e39d79aaa5",
+      "working_sha256": "469aae3f8b2381f6dd9804358ad43364b7ff19087c8d5e051a59b4e39d79aaa5",
+      "modified": false
+    }
+  ]
+}

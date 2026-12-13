@@ -1,0 +1,110 @@
+[
+  {
+    "file": "CMakeLists.txt",
+    "original_sha256": "a1b0b249dcb6a4d65c96beacf95af96ddd82d3430d8920b9aba190994568dc60",
+    "working_sha256": "75e82ebffd7d40caed00e7ce822c98232fe251502a108a58560b6888966c2e02",
+    "modified": true
+  },
+  {
+    "file": "include/cmd_interface_linux.h",
+    "original_sha256": "f53ae3b5642683faefdf5f441410ca7c3ec51224b15f591539730962f9ae0b79",
+    "working_sha256": "f53ae3b5642683faefdf5f441410ca7c3ec51224b15f591539730962f9ae0b79",
+    "modified": false
+  },
+  {
+    "file": "include/lipkg.h",
+    "original_sha256": "4e7890443ce84f33f5e192e1c970814be6c79e03b85074937c784177e1c70237",
+    "working_sha256": "4e7890443ce84f33f5e192e1c970814be6c79e03b85074937c784177e1c70237",
+    "modified": false
+  },
+  {
+    "file": "include/pointdata.h",
+    "original_sha256": "4dbd08d1a4255f05d4a217fb02c1b4430eaa3a11e83d374e42b49af067169a56",
+    "working_sha256": "4dbd08d1a4255f05d4a217fb02c1b4430eaa3a11e83d374e42b49af067169a56",
+    "modified": false
+  },
+  {
+    "file": "include/ros_api.h",
+    "original_sha256": "ced84ccc72514cbf0a2a82b9763bddf1b915c96af6a72d27f67302b1af9f1d6d",
+    "working_sha256": "ced84ccc72514cbf0a2a82b9763bddf1b915c96af6a72d27f67302b1af9f1d6d",
+    "modified": false
+  },
+  {
+    "file": "include/sl_transform.h",
+    "original_sha256": "231f19e3400d9ac6fce41c22133b2dbf05b39ceda4d0664e9772aa7844d9ffe6",
+    "working_sha256": "231f19e3400d9ac6fce41c22133b2dbf05b39ceda4d0664e9772aa7844d9ffe6",
+    "modified": false
+  },
+  {
+    "file": "include/slbf.h",
+    "original_sha256": "c9e9232cd36384ed980604ae834028dc41163314a1ca6076f4111fa9faa10a0b",
+    "working_sha256": "c9e9232cd36384ed980604ae834028dc41163314a1ca6076f4111fa9faa10a0b",
+    "modified": false
+  },
+  {
+    "file": "launch/ld14p.launch",
+    "original_sha256": "26a75f9fbc094ca90c0bbf8ead1a7b2bb9d1fe4e2f25b45c9ee4c85a44be2055",
+    "working_sha256": "abb02f87a1f8eef8af389db62d7939fd7a497f3460f50a87e798194fd3e1f7c0",
+    "modified": true
+  },
+  {
+    "file": "package.xml",
+    "original_sha256": "012085becdcbccca5f54c15daae540cb6c027a54880a6e23164e768880a21bc2",
+    "working_sha256": "cb71bdd09c7931e4bbb04e6fadfb80c3e4fedab747197446f97508b0c9e43b92",
+    "modified": true
+  },
+  {
+    "file": "rviz/ldlidar_kinetic_melodic.rviz",
+    "original_sha256": "c9b7e5c2c5b013862b04a7582064b85e7a36ce30a239831d009db8d403219932",
+    "working_sha256": "c9b7e5c2c5b013862b04a7582064b85e7a36ce30a239831d009db8d403219932",
+    "modified": false
+  },
+  {
+    "file": "rviz/ldlidar_noetic.rviz",
+    "original_sha256": "862899adcd3decdb64f34630775b494bcb97b30565f63ec4c250bee664679ec8",
+    "working_sha256": "862899adcd3decdb64f34630775b494bcb97b30565f63ec4c250bee664679ec8",
+    "modified": false
+  },
+  {
+    "file": "scripts/LD14P_scan_fre.py",
+    "original_sha256": "315362a565b46eaa44944d132e90abe1c94e26b64ef61a2f7e13514983ff20a8",
+    "working_sha256": "315362a565b46eaa44944d132e90abe1c94e26b64ef61a2f7e13514983ff20a8",
+    "modified": false
+  },
+  {
+    "file": "scripts/ldlidar14p_udev.sh",
+    "original_sha256": "9da6db3b5a397f5b6929687c909c26dc9c2c46c1465f3603f70354861f34d6dd",
+    "working_sha256": "9da6db3b5a397f5b6929687c909c26dc9c2c46c1465f3603f70354861f34d6dd",
+    "modified": false
+  },
+  {
+    "file": "src/cmd_interface_linux.cpp",
+    "original_sha256": "84b62e0e257b0c85b1e07651588f2b45ab35cd688b3acac508bc84fcbd7c4ae6",
+    "working_sha256": "5ac2f2d6aa82bf6a7e20a4f38019660a52a14f952407b88150501cb745e2fd50",
+    "modified": true
+  },
+  {
+    "file": "src/lipkg.cpp",
+    "original_sha256": "d71aa65a618fc8e7b7cee2132ede980580aea219ef2e8633666fe1175e8755b6",
+    "working_sha256": "c7ff5a3bb4617060441f7a49f8ab80fc81411963bd4eaa4ce5d3362e43e30617",
+    "modified": true
+  },
+  {
+    "file": "src/main.cpp",
+    "original_sha256": "05795801e5b65a1ccd78ba7fb0361e96ca5637aa6bb2ddd385a55bb514346567",
+    "working_sha256": "11aa82cbb4757fe5c40c569e97dd12f3d9a84eded1a69fecf1164c9048313441",
+    "modified": true
+  },
+  {
+    "file": "src/sl_transform.cpp",
+    "original_sha256": "2101ea2e5d84df08f894ab6b377a202c073a28a62b0906a78c5fb73df0343865",
+    "working_sha256": "6b24801d6567fff25d33de0aa02ac2b7c185575274e21f122930fd3321ab2dbe",
+    "modified": true
+  },
+  {
+    "file": "src/slbf.cpp",
+    "original_sha256": "e9aafdd23b004ed88d95a02d35f4fc962ff463414dcdd18fcf6ea5d7c144cbd3",
+    "working_sha256": "e9aafdd23b004ed88d95a02d35f4fc962ff463414dcdd18fcf6ea5d7c144cbd3",
+    "modified": false
+  }
+]

@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Flash the reviewed motion-inhibited signed-calibration application."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime
+
+import serial
+from serial.tools import list_ports
+from esptool.reset import HardReset
+
+
+ROOT = Path(__file__).resolve().parents[2]
+BACKUP = ROOT / "outputs/ros/stage5h-backups/run.RX46C11A/original-flash-16MB.bin"
+BACKUP_HASH = "dffab0dd410657cb30c7b2fd7f2586a4792e8472e58882b3532581f8111a646d"
+APP_NAME = "stage5i5_lidar_bmi270.bin"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def save(path, data):
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def select_build(builds, metadata_name, accepted_status, revision):
+    accepted = []
+    for candidate in builds.glob("run.*"):
+        metadata_path = candidate / metadata_name
+        if not metadata_path.is_file():
+            continue
+        try:
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if metadata.get("status") == accepted_status and metadata.get("revision") == revision:
+            accepted.append((candidate.stat().st_mtime, candidate, metadata))
+    require(accepted, "No reviewed signed-calibration build found")
+    return max(accepted, key=lambda item: item[0])[1:]
+
+
+def tool(run, port, name, *args):
+    command = [sys.executable, "-m", "esptool", "--chip", "esp32s3",
+               "--port", port, "--baud", "460800", "--before", "default_reset",
+               "--after", "hard_reset", *map(str, args)]
+    result = subprocess.run(command, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, timeout=180)
+    output = result.stdout.decode("utf-8", errors="replace")
+    (run / (name + ".log")).write_text(output, encoding="utf-8")
+    print(output, flush=True)
+    require(result.returncode == 0, "esptool failed: " + name)
+    return output
+
+
+def startup(run, port, revision, motion_enabled):
+    imu_required = "wheel-only" not in revision
+    connection = serial.Serial(port=None, baudrate=115200, timeout=0.2)
+    connection.dtr = False
+    connection.rts = False
+    connection.port = port
+    connection.open()
+    with connection:
+        connection.reset_input_buffer()
+        HardReset(connection)()
+        deadline = time.monotonic() + 18
+        data = bytearray()
+        with (run / "startup-uart.log").open("wb") as log:
+            while time.monotonic() < deadline:
+                chunk = connection.read(4096)
+                if chunk:
+                    data.extend(chunk)
+                    log.write(chunk)
+                    log.flush()
+    text = re.sub(r"\x1b\[[0-9;]*m", "", data.decode("utf-8", errors="replace"))
+    print(text, flush=True)
+    outputs = re.findall(r"motor_outputs=(\d+,\d+,\d+,\d+,\d+,\d+)", text)
+    positions = re.findall(r"STAGE5M_ENCODER_POSITION channel_a_right=(-?\d+) channel_b_left=(-?\d+)", text)
+    markers = [
+        "revision=" + revision,
+        "STAGE5M_SAFE_OUTPUTS",
+        "STAGE5M_LIDAR_POWER gpio=40 level=0 active_high=1",
+        "STAGE5M_LIDAR_POWER gpio=40 level=1 active_high=1",
+        "STAGE5M_CLOSED_LOOP_STOP reason=boot_safe outputs=0,0,0,0,0,0",
+        "STAGE5M_CLOSED_LOOP_READY tcp=8086",
+        "auto_start=0 motion_enabled={} calibration_only={}".format(
+            int(motion_enabled), int(not motion_enabled)),
+        "STAGE5I5_LIDAR_STREAM_READY tcp=8082",
+    ]
+    if "delay5s" in revision:
+        markers.extend([
+            "STAGE5I5_POWER_STABILIZING delay_ms=5000 lidar_power=0 motor_outputs=0",
+            "STAGE5I5_POWER_STABLE delay_ms=5000 begin_system_initialization=1",
+        ])
+    if imu_required:
+        markers.append("STAGE5I5_IMU_STREAM_READY tcp=8084")
+    if motion_enabled:
+        markers.append("max_target=600")
+    missing = [marker for marker in markers if marker not in text]
+    bmi_ok = bool(re.search(r"STAGE5I5_IMU_INIT result=0 chip_id=0x24 internal_status=0x01", text))
+    forbidden = [marker for marker in (
+        "STAGE5M_MOTOR_PULSE", "ACK SET_EDGES", "Guru Meditation", "Brownout",
+        "ESP_ERROR_CHECK failed", "assert failed") if marker in text]
+    result = {
+        "revision": revision,
+        "missing_markers": missing,
+        "bmi270_ok": bmi_ok,
+        "imu_required": imu_required,
+        "signed_position_samples": len(positions),
+        "all_low_samples": outputs.count("0,0,0,0,0,0"),
+        "outputs_always_low": bool(outputs) and all(value == "0,0,0,0,0,0" for value in outputs),
+        "forbidden_markers": forbidden,
+        "motor_commands_sent": 0,
+        "motion_enabled": motion_enabled,
+    }
+    passed = (not missing and (bmi_ok or not imu_required) and not forbidden and result["outputs_always_low"]
+              and len(outputs) >= 5 and len(positions) >= 5)
+    result["status"] = "PASS" if passed else "FAIL"
+    save(run / "startup-result.json", result)
+    require(passed, "Calibration startup gate failed; do not continue to network calibration")
+
+
+def main(options):
+    require(options.confirm_usb_only, "Lithium battery must be off; USB-only power is required")
+    if options.profile == "calibration":
+        builds = ROOT / "outputs/ros/stage5m-closed-loop-builds"
+        metadata_name = "stage5m-closed-loop-build.json"
+        accepted_status = "BUILT_CALIBRATION_ONLY"
+        revision = "chassis-calibration-safe-v1-lidar40"
+        motion_enabled = False
+    elif options.profile == "navigation-link":
+        builds = ROOT / "outputs/ros/stage5m-navigation-link-builds"
+        metadata_name = "stage5m-navigation-link-build.json"
+        accepted_status = "BUILT_NOT_FLASHED"
+        revision = "chassis-motor-tracking-v9-comm1-wheel-only-delay5s-lidar40"
+        motion_enabled = True
+    elif options.profile == "tracking":
+        builds = ROOT / "outputs/ros/stage5m-motor-tracking-builds"
+        metadata_name = "stage5m-motor-tracking-build.json"
+        accepted_status = "BUILT_NOT_FLASHED"
+        revision = "chassis-motor-tracking-v9-wheel-only-delay5s-lidar40"
+        motion_enabled = True
+    elif options.profile == "diagnostics":
+        builds = ROOT / "outputs/ros/stage5m-motor-diagnostic-builds"
+        metadata_name = "stage5m-motor-diagnostic-build.json"
+        accepted_status = "BUILT_NOT_FLASHED"
+        revision = "chassis-motor-diag-v8-wheel-only-splitpi-delay5s-lidar40"
+        motion_enabled = True
+    else:
+        builds = ROOT / "outputs/ros/stage5m-low-speed-builds"
+        metadata_name = "stage5m-low-speed-build.json"
+        accepted_status = "BUILT_NOT_FLASHED"
+        revision = "chassis-low-speed-v7-wheel-only-splitpi-delay5s-lidar40"
+        motion_enabled = True
+    build, metadata = select_build(builds, metadata_name, accepted_status, revision)
+    app = build / "firmware" / APP_NAME
+    app_record = next((item for item in metadata["files"] if item["file"] == APP_NAME), None)
+    require(app_record is not None and app.is_file(), "Calibration application is missing")
+    require(app.stat().st_size == app_record["bytes"] and digest(app) == app_record["sha256"],
+            "Calibration application differs from reviewed metadata")
+    require(metadata.get("motion_enabled") is motion_enabled, "Build motion profile mismatch")
+    if not motion_enabled:
+        require(metadata.get("calibration_required") is True,
+                "Build is not motion-inhibited calibration firmware")
+    require(BACKUP.stat().st_size == 16777216 and digest(BACKUP) == BACKUP_HASH,
+            "Original 16MB backup mismatch")
+
+    run = ROOT / "outputs/ros/stage5m-calibration-flashes" / datetime.now().strftime("run.%Y%m%d-%H%M%S")
+    run.mkdir(parents=True, exist_ok=False)
+    result = {
+        "status": "RUNNING", "port": options.port, "revision": revision,
+        "profile": options.profile, "motion_enabled": motion_enabled,
+        "build": str(build), "application_bytes": app.stat().st_size,
+        "candidate_sha256": digest(app), "power": "USB only; battery off confirmed by user",
+        "offset": "0x10000", "bootloader_written": False, "partition_table_written": False,
+        "motor_commands_sent": 0, "write_attempted": False,
+    }
+    print("Evidence: " + str(run), flush=True)
+    try:
+        matches = [port for port in list_ports.comports() if port.device.upper() == options.port.upper()]
+        require(len(matches) == 1 and (matches[0].vid, matches[0].pid) == (0x1A86, 0x55D3)
+                and matches[0].serial_number == "5D4E277368", "CH343 identity mismatch")
+        identity = tool(run, options.port, "flash-id", "flash_id")
+        require("MAC: 98:c3:77:a2:4c:cc" in identity and "Detected flash size: 16MB" in identity,
+                "Board MAC or flash size mismatch")
+        security = tool(run, options.port, "security", "get_security_info")
+        require("Secure Boot: Disabled" in security and "Flash Encryption: Disabled" in security,
+                "Unexpected security state")
+        tool(run, options.port, "partition-read", "read_flash", "0x8000", 3072, run / "partition.readback.bin")
+        require(digest(run / "partition.readback.bin") == digest(build / "firmware/partition-table.bin"),
+                "Existing partition table differs from candidate")
+        tool(run, options.port, "before-read", "read_flash", "0x10000", 0x100000,
+             run / "before-application-partition.bin")
+        result["before_partition_sha256"] = digest(run / "before-application-partition.bin")
+        result["write_attempted"] = True
+        save(run / "flash-result.json", result)
+        tool(run, options.port, "write", "write_flash", "--flash_mode", "dio", "--flash_size", "16MB",
+             "--flash_freq", "40m", "0x10000", app)
+        tool(run, options.port, "readback", "read_flash", "0x10000", app.stat().st_size,
+             run / "candidate.readback.bin")
+        result["readback_sha256"] = digest(run / "candidate.readback.bin")
+        require(result["readback_sha256"] == digest(app), "Application readback mismatch")
+        result["readback_verified"] = True
+        save(run / "flash-result.json", result)
+        startup(run, options.port, revision, motion_enabled)
+        result["status"] = "PASS"
+        label = "low-speed zero-target" if motion_enabled else "motion-inhibited calibration"
+        print("PASS: {} application, exact readback and safe startup.".format(label), flush=True)
+    except BaseException as error:
+        result["status"] = "FAILED_OR_INTERRUPTED"
+        result["error"] = str(error)
+        raise
+    finally:
+        save(run / "flash-result.json", result)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", default="COM12")
+    parser.add_argument("--profile", choices=("calibration", "low-speed", "diagnostics", "tracking", "navigation-link"), default="calibration")
+    parser.add_argument("--confirm-usb-only", action="store_true")
+    main(parser.parse_args())

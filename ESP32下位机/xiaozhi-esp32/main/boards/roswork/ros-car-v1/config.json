@@ -1,0 +1,63 @@
+{
+    "manufacturer": "roswork",
+    "type": "ros-car-v1",
+    "target": "esp32s3",
+    "builds": [
+        {
+            "name": "ros-car-v1",
+            "sdkconfig_append": [
+                "CONFIG_BOARD_TYPE_ROS_CAR_V1=y",
+                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+                "CONFIG_ESPTOOLPY_FLASHFREQ_40M=y",
+                "CONFIG_WAKE_WORD_DISABLED=y",
+                "CONFIG_USE_AUDIO_PROCESSOR=n"
+            ]
+        },
+        {
+            "name": "ros-car-v1-integrated",
+            "sdkconfig_append": [
+                "CONFIG_BOARD_TYPE_ROS_CAR_V1=y",
+                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+                "CONFIG_ESPTOOLPY_FLASHFREQ_40M=y",
+                "CONFIG_WAKE_WORD_DISABLED=y",
+                "CONFIG_USE_AUDIO_PROCESSOR=n",
+                "CONFIG_ROS_CAR_V1_INTEGRATED=y",
+                "CONFIG_LWIP_MAX_SOCKETS=20",
+                "CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=32"
+            ]
+        },
+        {
+            "name": "ros-car-v1-rx-test",
+            "sdkconfig_append": [
+                "CONFIG_BOARD_TYPE_ROS_CAR_V1=y",
+                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+                "CONFIG_ESPTOOLPY_FLASHFREQ_40M=y",
+                "CONFIG_WAKE_WORD_DISABLED=y",
+                "CONFIG_USE_AUDIO_PROCESSOR=n",
+                "CONFIG_ROS_CAR_V1_AUDIO_RX_ONLY=y"
+            ]
+        },
+        {
+            "name": "ros-car-v1-audio-path-test",
+            "sdkconfig_append": [
+                "CONFIG_BOARD_TYPE_ROS_CAR_V1=y",
+                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+                "CONFIG_ESPTOOLPY_FLASHFREQ_40M=y",
+                "CONFIG_WAKE_WORD_DISABLED=y",
+                "CONFIG_USE_AUDIO_PROCESSOR=n",
+                "CONFIG_ROS_CAR_V1_AUDIO_PATH_TEST=y"
+            ]
+        },
+        {
+            "name": "ros-car-v1-mclk-test",
+            "sdkconfig_append": [
+                "CONFIG_BOARD_TYPE_ROS_CAR_V1=y",
+                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+                "CONFIG_ESPTOOLPY_FLASHFREQ_40M=y",
+                "CONFIG_WAKE_WORD_DISABLED=y",
+                "CONFIG_USE_AUDIO_PROCESSOR=n",
+                "CONFIG_ROS_CAR_V1_MCLK_TEST=y"
+            ]
+        }
+    ]
+}

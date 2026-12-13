@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-22",
+  "ros_packages": 6,
+  "ros_unittests": 22,
+  "firmware_regression_groups": 6,
+  "firmware_bytes": 824832,
+  "firmware_sha256": "c9686e4e43bd95652742f997f5a14acff9c2d8fd9311936c3dbbc95715ee19e1",
+  "ros_build_install": "PASS",
+  "launch_parameters_and_smoke": "PASS",
+  "firmware_build": "PASS",
+  "rviz_assets": "PASS final full ROS verification",
+  "hardware_connected": false,
+  "firmware_flashed": false,
+  "evidence": "outputs/verification/20261122-163416",
+  "final_ros_evidence": "outputs/verification/final-ros-20261122-163913",
+  "latest_source_resync": "2026-11-24: launch acc_lim_theta=2.0 and twirling_scale=1.0 aligned with run.ECy8TTce; parameter assertions updated",
+  "latest_migration": {
+    "date": "2026-11-24",
+    "evidence": "outputs/verification/dwa-migration-20261124",
+    "static_parameter_audit": "PASS",
+    "structure_check": "PASS: 62 files",
+    "native_clock_and_kinematics_tests": "PASS: 10 tests",
+    "firmware_files_unchanged": 38,
+    "roslaunch_dump_params": "NOT_RUN: WSL_E_DISTRO_NOT_FOUND",
+    "updated_check_launch": "NOT_RUN: Noetic/PyYAML environment unavailable",
+    "full_noetic_build": "NOT_RUN: WSL_E_DISTRO_NOT_FOUND",
+    "hardware_connected": false,
+    "firmware_flashed": false,
+    "real_robot_retest": "PENDING"
+  }
+}

@@ -1,0 +1,12 @@
+<launch>
+  <arg name="publish_joint_states" default="true"/>
+  <arg name="rviz" default="false"/>
+  <param name="robot_description"
+         textfile="$(find robot_description)/urdf/robot_description.urdf"/>
+  <node if="$(arg publish_joint_states)" pkg="joint_state_publisher"
+        type="joint_state_publisher" name="joint_state_publisher"/>
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="robot_state_publisher"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find robot_description)/urdf.rviz"/>
+</launch>

@@ -1,0 +1,21 @@
+<launch>
+  <arg name="host" default=""/>
+  <arg name="connection_config" default="$(find chassis_bringup)/config/connection.yaml"/>
+  <arg name="robot_config" default="$(find chassis_bringup)/config/robots/my_car_v1.yaml"/>
+  <arg name="use_ekf" default="false"/>
+  <arg name="open_rviz" default="true"/>
+  <arg name="manual_only" default="true"/>
+  <include file="$(find chassis_bringup)/launch/bringup.launch">
+    <arg name="host" value="$(arg host)"/>
+    <arg name="connection_config" value="$(arg connection_config)"/>
+    <arg name="robot_config" value="$(arg robot_config)"/>
+    <arg name="use_ekf" value="$(arg use_ekf)"/>
+    <arg name="manual_only" value="$(arg manual_only)"/>
+  </include>
+  <include file="$(find robot_navigation)/launch/include/gmapping.launch">
+    <arg name="scan_topic" value="/scan"/>
+    <arg name="base_frame" value="base_footprint"/>
+    <arg name="odom_frame" value="odom"/>
+  </include>
+  <node if="$(arg open_rviz)" pkg="rviz" type="rviz" name="rviz" args="-d $(find robot_navigation)/rviz/slam.rviz"/>
+</launch>

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "DIAMETER_44P3_SINGLE_CORRECTED_RULER_CHECK_WITHIN_2_PERCENT_FULL_GROUND_VALIDATION_PENDING",
+  "wheel_diameter_mm": 44.3,
+  "wheel_circumference_mm": 139.1725545540278,
+  "nominal_output_rpm": 300.0,
+  "theoretical_no_load_linear_speed_m_s": 0.6958627727701392,
+  "wheel_track_mm": 103.0,
+  "encoder_counts_per_output_revolution": {
+    "physical_right_gpio15_16": 1476,
+    "physical_left_gpio17_18": 1473
+  },
+  "meters_per_count": {
+    "physical_right": 9.429034861383999e-05,
+    "physical_left": 9.448238598372561e-05
+  },
+  "forward_signed_count": {
+    "physical_right": 1,
+    "physical_left": 1
+  },
+  "measurement_notes": [
+    "Wheel diameter and nominal RPM were supplied by the user on 2026-11-15.",
+    "Nominal RPM is not an accepted measured wheel speed.",
+    "One-revolution CPR passed: physical right 1476 counts, physical left 1473 counts.",
+    "Wheel track was supplied by the user as 123 mm on 2026-11-15.",
+    "Forward signed-count polarity accepted as right +1 and left +1 from run.w0nw7rcx by explicit user direction; the right phase covered about two revolutions and is used only for polarity, not CPR.",
+    "2026-11-27: user measured wheel contact-center spacing as 103 mm; replaces the prior supplied 123 mm configuration, not a temporary unmeasured guess.",
+    "2026-11-27: offline replay supports reducing effective separation, but original trajectory fitting is not ground-truth calibration and does not exclude slip, wheel-radius asymmetry, or other residual errors.",
+    "2026-11-27: wheel diameter 43 mm remains nominal; CPR 1476/1473 and encoder signs retain their prior measured provenance. Do not change CPR to compensate for wheel-radius differences without new encoder measurements.",
+    "2026-11-27: straight-distance and signed left/right rotation ground measurements, then an independent return-to-start run, are still pending; no ground-calibration pass is recorded.",
+    "2026-11-27: optional EKF/IMU integration and AMCL odom_alpha changes excluded by explicit user request.",
+    "2026-11-27: user confirms three 1m tape-measured start/end lines using the same chassis point; lateral displacement and heading are left-positive/right-negative.",
+    "2026-11-27: complete tyre outer diameter newly ruler-measured as45mm. Configured43mm retained pending resolution of the much larger ground distance discrepancy; no runtime diameter/CPR edits.",
+    "2026-11-27: straight bag/session endpoints and continuity independently reviewed. Historical CPR acceptance remains provenance, not an exemption from a fresh output-wheel-revolution check after conflicting ground evidence.",
+    "2026-11-27: manual-wheel-cpr bag/session verified for six turns, no control output. Right observed +1421/+1435/+1428; left -1416/-1423/-1428 under user-declared forward wheel motion. Preserve conflicting prior +/+ record and recheck physical forward chassis displacement before normalizing signs or modifying controller/wiring.",
+    "2026-11-27: complete manual-chassis-push bag confirms physical forward both positive/backward both negative under user declarations; no left sign inversion supported. Initial forward segment turned/one side moved first per user, counts362/1 before both advanced. Backward30cm estimates29.62cm under unchanged43mm/1476/1473, while earlier powered1m discrepancy remains unresolved; no global geometry/CPR update accepted.",
+    "2026-11-28 CORRECTION supersedes earlier 1m ground-scale and CPR-recheck notes: user clarifies the ruler was60cm, not1m. Three entries1.00m were erroneous; corrected retrospective approximate distance0.60m. Original bag/session retained unchanged; separate correction file provides audit trail.",
+    "2026-11-28: independently recomputed front +/-4deg scan medians in stationary2s endpoint windows give0.60475/0.59800/0.60925m. Rear0.61100/0.59250m agrees for runs1/2; run3 rear1.50550m is inconsistent and excluded. Run2 remains unsuitable due to lateral/heading deviation.",
+    "2026-11-28: withdraw large powered-versus-unpowered scale-discrepancy and mandatory CPR-recheck tasks based on the1m input. Retain1476/1473 and forward+/+; manual-turn observations preserved but neither exact-turn error nor viewpoint explanation is proved.",
+    "2026-11-28: user-requested44.3mm rolling-diameter candidate replaces configured43mm in PC source;103mm track preserved. This is not ground-validation pass or confirmation of deployed parameters. Do not also shrink CPR or invert left sign. Optional EKF/AMCL changes remain excluded.",
+    "2026-11-28: run.20261128T133332218359Z user corrects ruler2cm->50cm to0.48m; original0.50m entry preserved. Full16444-message bag review confirms counts5054/5031, encoder0.475942m (low0.8454percent vs corrected ruler). Rear scan0.488500m gives2.5707percent residual; full dual-reference ground acceptance remains pending. Post-finish426 wheel samples all zero output/constant positions; last8s replay shows both scan sectors unstable, explaining final all-condition capture failure without evidence of ongoing wheel motion. Retain44.3mm/103mm/CPR1476/1473; no further constants adjusted."
+  ],
+  "wheel_track_calibration": {
+    "updated_date_china": "2026-11-27",
+    "configured_m": 0.103,
+    "basis": "User reported 103 mm after being asked for left/right tyre contact-center spacing.",
+    "measurement_precision_mm": null,
+    "ground_rotation_validation": "PENDING",
+    "previous_configured_m": 0.123,
+    "offline_support": "Reintegration of room-loop-20261127-134014 odometry improves closure; not independent validation.",
+    "source_bag": "codex_work/room-loop-20261127/extracted/outputs/ros/room-loop-20261127-134014/mapping.bag",
+    "nominal_wheel_diameter_m": 0.0443,
+    "wheel_diameter_ground_validation": "PENDING",
+    "ekf_changes_requested": false,
+    "amcl_noise_changes_requested": false,
+    "diameter_at_original_track_replay_m": 0.043
+  },
+  "wheel_outer_diameter_measurement": {
+    "diameter_mm": 45.0,
+    "reported_date_china": "2026-11-27",
+    "method": "User ruler measurement of complete tyre outer diameter including rubber.",
+    "precision_mm": null,
+    "configured_wheel_diameter_mm": 44.3,
+    "runtime_update_applied": false,
+    "ground_rolling_scale_validation": "CANDIDATE_44P3_PENDING_NEW_GROUND_CHECK"
+  },
+  "encoder_cpr_review": {
+    "status": "RECHECK_TASK_WITHDRAWN_RULER_ENTRY_ERROR_CONFIRMED",
+    "previous_evidence_preserved": true,
+    "configured_right": 1476,
+    "configured_left": 1473,
+    "reason": "Former1m input corrected to approx0.60m by user and independent front/rear scan change; no large encoder-scale deficit remains. Keep prior CPR constants; manual-turn data is not accepted as replacement CPR.",
+    "new_cpr_measurement": null,
+    "runtime_update_applied": false,
+    "manual_output_wheel_observations": {
+      "run": "run.20261127T152544206753Z",
+      "right_signed_counts": [
+        1421,
+        1435,
+        1428
+      ],
+      "left_signed_counts": [
+        -1416,
+        -1423,
+        -1428
+      ],
+      "right_median_abs": 1428,
+      "left_median_abs": 1423,
+      "capture_reviewed": true,
+      "cpr_parameters_not_accepted_or_changed": true
+    },
+    "manual_chassis_push_review": {
+      "run": "run.20261127T154214728346Z",
+      "parameters_at_capture": {
+        "wheel_track_m": 0.103,
+        "wheel_diameter_m": 0.043,
+        "right_cpr": 1476,
+        "left_cpr": 1473
+      },
+      "backward_physical_m": 0.3,
+      "backward_encoder_center_m": 0.29624211372471076,
+      "forward_onset_asymmetric_counts": [
+        362,
+        1
+      ],
+      "user_confirmed_onset_turn_or_one_side_first": true,
+      "powered_one_meter_discrepancy_unresolved": false,
+      "configuration_changed": false,
+      "resolution": "1m entry corrected to60cm; scan independently confirms roughly60cm powered travel."
+    }
+  },
+  "forward_polarity_review": {
+    "status": "CURRENT_CHASSIS_FORWARD_PUSH_POSITIVE_BOTH_PRIOR_HAND_TURN_CONFLICT_RETAINED",
+    "user_declared_left_upper_tread_toward_vehicle_front": true,
+    "observed_left_signed_delta_negative_all_three": true,
+    "prior_forward_sign_record_preserved": true,
+    "runtime_sign_or_wiring_changed": false,
+    "next_check": "No sign inversion; retain raw manual-turn conflict as observation. Next validate44.3mm diameter against ruler actual stop positions and stationary reflectors.",
+    "current_ground_chassis_push_run": "run.20261127T154214728346Z",
+    "forward_push_count_delta": [
+      3042,
+      2617
+    ],
+    "backward_push_count_delta": [
+      -3234,
+      -3233
+    ],
+    "raw_bag_reviewed": true,
+    "sign_inversion_supported": false
+  },
+  "straight_distance_correction": {
+    "run": "run.20261127T145049792129Z",
+    "original_entered_physical_forward_m": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "physical_forward_m": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "measurement_status": "ORIGINAL_1M_REFERENCE_INVALID_USER_RULER_60CM",
+    "correction_is_retrospective_approximation": true,
+    "original_bag_and_session_unmodified": true,
+    "independent_laser_review": "codex_work/straight-distance-20261127/laser-reference-review.json",
+    "front_displacement_m": [
+      0.6047499477863312,
+      0.5979999899864197,
+      0.6092499792575836
+    ],
+    "rear_displacement_m": [
+      0.6110000014305115,
+      0.5924999117851257,
+      null
+    ],
+    "withdrawn_tasks": [
+      "large_straight_scale_conflict",
+      "mandatory_cpr_recheck_due_to_one_meter_conflict"
+    ],
+    "ground_calibration_accepted": false
+  },
+  "wheel_diameter_calibration": {
+    "configured_m": 0.0443,
+    "previous_configured_m": 0.043,
+    "updated_date_china": "2026-11-28",
+    "basis": "User-requested candidate intermediate between corrected approx60cm ruler and laser-reference estimates; not an independently measured exact rolling diameter.",
+    "source_review": "codex_work/straight-distance-20261127/laser-reference-review.json",
+    "ground_validation": "SINGLE_CORRECTED_RULER_CHECK_WITHIN_2_PERCENT_LASER_RESIDUAL_AND_FULL_VALIDATION_PENDING",
+    "deployed_runtime_validation": "USER_REPORTED_44P3_103MM_CPR1476_1473_AND_STATIC_ZERO_CONFIRMED",
+    "cpr_parameters_changed": false,
+    "next_steps": [
+      "Restart app_base after installing source overlay; confirm live params and zero output.",
+      "One approx0.5m straight run, measured actual start/stop same chassis mark with endpoint photos and scan reference; require<2percent scale error.",
+      "Then independently validate signed CW/CCW3-turn track; if average error>2percent review track adjustment.",
+      "Then new room loop with wheel-odom closure<0.10m and heading<5deg before navigation."
+    ],
+    "latest_ground_review": {
+      "run": "run.20261128T133332218359Z",
+      "parameters": {
+        "wheel_track": 0.103,
+        "wheel_diameter": 0.0443,
+        "right_counts_per_revolution": 1476.0,
+        "left_counts_per_revolution": 1473.0
+      },
+      "corrected_ruler_distance_m": 0.48,
+      "ruler_start_cm": 2,
+      "ruler_finish_cm": 50,
+      "encoder_distance_m": 0.47594215288923547,
+      "encoder_vs_ruler_error_ratio": -0.008453848147426068,
+      "laser_rear_distance_m": 0.48850002884864807,
+      "encoder_vs_laser_error_ratio": -0.025707011704810784,
+      "single_ruler_criterion_within_2percent": true,
+      "combined_ruler_and_laser_criterion_passed": false,
+      "original_capture_status": "CAPTURE_INCOMPLETE",
+      "post_finish426_wheel_samples_zero_and_positions_constant": true,
+      "last8s_scan_windows_unstable_both_directions": true,
+      "raw_files_unchanged": true,
+      "source_review": "codex_work/straight-distance-443-20261128/review.json",
+      "parameters_changed_by_review": false
+    }
+  }
+}

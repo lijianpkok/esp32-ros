@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""One-time, audited import of the existing real-robot sources into ROSWork."""
+from pathlib import Path
+import ast
+import hashlib
+import importlib.util
+import json
+import re
+import shutil
+import xml.etree.ElementTree as ET
+
+DEST = Path(__file__).resolve().parents[2]
+ROOT = DEST.parent
+TOOLS = ROOT / 'tools/ros'
+SRC = DEST / 'ros_ws/src'
+records = []
+
+def put(path, text):
+    path = DEST / path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text.replace('\r\n', '\n'), encoding='utf-8', newline='\n')
+
+def read(path):
+    return (ROOT / path).read_text(encoding='utf-8')
+
+def copy(source, target):
+    source, target = ROOT / source, DEST / target
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+    records.append({'source': source.relative_to(ROOT).as_posix(),
+                    'destination': target.relative_to(DEST).as_posix(),
+                    'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
+
+def tree(source, target):
+    source = ROOT / source
+    for p in source.rglob('*'):
+        if p.is_file() and not any(x in p.parts for x in ('.git', '__pycache__', 'build', 'devel', 'install')) and p.suffix != '.pyc':
+            copy(p.relative_to(ROOT), Path(target) / p.relative_to(source))
+
+def module(name):
+    spec = importlib.util.spec_from_file_location(name.replace('-', '_'), TOOLS / (name + '.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+def package(name, deps, scripts=(), python=False, directories=()):
+    base = 'ros_ws/src/' + name + '/'
+    put(base + 'package.xml', '<?xml version="1.0"?>\n<package format="2">\n'
+        f'  <name>{name}</name><version>0.1.0</version>\n'
+        f'  <description>ROSWork current real-robot {name} package.</description>\n'
+        '  <maintainer email="maintainer@example.invalid">ROSWork maintainer</maintainer>\n'
+        '  <license>Proprietary</license>\n  <buildtool_depend>catkin</buildtool_depend>\n' +
+        ''.join(f'  <depend>{d}</depend>\n' for d in deps) + '</package>\n')
+    # Runtime dependencies remain manifest dependencies; catkin itself supplies setup.
+    put(base + 'CMakeLists.txt', f'cmake_minimum_required(VERSION 3.0.2)\nproject({name})\n'
+        'find_package(catkin REQUIRED)\n' + ('catkin_python_setup()\n' if python else '') +
+        'catkin_package()\n' +
+        ('catkin_install_python(PROGRAMS\n' + ''.join(f'  scripts/{s}\n' for s in scripts) +
+         '  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})\n' if scripts else '') +
+        ('install(DIRECTORY ' + ' '.join(directories) + '\n  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})\n' if directories else ''))
+    if python:
+        put(base + 'setup.py', 'from setuptools import setup\nfrom catkin_pkg.python_setup import generate_distutils_setup\n'
+            f'setup(**generate_distutils_setup(packages=["{name}"], package_dir={{"": "src"}}))\n')
+        put(base + f'src/{name}/__init__.py', '')
+
+def wrapper(package_name, filename, body):
+    put(f'ros_ws/src/{package_name}/scripts/{filename}', '#!/usr/bin/env python3\n' + body + '\n')
+
+def import_ros():
+    # Execute the same reviewed dependency adaptations used by the real stage workspace.
+    ref = DEST / '.migration/reference_ws'
+    evidence = DEST / 'docs/migration/dependency-evidence'
+    module('prepare-stage5').prepare(ROOT, ref, evidence)
+    module('prepare-stage7').prepare(ROOT, ref, evidence)
+    for name in ('ldlidar', 'base_local_planner'):
+        tree((ref / 'src' / name).relative_to(ROOT), 'ros_ws/src/' + name)
+    for name in ('robot_description',):
+        tree((ref / 'src' / name).relative_to(ROOT), 'ros_ws/src/' + name)
+    driver = 'ros_ws/src/chassis_driver/src/chassis_driver/'
+    package('chassis_driver', ['rospy', 'tf', 'geometry_msgs', 'nav_msgs', 'sensor_msgs', 'std_msgs', 'ldlidar'],
+            ['esp32_drive_node.py', 'lidar_bridge_node.py', 'bmi270_node.py'], True)
+    modules = {'stage5m_drive_ros.py': 'drive_node.py', 'diff_drive_kinematics.py': 'kinematics.py',
+               'firmware_odometry.py': 'device_clock.py', 'encoder_velocity.py': 'encoder_velocity.py',
+               'bmi270_tcp_ros.py': 'imu_node.py', 'bmi270_protocol.py': 'imu_protocol.py',
+               'ld14p_stream.py': 'lidar_parser.py', 'ld14p_packets.py': 'lidar_packets.py'}
+    for source, target in modules.items():
+        copy('tools/ros/' + source, driver + target)
+        t = (DEST / (driver + target)).read_text(encoding='utf-8')
+        for old, new in [('from diff_drive_kinematics import', 'from .kinematics import'),
+                         ('from firmware_odometry import', 'from .device_clock import'),
+                         ('from encoder_velocity import', 'from .encoder_velocity import'),
+                         ('from bmi270_protocol import', 'from .imu_protocol import'),
+                         ('from ld14p_packets import', 'from .lidar_packets import')]:
+            t = t.replace(old, new)
+        t = t.split('\nif __name__ == "__main__":')[0]
+        t = t.replace('"/stage5m/', '"/chassis/')
+        put(driver + target, t)
+    # Geometry becomes an instance property with the measured values as defaults.
+    k = (DEST / (driver + 'kinematics.py')).read_text(encoding='utf-8')
+    k = k.replace('def twist_to_counts(linear_x, angular_z):',
+        'def twist_to_counts(linear_x, angular_z, right_m_per_count=RIGHT_METERS_PER_COUNT,\n'
+        '                    left_m_per_count=LEFT_METERS_PER_COUNT, wheel_track=WHEEL_TRACK_M):')
+    start = k.index('def twist_to_counts('); end = k.index('\n\ndef signed_delta', start)
+    part = k[start:end].replace('angular_z * WHEEL_TRACK_M', 'angular_z * wheel_track')
+    part = part.replace('/ RIGHT_METERS_PER_COUNT', '/ right_m_per_count').replace('/ LEFT_METERS_PER_COUNT', '/ left_m_per_count')
+    k = k[:start] + part + k[end:]
+    k = k.replace('def __init__(self, velocity_window=0.30):',
+        'def __init__(self, velocity_window=0.30, right_m_per_count=RIGHT_METERS_PER_COUNT,\n'
+        '                 left_m_per_count=LEFT_METERS_PER_COUNT, wheel_track=WHEEL_TRACK_M):\n'
+        '        self.right_m_per_count = right_m_per_count\n        self.left_m_per_count = left_m_per_count\n'
+        '        self.wheel_track = wheel_track')
+    k = k.replace('* RIGHT_METERS_PER_COUNT', '* self.right_m_per_count').replace('* LEFT_METERS_PER_COUNT', '* self.left_m_per_count')
+    k = k.replace('(dr - dl) / WHEEL_TRACK_M', '(dr - dl) / self.wheel_track')
+    put(driver + 'kinematics.py', k)
+    d = (DEST / (driver + 'drive_node.py')).read_text(encoding='utf-8')
+    d = d.replace('self.odom = EncoderOdometry(self.velocity_window)',
+        'self.wheel_track = float(rospy.get_param("~wheel_track", 0.123))\n'
+        '        diameter = float(rospy.get_param("~wheel_diameter", 0.043))\n'
+        '        right_cpr = float(rospy.get_param("~right_counts_per_revolution", 1476.0))\n'
+        '        left_cpr = float(rospy.get_param("~left_counts_per_revolution", 1473.0))\n'
+        '        if min(diameter, self.wheel_track, right_cpr, left_cpr) <= 0:\n'
+        '            raise ValueError("geometry and encoder parameters must be positive")\n'
+        '        self.right_m_per_count = math.pi * diameter / right_cpr\n'
+        '        self.left_m_per_count = math.pi * diameter / left_cpr\n'
+        '        self.odom = EncoderOdometry(self.velocity_window, self.right_m_per_count,\n'
+        '                                    self.left_m_per_count, self.wheel_track)')
+    d = d.replace('twist_to_counts(message.linear.x, message.angular.z)',
+        'twist_to_counts(message.linear.x, message.angular.z,\n'
+        '                                               self.right_m_per_count, self.left_m_per_count, self.wheel_track)')
+    put(driver + 'drive_node.py', d)
+    wrapper('chassis_driver', 'esp32_drive_node.py',
+            'import rospy\nfrom chassis_driver.drive_node import DriveNode\n'
+            'rospy.init_node("esp32_drive")\nDriveNode().spin()')
+    wrapper('chassis_driver', 'bmi270_node.py', 'from chassis_driver.imu_node import run\nrun()')
+    # Preserve the actual byte monitoring/parser and PTY implementation from the stage run.
+    scan = read('tools/ros/check-stage5l-ros.py')
+    scan = scan[:scan.index('\ndef run(options):')]
+    scan = scan.replace('from ld14p_stream import Parser', 'from .lidar_parser import Parser')
+    scan = scan.replace('def __init__(self, host, evidence):', 'def __init__(self, host, evidence, port=8082):')
+    scan = scan.replace('socket.create_connection((host, 8082)', 'socket.create_connection((host, port)')
+    put(driver + 'lidar_bridge.py', scan)
+    package('chassis_bringup', ['chassis_driver', 'robot_description', 'robot_localization'], directories=['launch', 'config'])
+    copy('13-底盘启动功能包/code/chassis_bringup/param/ekf.yaml', 'ros_ws/src/chassis_bringup/config/ekf.yaml')
+    nav = 'ros_ws/src/robot_navigation/'
+    package('robot_navigation', ['rospy', 'tf', 'rosgraph', 'actionlib_msgs', 'geometry_msgs', 'nav_msgs',
+            'sensor_msgs', 'std_msgs', 'std_srvs', 'chassis_bringup', 'map_server', 'amcl', 'gmapping',
+            'move_base', 'global_planner', 'dwa_local_planner', 'clear_costmap_recovery'],
+            ['navigation_safety_node.py', 'navigation_supervisor_node.py'], True, ['launch', 'config', 'rviz', 'maps'])
+    safety = read('tools/ros/stage7_navigation_safety.py').split('\nif __name__ == "__main__":')[0]
+    safety = safety.replace('"/stage7/', '"/navigation/').replace('"/stage5m/', '"/chassis/')
+    # Keep all original defaults; permit one YAML source for runtime policy.
+    safety = safety.replace('        self.lock = threading.Lock()',
+        '        global MAX_FORWARD, MAX_REVERSE, MAX_ANGULAR, FRONT_STOP_M, REAR_STOP_M, ROTATION_STOP_M\n'
+        '        MAX_FORWARD = float(rospy.get_param("~max_forward", MAX_FORWARD))\n'
+        '        MAX_REVERSE = float(rospy.get_param("~max_reverse", MAX_REVERSE))\n'
+        '        MAX_ANGULAR = float(rospy.get_param("~max_angular", MAX_ANGULAR))\n'
+        '        FRONT_STOP_M = float(rospy.get_param("~front_stop", FRONT_STOP_M))\n'
+        '        REAR_STOP_M = float(rospy.get_param("~rear_stop", REAR_STOP_M))\n'
+        '        ROTATION_STOP_M = float(rospy.get_param("~rotation_stop", ROTATION_STOP_M))\n'
+        '        self.lock = threading.Lock()', 1)
+    put(nav + 'src/robot_navigation/safety.py', safety)
+    wrapper('robot_navigation', 'navigation_safety_node.py',
+            'import rospy\nfrom robot_navigation.safety import SafetyGate\n'
+            'rospy.init_node("navigation_safety")\nSafetyGate()\nrospy.spin()')
+    check = read('tools/ros/check-stage7-real-navigation.py')
+    helpers = check[check.index('def quaternion_yaw('):check.index('\ndef publishers_for(')]
+    put(nav + 'src/robot_navigation/goal_validation.py', '"""Goal/path mathematics extracted from the real navigation harness."""\nimport math\n\n' + helpers)
+    for p in (ROOT / '15-自主导航/code/robot_navigation/param/real_robot').glob('*.yaml'):
+        copy(p.relative_to(ROOT), nav + 'config/' + p.name)
+    copy('15-自主导航/code/robot_navigation/param/params_nav_common/base_global_planner_param.yaml', nav + 'config/base_global_planner_param.yaml')
+    move = read('15-自主导航/code/robot_navigation/launch/move_base.launch').replace('/param/real_robot/', '/config/').replace('/param/params_nav_common/', '/config/')
+    put(nav + 'launch/include/move_base.launch', move)
+    # Stage overrides are retained verbatim and applied in the same order.
+    stage = read('tools/ros/stage7-assets/real_navigation_low_speed.launch')
+    overrides = stage[stage.index('  <param name="/move_base/local_costmap'):stage.rindex('</launch>')]
+    put(nav + 'launch/include/navigation_planners.launch', '<launch>\n'
+        '  <group><remap from="cmd_vel" to="/navigation/raw_cmd_vel"/>\n'
+        '    <remap from="move_base_simple/goal" to="/navigation/validated_goal"/>\n'
+        '    <include file="$(find robot_navigation)/launch/include/move_base.launch"/>\n'
+        '  </group>\n' + overrides + '</launch>\n')
+    loc = read('tools/ros/stage7-assets/real_localization.launch')
+    loc = re.sub(r'  <node pkg="tf".*?/>\s*', '', loc, count=1, flags=re.S)
+    put(nav + 'launch/include/amcl.launch', loc)
+    copy('15-自主导航/code/robot_navigation/launch/include/gmapping.launch', nav + 'launch/include/gmapping.launch')
+    for name in ('slam.rviz', 'navigation.rviz'):
+        copy('15-自主导航/code/robot_navigation/rviz/' + name, nav + 'rviz/' + name)
+    copy('tools/ros/stage7-assets/real_localization.rviz', nav + 'rviz/localization.rviz')
+    put(nav + 'maps/README.md', '将你选择的实车地图 PGM/YAML 放在此目录，或通过 map_file 传入其他路径。\n未默认复制课程或历史地图作为当前实车地图。\n')
+    copy('tools/ros/stage5m-calibration.json', 'docs/hardware/calibration.json')
+    # Reference workspace is only a migration input, never a second runtime source.
+    assert ref.resolve().is_relative_to((DEST / '.migration').resolve())
+    shutil.rmtree(DEST / '.migration')
+
+def import_firmware():
+    old = read('tools/ros/stage5i5-integrated-firmware/main/main.c')
+    prefix = old[:old.index('static QueueHandle_t uart_events;')]
+    macros = '\n'.join(line for line in prefix.splitlines() if line.startswith('#define ')) + '\n'
+    # Use physical names in the board profile, preserving the exact existing pin values.
+    macros = macros.replace('MOTOR_LEFT_', 'MOTOR_A_').replace('MOTOR_RIGHT_', 'MOTOR_B_')
+    macros = macros.replace('ENCODER_LEFT_', 'ENCODER_A_').replace('ENCODER_RIGHT_', 'ENCODER_B_')
+    put('firmware/boards/esp32s3_my_car_v1/board_config.h', '#pragma once\n' + macros)
+    includes = old[:old.index('#ifdef STAGE5M_LIDAR_EN40')]
+    includes = includes.replace('#include "ap_network.h"', '#include "board_config.h"\n#include "ap_network.h"')
+    # All system C files share platform declarations, but keep private state file-local.
+    api = '\n'.join(['void hold_startup_outputs_safe(void);', 'void start_static_chassis_monitor(void);',
+        'void chassis_monitor_task(void *argument);', 'void initialize_nvs(void);', 'void start_ap(void);',
+        'void start_lidar_rx(void);', 'void imu_supervisor_task(void *argument);', 'void lidar_stream_run(void);',
+        'int stream_open_server(uint16_t port);', 'bool send_all(int client, const uint8_t *data, size_t length);'])
+    put('firmware/components/board/include/car_system.h', '#pragma once\n' + includes + '\n' + api + '\n')
+    def between(a, b): return old[old.index(a):old.index(b)]
+    board = 'static volatile uint32_t encoder_edges[4];\n' + between('#ifdef STAGE5M_CLOSED_LOOP_TEST\n/* GPIO15', 'static void check_startup_step')
+    board = board.replace('MOTOR_LEFT_', 'MOTOR_A_').replace('MOTOR_RIGHT_', 'MOTOR_B_')
+    board = board.replace('ENCODER_LEFT_', 'ENCODER_A_').replace('ENCODER_RIGHT_', 'ENCODER_B_')
+    for fn in ('hold_startup_outputs_safe', 'start_static_chassis_monitor', 'chassis_monitor_task'):
+        board = board.replace('static void ' + fn, 'void ' + fn)
+    put('firmware/components/motor/encoder_board.c', '#include "car_system.h"\n' + board)
+    wifi = between('static void check_startup_step', 'static void start_lidar_rx')
+    for fn in ('initialize_nvs', 'start_ap'): wifi = wifi.replace('static void ' + fn, 'void ' + fn)
+    put('firmware/components/transport/wifi_ap.c', '#include "car_system.h"\n' + wifi)
+    tcp = between('static int open_server(uint16_t port)', 'static void imu_stream_task')
+    tcp = tcp.replace('static int open_server', 'int stream_open_server').replace('static bool send_all', 'bool send_all')
+    put('firmware/components/transport/tcp_stream.c', '#include "car_system.h"\n' + tcp)
+    imu = 'static struct bmi2_dev imu_device;\nstatic uint8_t imu_address = IMU_ADDRESS;\n'
+    imu += between('static BMI2_INTF_RETURN_TYPE imu_read', 'static int open_server(uint16_t port)')
+    imu += between('static void imu_stream_task', 'void app_main(void)')
+    imu = imu.replace('static void imu_supervisor_task', 'void imu_supervisor_task').replace('open_server(IMU_STREAM_PORT)', 'stream_open_server(IMU_STREAM_PORT)')
+    put('firmware/components/sensors/bmi270_sensor.c', '#include "car_system.h"\n' + imu)
+    lidar = 'static QueueHandle_t uart_events;\n' + between('static void start_lidar_rx', 'static BMI2_INTF_RETURN_TYPE imu_read')
+    lidar = lidar.replace('static void start_lidar_rx', 'void start_lidar_rx')
+    loop = old[old.index('    int server = open_server(LIDAR_STREAM_PORT);', old.index('void app_main(void)')):]
+    loop = loop.replace('open_server(LIDAR_STREAM_PORT)', 'stream_open_server(LIDAR_STREAM_PORT)')
+    put('firmware/components/sensors/lidar_uart.c', '#include "car_system.h"\n' + lidar + '\nvoid lidar_stream_run(void)\n{\n' + loop)
+    main = old[old.index('void app_main(void)'):old.index('    int server = open_server(LIDAR_STREAM_PORT);', old.index('void app_main(void)'))]
+    put('firmware/main/main.c', '#include "car_system.h"\n\n' + main + '    lidar_stream_run();\n}\n')
+    copy('tools/ros/stage5m-closed-loop-overlay/closed_loop.c', 'firmware/components/control/closed_loop.c')
+    for name in ('closed_loop.h', 'speed_pid.h', 'wheel_tracking.h'):
+        copy('tools/ros/stage5m-closed-loop-overlay/' + name, 'firmware/components/control/include/' + name)
+    copy('tools/ros/stage5m-closed-loop-overlay/command.h', 'firmware/components/protocol/include/command.h')
+    copy('tools/ros/stage5m-closed-loop-overlay/tcp_tx.h', 'firmware/components/transport/include/tcp_tx.h')
+    copy('tools/ros/stage5m-closed-loop-overlay/motor_diagnostics.h', 'firmware/components/diagnostics/include/motor_diagnostics.h')
+    for name in ('ap_network.h', 'quadrature.h'):
+        copy('tools/ros/stage5i5-integrated-firmware/main/' + name, 'firmware/components/board/include/' + name)
+    for name in ('imu_protocol.c', 'imu_protocol.h'):
+        copy('tools/ros/stage5i5-integrated-firmware/main/' + name, 'firmware/components/protocol/' + ('include/' if name.endswith('.h') else '') + name)
+    for name in ('bmi2.c', 'bmi2.h', 'bmi2_defs.h', 'bmi270.c', 'bmi270.h', 'LICENSE'):
+        copy('/' + name, 'firmware/components/bmi270_vendor/' + name)
+    put('firmware/components/bmi270_vendor/CMakeLists.txt', 'idf_component_register(SRCS "bmi2.c" "bmi270.c" INCLUDE_DIRS "." REQUIRES driver)\n')
+    put('firmware/components/board/CMakeLists.txt', 'idf_component_register(INCLUDE_DIRS "include" "../../boards/esp32s3_my_car_v1"\n'
+        '  "../control/include" "../protocol/include" "../transport/include" "../diagnostics/include"\n'
+        '  REQUIRES bmi270_vendor esp_wifi esp_event esp_netif esp_timer lwip driver nvs_flash)\n'
+        'target_compile_definitions(${COMPONENT_LIB} INTERFACE STAGE5M_CLOSED_LOOP_TEST=1 STAGE5M_LOW_SPEED_TEST=1\n'
+        '  STAGE5M_LIDAR_EN40=1 STAGE5M_MOTION_ENABLED=1 STAGE5M_DIAGNOSTIC_TELEMETRY=1 STAGE5M_TRACKING_CONTROL=1)\n')
+    for name, files in [('motor', ['encoder_board.c']), ('transport', ['wifi_ap.c', 'tcp_stream.c']),
+                        ('sensors', ['bmi270_sensor.c', 'lidar_uart.c']), ('control', ['closed_loop.c']), ('protocol', ['imu_protocol.c'])]:
+        put('firmware/components/' + name + '/CMakeLists.txt', 'idf_component_register(SRCS ' + ' '.join('"'+f+'"' for f in files) + '\n  INCLUDE_DIRS ' + ('"include"' if name in ('transport','control','protocol') else '"."') + '\n  REQUIRES board)\n')
+    put('firmware/main/CMakeLists.txt', 'idf_component_register(SRCS "main.c" INCLUDE_DIRS "." REQUIRES board motor transport sensors control protocol)\n')
+    put('firmware/CMakeLists.txt', 'cmake_minimum_required(VERSION 3.16)\ninclude($ENV{IDF_PATH}/tools/cmake/project.cmake)\nproject(ros_car)\n')
+    copy('tools/ros/stage5i5-integrated-firmware/sdkconfig.defaults', 'firmware/sdkconfig.defaults')
+    put('firmware/partitions.csv', '# Name,Type,SubType,Offset,Size\nnvs,data,nvs,0x9000,0x6000\nphy_init,data,phy,0xf000,0x1000\nfactory,app,factory,0x10000,1M\n')
+    # Snapshot source hashes for the aggregate input as well as directly copied files.
+    records.append({'source': 'tools/ros/stage5i5-integrated-firmware/main/main.c',
+        'destination': 'firmware/main/main.c + components/{motor,sensors,transport}',
+        'source_sha256': hashlib.sha256(old.encode()).hexdigest(), 'operation': 'split along existing function boundaries'})
+
+if __name__ == '__main__':
+    if (SRC / 'chassis_driver/package.xml').exists():
+        raise SystemExit('Import already performed; refusing to overwrite the organized project.')
+    import_ros()
+    import_firmware()
+    put('docs/migration/source-map.json', json.dumps(records, ensure_ascii=False, indent=2) + '\n')
+    print('Imported current robot sources; source map:', DEST / 'docs/migration/source-map.json')

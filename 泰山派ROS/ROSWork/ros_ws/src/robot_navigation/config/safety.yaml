@@ -1,0 +1,9 @@
+max_forward: 0.20
+max_reverse: 0.05
+max_angular: 1.0
+teleop_max_forward: 0.20
+teleop_max_reverse: 0.05
+teleop_max_angular: 1.0
+front_stop: 0.25
+rear_stop: 0.20
+rotation_stop: 0.12

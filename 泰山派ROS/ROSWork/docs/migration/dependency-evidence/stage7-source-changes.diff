@@ -1,0 +1,422 @@
+--- original/robot_navigation/launch/navigation_software.launch
++++ working/robot_navigation/launch/navigation_software.launch
+@@ -0,0 +1,13 @@
++<launch>
++  <arg name="map_file"/>
++  <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)" output="screen"/>
++  <include file="$(find robot_navigation)/launch/include/amcl.launch">
++    <arg name="scan_topic" value="/scan"/>
++    <arg name="map_topic" value="/map"/>
++  </include>
++  <include file="$(find robot_navigation)/launch/move_base.launch">
++    <arg name="planner" value="dwa"/>
++    <arg name="simulation" value="false"/>
++    <arg name="use_dijkstra" value="true"/>
++  </include>
++</launch>
+--- original/robot_navigation/launch/real_localization.launch
++++ working/robot_navigation/launch/real_localization.launch
+@@ -0,0 +1,54 @@
++<launch>
++  <arg name="map_file"/>
++  <arg name="scan_topic" default="/scan"/>
++
++  <node pkg="map_server" name="map_server" type="map_server"
++        args="$(arg map_file)" output="screen"/>
++
++  <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_laser_link"
++        args="-0.0064435 0.002216 0.128664 3.1416 0 0 base_footprint laser_link 100"/>
++
++  <node pkg="amcl" name="amcl" type="amcl" clear_params="true" output="screen">
++    <remap from="scan" to="$(arg scan_topic)"/>
++    <param name="use_map_topic" value="false"/>
++    <param name="global_frame_id" value="map"/>
++    <param name="odom_frame_id" value="odom"/>
++    <param name="base_frame_id" value="base_footprint"/>
++    <param name="odom_model_type" value="diff"/>
++    <!-- Direct wheel encoders are the only odometry source.  Keep enough
++         uncertainty for wheel slip, but do not spread the cloud so broadly
++         that an incomplete map can pull a 5cm move into a remote hypothesis. -->
++    <param name="odom_alpha1" value="0.05"/>
++    <param name="odom_alpha2" value="0.05"/>
++    <param name="odom_alpha3" value="0.10"/>
++    <param name="odom_alpha4" value="0.10"/>
++    <param name="odom_alpha5" value="0.1"/>
++    <param name="laser_model_type" value="likelihood_field"/>
++    <param name="laser_max_beams" value="60"/>
++    <param name="laser_max_range" value="8.0"/>
++    <param name="laser_likelihood_max_dist" value="2.0"/>
++    <param name="laser_z_hit" value="0.5"/>
++    <param name="laser_z_short" value="0.05"/>
++    <param name="laser_z_max" value="0.05"/>
++    <param name="laser_z_rand" value="0.5"/>
++    <param name="laser_sigma_hit" value="0.2"/>
++    <param name="laser_lambda_short" value="0.1"/>
++    <param name="min_particles" value="300"/>
++    <param name="max_particles" value="1000"/>
++    <param name="kld_err" value="0.05"/>
++    <param name="kld_z" value="0.99"/>
++    <param name="update_min_d" value="0.05"/>
++    <param name="update_min_a" value="0.05"/>
++    <param name="resample_interval" value="1"/>
++    <param name="transform_tolerance" value="1.0"/>
++    <param name="gui_publish_rate" value="10.0"/>
++    <param name="recovery_alpha_slow" value="0.0"/>
++    <param name="recovery_alpha_fast" value="0.0"/>
++    <param name="initial_pose_x" value="0.0"/>
++    <param name="initial_pose_y" value="0.0"/>
++    <param name="initial_pose_a" value="0.0"/>
++    <param name="initial_cov_xx" value="0.25"/>
++    <param name="initial_cov_yy" value="0.25"/>
++    <param name="initial_cov_aa" value="0.0685"/>
++  </node>
++</launch>
+--- original/robot_navigation/launch/real_navigation_low_speed.launch
++++ working/robot_navigation/launch/real_navigation_low_speed.launch
+@@ -0,0 +1,55 @@
++<launch>
++  <arg name="map_file"/>
++  <arg name="scan_topic" default="/scan"/>
++
++  <include file="$(find robot_navigation)/launch/real_localization.launch">
++    <arg name="map_file" value="$(arg map_file)"/>
++    <arg name="scan_topic" value="$(arg scan_topic)"/>
++  </include>
++
++  <group>
++    <remap from="cmd_vel" to="/stage7/raw_cmd_vel"/>
++    <remap from="move_base_simple/goal" to="/stage7/validated_goal"/>
++    <include file="$(find robot_navigation)/launch/move_base.launch">
++      <arg name="planner" value="dwa"/>
++      <arg name="simulation" value="false"/>
++      <arg name="use_dijkstra" value="true"/>
++    </include>
++  </group>
++
++  <param name="/move_base/local_costmap/global_frame" value="odom"/>
++  <param name="/move_base/local_costmap/transform_tolerance" value="1.0"/>
++  <param name="/move_base/DWAPlannerROS/global_frame_id" value="odom"/>
++  <param name="/move_base/controller_frequency" value="10.0"/>
++  <param name="/move_base/DWAPlannerROS/max_vel_x" value="0.050"/>
++  <param name="/move_base/DWAPlannerROS/min_vel_x" value="-0.015"/>
++  <param name="/move_base/DWAPlannerROS/max_vel_trans" value="0.050"/>
++  <param name="/move_base/DWAPlannerROS/min_vel_trans" value="0.015"/>
++  <param name="/move_base/DWAPlannerROS/trans_stopped_vel" value="0.005"/>
++  <param name="/move_base/DWAPlannerROS/max_vel_theta" value="0.25"/>
++  <!-- Keep 0.25rad/s as the cap, but allow gentle heading corrections.  With
++       min=max the previous controller could only alternate between a hard
++       turn and no turn, which made short paths oscillate. -->
++  <param name="/move_base/DWAPlannerROS/min_vel_theta" value="0.08"/>
++  <param name="/move_base/DWAPlannerROS/theta_stopped_vel" value="0.02"/>
++  <!-- At 10Hz these limits must reach the minimum sampled speeds from rest. -->
++  <param name="/move_base/DWAPlannerROS/acc_lim_x" value="0.30"/>
++  <param name="/move_base/DWAPlannerROS/acc_lim_theta" value="0.8"/>
++  <param name="/move_base/DWAPlannerROS/sim_time" value="1.8"/>
++  <param name="/move_base/DWAPlannerROS/vx_samples" value="6"/>
++  <param name="/move_base/DWAPlannerROS/vtheta_samples" value="20"/>
++  <param name="/move_base/DWAPlannerROS/penalize_negative_x" value="true"/>
++  <param name="/move_base/DWAPlannerROS/forward_point_distance" value="0.10"/>
++  <param name="/move_base/DWAPlannerROS/xy_goal_tolerance" value="0.15"/>
++  <param name="/move_base/DWAPlannerROS/yaw_goal_tolerance" value="0.35"/>
++  <param name="/move_base/DWAPlannerROS/latch_xy_goal_tolerance" value="true"/>
++  <param name="/move_base/oscillation_timeout" value="40.0"/>
++  <param name="/move_base/oscillation_distance" value="0.01"/>
++  <param name="/move_base/recovery_behavior_enabled" value="true"/>
++  <param name="/move_base/clearing_rotation_allowed" value="false"/>
++  <param name="/move_base/controller_patience" value="4.0"/>
++  <rosparam param="/move_base/recovery_behaviors">
++    - {name: clear_dynamic_costmap, type: clear_costmap_recovery/ClearCostmapRecovery}
++  </rosparam>
++  <param name="/move_base/clear_dynamic_costmap/reset_distance" value="0.50"/>
++</launch>
+--- original/robot_navigation/launch/real_planning_preview.launch
++++ working/robot_navigation/launch/real_planning_preview.launch
+@@ -0,0 +1,22 @@
++<launch>
++  <arg name="map_file"/>
++  <arg name="scan_topic" default="/scan"/>
++
++  <include file="$(find robot_navigation)/launch/real_localization.launch">
++    <arg name="map_file" value="$(arg map_file)"/>
++    <arg name="scan_topic" value="$(arg scan_topic)"/>
++  </include>
++
++  <group>
++    <remap from="cmd_vel" to="/stage7/planner_cmd_vel"/>
++    <include file="$(find robot_navigation)/launch/move_base.launch">
++      <arg name="planner" value="dwa"/>
++      <arg name="simulation" value="false"/>
++      <arg name="use_dijkstra" value="true"/>
++    </include>
++  </group>
++
++  <!-- The real encoder odometry frame is odom, not the synthetic odom_combined frame. -->
++  <param name="/move_base/local_costmap/global_frame" value="odom"/>
++  <param name="/move_base/DWAPlannerROS/global_frame_id" value="odom"/>
++</launch>
+--- original/robot_navigation/rviz/real_localization.rviz
++++ working/robot_navigation/rviz/real_localization.rviz
+@@ -0,0 +1,108 @@
++Panels:
++  - Class: rviz/Displays
++    Name: Displays
++  - Class: rviz/Tool Properties
++    Name: Tool Properties
++  - Class: rviz/Views
++    Name: Views
++Visualization Manager:
++  Class: ""
++  Displays:
++    - Alpha: 1
++      Class: rviz/Map
++      Color Scheme: map
++      Draw Behind: true
++      Enabled: true
++      Name: Saved Map
++      Topic: /map
++      Unreliable: false
++      Use Timestamp: false
++      Value: true
++    - Alpha: 1
++      Autocompute Intensity Bounds: true
++      Autocompute Value Bounds:
++        Max Value: 10
++        Min Value: -10
++        Value: true
++      Axis: Z
++      Channel Name: intensity
++      Class: rviz/LaserScan
++      Color: 255; 40; 40
++      Color Transformer: FlatColor
++      Decay Time: 0
++      Enabled: true
++      Name: Real Laser Scan
++      Position Transformer: XYZ
++      Queue Size: 10
++      Selectable: true
++      Size (Pixels): 3
++      Size (m): 0.03
++      Style: Flat Squares
++      Topic: /scan
++      Unreliable: false
++      Use Fixed Frame: true
++      Use rainbow: false
++      Value: true
++    - Alpha: 0.7
++      Arrow Length: 0.2
++      Axes Length: 0.2
++      Axes Radius: 0.01
++      Class: rviz/PoseArray
++      Color: 30; 144; 255
++      Enabled: true
++      Head Length: 0.07
++      Head Radius: 0.03
++      Name: AMCL Particles
++      Queue Size: 10
++      Shaft Length: 0.15
++      Shaft Radius: 0.01
++      Shape: Arrow (Flat)
++      Topic: /particlecloud
++      Unreliable: false
++      Value: true
++    - Class: rviz/TF
++      Enabled: true
++      Frame Timeout: 15
++      Marker Alpha: 0.8
++      Marker Scale: 0.5
++      Name: TF
++      Show Arrows: true
++      Show Axes: true
++      Show Names: true
++      Update Interval: 0
++      Value: true
++  Enabled: true
++  Global Options:
++    Background Color: 38; 38; 42
++    Default Light: true
++    Fixed Frame: map
++    Frame Rate: 30
++  Name: root
++  Tools:
++    - Class: rviz/Interact
++      Hide Inactive Objects: true
++    - Class: rviz/MoveCamera
++    - Class: rviz/Select
++    - Class: rviz/FocusCamera
++    - Class: rviz/Measure
++    - Class: rviz/SetInitialPose
++      Theta std deviation: 0.261799
++      Topic: /initialpose
++      X std deviation: 0.5
++      Y std deviation: 0.5
++  Value: true
++  Views:
++    Current:
++      Angle: 0
++      Class: rviz/TopDownOrtho
++      Name: Current View
++      Near Clip Distance: 0.01
++      Scale: 55
++      Target Frame: map
++      X: 0
++      Y: 0
++Window Geometry:
++  Height: 820
++  Width: 1180
++  X: 80
++  Y: 60
+--- original/robot_navigation/rviz/real_planning_preview.rviz
++++ working/robot_navigation/rviz/real_planning_preview.rviz
+@@ -0,0 +1,152 @@
++Panels:
++  - Class: rviz/Displays
++    Name: Displays
++  - Class: rviz/Tool Properties
++    Name: Tool Properties
++  - Class: rviz/Views
++    Name: Views
++Visualization Manager:
++  Class: ""
++  Displays:
++    - Alpha: 1
++      Class: rviz/Map
++      Color Scheme: map
++      Draw Behind: true
++      Enabled: true
++      Name: Saved Map
++      Topic: /map
++      Unreliable: false
++      Use Timestamp: false
++      Value: true
++    - Alpha: 0.35
++      Class: rviz/Map
++      Color Scheme: costmap
++      Draw Behind: false
++      Enabled: true
++      Name: Global Costmap
++      Topic: /move_base/global_costmap/costmap
++      Unreliable: false
++      Use Timestamp: false
++      Value: true
++    - Alpha: 0.55
++      Class: rviz/Map
++      Color Scheme: costmap
++      Draw Behind: false
++      Enabled: true
++      Name: Local Costmap
++      Topic: /move_base/local_costmap/costmap
++      Unreliable: false
++      Use Timestamp: false
++      Value: true
++    - Alpha: 1
++      Autocompute Intensity Bounds: true
++      Autocompute Value Bounds:
++        Max Value: 10
++        Min Value: -10
++        Value: true
++      Axis: Z
++      Channel Name: intensity
++      Class: rviz/LaserScan
++      Color: 255; 40; 40
++      Color Transformer: FlatColor
++      Decay Time: 0
++      Enabled: true
++      Name: Real Laser Scan
++      Position Transformer: XYZ
++      Queue Size: 10
++      Selectable: true
++      Size (Pixels): 3
++      Size (m): 0.03
++      Style: Flat Squares
++      Topic: /scan
++      Unreliable: false
++      Use Fixed Frame: true
++      Use rainbow: false
++      Value: true
++    - Alpha: 1
++      Buffer Length: 1
++      Class: rviz/Path
++      Color: 20; 220; 80
++      Enabled: true
++      Line Style: Lines
++      Line Width: 0.04
++      Name: Global Plan
++      Pose Style: None
++      Queue Size: 10
++      Topic: /move_base/GlobalPlanner/plan
++      Unreliable: false
++      Value: true
++    - Alpha: 1
++      Buffer Length: 1
++      Class: rviz/Path
++      Color: 255; 190; 30
++      Enabled: true
++      Line Style: Lines
++      Line Width: 0.05
++      Name: Local Plan
++      Pose Style: None
++      Queue Size: 10
++      Topic: /move_base/DWAPlannerROS/local_plan
++      Unreliable: false
++      Value: true
++    - Alpha: 0.6
++      Arrow Length: 0.2
++      Axes Length: 0.2
++      Axes Radius: 0.01
++      Class: rviz/PoseArray
++      Color: 30; 144; 255
++      Enabled: true
++      Name: AMCL Particles
++      Queue Size: 10
++      Shape: Arrow (Flat)
++      Topic: /particlecloud
++      Unreliable: false
++      Value: true
++    - Class: rviz/TF
++      Enabled: true
++      Frame Timeout: 15
++      Marker Alpha: 0.8
++      Marker Scale: 0.5
++      Name: TF
++      Show Arrows: true
++      Show Axes: true
++      Show Names: true
++      Update Interval: 0
++      Value: true
++  Enabled: true
++  Global Options:
++    Background Color: 38; 38; 42
++    Default Light: true
++    Fixed Frame: map
++    Frame Rate: 30
++  Name: root
++  Tools:
++    - Class: rviz/Interact
++      Hide Inactive Objects: true
++    - Class: rviz/MoveCamera
++    - Class: rviz/Select
++    - Class: rviz/FocusCamera
++    - Class: rviz/Measure
++    - Class: rviz/SetInitialPose
++      Theta std deviation: 0.087266
++      Topic: /initialpose
++      X std deviation: 0.05
++      Y std deviation: 0.05
++    - Class: rviz/SetGoal
++      Topic: /move_base_simple/goal
++  Value: true
++  Views:
++    Current:
++      Angle: 0
++      Class: rviz/TopDownOrtho
++      Name: Current View
++      Near Clip Distance: 0.01
++      Scale: 55
++      Target Frame: map
++      X: 0
++      Y: 0
++Window Geometry:
++  Height: 820
++  Width: 1180
++  X: 80
++  Y: 60

@@ -1,0 +1,25 @@
+<launch>
+  <arg name="host" default=""/>
+  <arg name="robot_config" default="$(find chassis_bringup)/config/robots/my_car_v1.yaml"/>
+  <arg name="connection_config" default="$(find chassis_bringup)/config/connection.yaml"/>
+  <arg name="enable_lidar" default="true"/>
+  <arg name="use_ekf" default="false"/>
+  <arg name="manual_only" default="false"/>
+  <include file="$(find robot_description)/launch/robot_model.launch"/>
+  <node pkg="chassis_driver" type="esp32_drive_node.py" name="esp32_drive" output="screen" required="true">
+    <rosparam command="load" file="$(arg connection_config)"/>
+    <rosparam command="load" file="$(arg robot_config)"/>
+    <param if="$(eval arg('host') != '')" name="host" value="$(arg host)"/>
+    <param name="manual_only" value="$(arg manual_only)"/>
+    <param name="odom_topic" value="$(eval '/wheel/odom' if arg('use_ekf') else '/odom')"/>
+    <param name="publish_odom_tf" value="$(eval not arg('use_ekf'))"/>
+  </node>
+  <include if="$(arg enable_lidar)" file="$(find chassis_bringup)/launch/lidar.launch">
+    <arg name="host" value="$(arg host)"/>
+    <arg name="connection_config" value="$(arg connection_config)"/>
+  </include>
+  <include if="$(arg use_ekf)" file="$(find chassis_bringup)/launch/imu_ekf.launch">
+    <arg name="host" value="$(arg host)"/>
+    <arg name="connection_config" value="$(arg connection_config)"/>
+  </include>
+</launch>

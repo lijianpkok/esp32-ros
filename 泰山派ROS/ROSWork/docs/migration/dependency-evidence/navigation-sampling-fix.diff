@@ -1,0 +1,12 @@
+--- upstream/velocity_iterator.h
++++ working/velocity_iterator.h
+@@ -50,6 +50,9 @@
+       VelocityIterator(double min, double max, int num_samples):
+         current_index(0)
+       {
++        // Empty intersection of acceleration and configured velocity bounds.
++        // Never walk backwards and return commands outside those bounds.
++        if (min > max) return;
+         if (min == max) {
+           samples_.push_back(min);
+         } else {

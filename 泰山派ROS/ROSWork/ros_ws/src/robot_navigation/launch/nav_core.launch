@@ -1,0 +1,8 @@
+<launch>
+  <arg name="map_file"/>
+  <include file="$(find robot_navigation)/launch/include/amcl.launch">
+    <arg name="map_file" value="$(arg map_file)"/>
+  </include>
+  <include file="$(find robot_navigation)/launch/include/navigation_planners.launch"/>
+  <node pkg="robot_navigation" type="navigation_supervisor_node.py" name="navigation_supervisor" output="screen" required="true"/>
+</launch>

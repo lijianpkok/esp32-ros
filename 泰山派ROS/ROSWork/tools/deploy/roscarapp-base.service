@@ -1,0 +1,18 @@
+[Unit]
+Description=ROSWork RosCarApp base, safety, rosbridge and map manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=robot
+WorkingDirectory=/userdata/ROSWork
+Environment=ROS_LOG_DIR=/userdata/ROSWork/outputs/ros/app-logs
+ExecStart=/bin/bash -c 'source /opt/ros/noetic/setup.bash && source /userdata/ROSWork/ros_ws/devel/setup.bash && exec roslaunch robot_navigation app_base.launch'
+KillSignal=SIGINT
+KillMode=control-group
+TimeoutStopSec=50
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,43 @@
+# Python / editor
+**/__pycache__/
+*.py[cod]
+*.log
+*.user
+
+# ROS / ESP-IDF build products
+**/build/
+**/devel/
+**/install/
+**/.catkin_tools/
+**/managed_components/
+**/sdkconfig.old
+**/CMakeCache.txt
+**/CMakeFiles/
+**/*.o
+**/*.a
+**/*.elf
+**/*.bin
+**/*.map
+**/compile_commands.json
+**/CMakeLists.txt.user
+
+# Local-only credentials and generated device identity
+**/wifi_credentials.h
+**/ros_chat_private_key.der
+**/ros_chat_certificate.der
+**/ros_chat_auth_digest.bin
+**/*.xiaozhi-pair
+**/.env
+**/.env.*
+**/secrets.*
+
+# Runtime / large generated data
+**/*.bag
+**/*.bag.active
+**/outputs/
+**/local/
+
+# Legacy repository exclusions
+/firmware/boards/esp32s3_my_car_v1/wifi_credentials.h
+/ros_ws/src/CMakeLists.txt
+/maps/

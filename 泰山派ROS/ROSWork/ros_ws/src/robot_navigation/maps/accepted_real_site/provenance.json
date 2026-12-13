@@ -1,0 +1,7 @@
+{
+  "source_run": "outputs/ros/stage6-real-driven-mapping-runs/run.keFEy7sP",
+  "mapping_status": "PASS_REAL_LOW_SPEED_DRIVEN_MAPPING",
+  "navigation_evidence": "outputs/ros/stage7-real-navigation-runs/run.XuseE7FL",
+  "pgm_sha256": "a97132dc2eade65eecc6cd3aaf2bd79f08b445f388624549eca47a8733a88a15",
+  "note": "Historical real-site map; select explicitly and confirm the environment matches."
+}

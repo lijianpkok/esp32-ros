@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小智音频测试</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #162734; background: #f3f7f7; }
+  body { margin: 0; }
+  main { max-width: 35rem; margin: 8vh auto; padding: 1.6rem; background: #fff; border: 1px solid #d4e0e1; border-radius: .8rem; }
+  h1 { margin: 0 0 1.2rem; font-size: 1.65rem; }
+  label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  input, button { font: inherit; border-radius: .4rem; padding: .5rem .65rem; }
+  input { box-sizing: border-box; width: 100%; border: 1px solid #84959d; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  button { background: #1a5e5f; color: white; border: 1px solid #1a5e5f; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  audio { width: 100%; }
+  #status { min-height: 1.55em; }
+  a { color: #145357; }
+  @media (max-width: 42rem) { main { margin: 1rem; } }
+</style>
+<main>
+  <h1>小智音频测试</h1>
+  <label for="key">测试密钥</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false" maxlength="32" placeholder="填入首次启动串口显示的密钥">
+  <div class="actions">
+    <button id="record" type="button">录音 3 秒</button>
+    <button id="continuous" type="button">开始连续录音</button>
+    <button id="stop" type="button">停止录音</button>
+    <button id="play" type="button">在板上播放提示音</button>
+    <button id="chat" type="button">开始小智对话</button>
+    <button id="slots" type="button" hidden>下载四槽 WAV</button>
+  </div>
+  <p id="status" role="status">准备好后点击录音，对车上的麦克风说话。</p>
+  <audio id="recording" controls preload="metadata" hidden></audio>
+  <p id="download" hidden><a download="xiaozhi-recording.wav">下载 WAV</a></p>
+  <a href="/diagnostics" target="_blank" rel="noopener">查看设备诊断</a>
+</main>
+<script>
+  const key = document.querySelector('#key');
+  const record = document.querySelector('#record');
+  const continuous = document.querySelector('#continuous');
+  const stop = document.querySelector('#stop');
+  const play = document.querySelector('#play');
+  const chat = document.querySelector('#chat');
+  const slots = document.querySelector('#slots');
+  const status = document.querySelector('#status');
+  const player = document.querySelector('#recording');
+  const download = document.querySelector('#download');
+  const wavLink = download.querySelector('a');
+  let audioUrl;
+  let recordingSummary = '';
+
+  async function request(path, method = 'GET') {
+    const response = await fetch(`/audio-test/${path}`, {
+      method, cache: 'no-store', headers: {'X-Audio-Test-Key': key.value.trim()}
+    });
+    if (response.status === 401) throw new Error('测试密钥不正确。');
+    if (response.status === 409) {
+      const result = await response.json();
+      if (result.error === 'rx_only') throw new Error('当前是只录音测试版，板载播放已停用。');
+      if (result.error === 'requires_rx_only') throw new Error('连续录音需要单 RX 对照固件。');
+      if (result.error === 'chat_unavailable') throw new Error('设备尚未空闲或此固件未启用双向音频。');
+      throw new Error('音频忙或未就绪，稍后重试。');
+    }
+    if (!response.ok) throw new Error(`设备返回 HTTP ${response.status}。`);
+    return response;
+  }
+
+  async function waitFor(field, expected) {
+    const deadline = Date.now() + 8000;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 350));
+      const state = await (await request('status')).json();
+      if (state[field] === 'busy') throw new Error('音频忙，稍后重试。');
+      if (state[field] === 'failed') throw new Error('未采到录音，请检查音频诊断。');
+      if (state[field] === expected) return state;
+      if (field === 'record' && state.record === 'idle') throw new Error('设备上没有录音。');
+    }
+    throw new Error('等待设备处理超时。');
+  }
+
+  function hideRecording() {
+    slots.hidden = true;
+    player.hidden = download.hidden = true;
+    player.removeAttribute('src');
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = undefined;
+  }
+
+  async function showRecording() {
+    const result = await waitFor('record', 'ready');
+    const wav = await (await request('recording.wav')).arrayBuffer();
+    if (wav.byteLength !== 44 + result.samples * 2 ||
+        new DataView(wav).getUint32(4, true) + 8 !== wav.byteLength) {
+      throw new Error('收到的 WAV 长度与设备记录不符，请重新录音。');
+    }
+    audioUrl = URL.createObjectURL(new Blob([wav], {type: 'audio/wav'}));
+    const duration = (result.samples / 24000).toFixed(2);
+    recordingSummary = result.peak === 0
+      ? `保留 ${duration} 秒，所有样本为 0。请查看设备诊断。`
+      : `保留 ${duration} 秒，PCM 峰值 ${result.peak}，可在浏览器回听。`;
+    status.textContent = recordingSummary;
+    wavLink.href = audioUrl;
+    player.src = audioUrl;
+    player.hidden = download.hidden = false;
+    slots.hidden = !result.tdm;
+    player.load();
+  }
+
+  async function downloadSlots() {
+    const result = await waitFor('record', 'ready');
+    const wav = await (await request('recording.wav?tdm=1')).arrayBuffer();
+    if (wav.byteLength !== 44 + result.samples * 8 ||
+        new DataView(wav).getUint32(4, true) + 8 !== wav.byteLength) {
+      throw new Error('收到的四槽 WAV 长度与设备记录不符。');
+    }
+    const url = URL.createObjectURL(new Blob([wav], {type: 'audio/wav'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'xiaozhi-tdm-4ch.wav';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function run(action) {
+    record.disabled = continuous.disabled = stop.disabled = play.disabled = chat.disabled = slots.disabled = key.disabled = true;
+    try {
+      if (action === 'record') {
+        hideRecording();
+        status.textContent = '录音中，请对车上的麦克风说话。';
+        await request('record', 'POST');
+        await showRecording();
+      } else if (action === 'record-continuous') {
+        await request(action, 'POST');
+        hideRecording();
+        await waitFor('record', 'recording');
+        status.textContent = '连续录音已启动，可测 I²S 时钟。停止后可回听最后 3 秒。';
+      } else if (action === 'stop') {
+        status.textContent = '正在停止录音。';
+        await request(action, 'POST');
+        hideRecording();
+        await showRecording();
+      } else if (action === 'slots') {
+        await downloadSlots();
+      } else if (action === 'chat') {
+        await request('chat', 'POST');
+        status.textContent = '对话请求已发送，正在等待小智开始收听。';
+        const deadline = Date.now() + 10000;
+        while (Date.now() < deadline) {
+          await new Promise(resolve => setTimeout(resolve, 300));
+          const response = await fetch('/diagnostics', {cache:'no-store'});
+          if (!response.ok) continue;
+          const device = await response.json();
+          if (device.app_state === 'listening' && !device.mic_capture_running) {
+            status.textContent = '小智正在收听，请对小车说一句话。';
+            return;
+          }
+        }
+        throw new Error('还未进入收听状态，请查看设备诊断。');
+      } else {
+        status.textContent = '等待设备播放提示音。';
+        await request('play', 'POST');
+        await waitFor('play', 'submitted');
+        status.textContent = '提示音已提交。接有扬声器时请听是否出声。';
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      record.disabled = continuous.disabled = stop.disabled = play.disabled = chat.disabled = slots.disabled = key.disabled = false;
+    }
+  }
+
+  record.addEventListener('click', () => run('record'));
+  continuous.addEventListener('click', () => run('record-continuous'));
+  stop.addEventListener('click', () => run('stop'));
+  play.addEventListener('click', () => run('play'));
+  chat.addEventListener('click', () => run('chat'));
+  slots.addEventListener('click', () => run('slots'));
+  player.addEventListener('error', () => {
+    if (!player.hidden) status.textContent = `${recordingSummary} 浏览器无法回听时可下载 WAV。`;
+  });
+</script>
+</html>

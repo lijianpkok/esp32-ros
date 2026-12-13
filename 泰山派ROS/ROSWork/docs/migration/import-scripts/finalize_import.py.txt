@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Finish the initial import: portable tools, regression tests and provenance."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import shutil
+
+P = Path(__file__).resolve().parents[2]
+OLD = P.parent
+
+def put(name, text):
+    p = P / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding='utf-8', newline='\n')
+
+def copy(source, target):
+    p = P / target
+    p.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(OLD / source, p)
+
+for old, new in [('test-stage5m-kinematics.py', 'test_kinematics.py'),
+                 ('test-firmware-odometry.py', 'test_device_clock.py'),
+                 ('test-stage7-navigation-safety.py', 'test_safety.py')]:
+    text = (OLD / 'tools/ros' / old).read_text(encoding='utf-8')
+    text = text.replace('from diff_drive_kinematics import', 'from chassis_driver.kinematics import')
+    text = text.replace('from firmware_odometry import', 'from chassis_driver.device_clock import')
+    text = text.replace('from stage7_navigation_safety import', 'from robot_navigation.safety import')
+    put('tests/ros/' + new, text)
+for name in ('test-stage5m-closed-loop.c', 'test-stage5m-speed-pid.c', 'test-stage5m-motor-diagnostics.c',
+             'test-stage5m-wheel-tracking.c', 'test-stage5m-tcp-tx.c', 'test-stage5i5-protocol.c',
+             'stage5m-wheel-plant.h', 'test-stage5m-wheel-tracking-plants.h'):
+    copy('tools/ros/' + name, 'tests/firmware/' + name)
+
+# Keep hardware-sensitive flash and diagnostic orchestration as an explicitly
+# historical compatibility suite. Paths are relocated; runtime drive/safety shims
+# import the new packages, so the suite does not maintain another controller.
+for name in ('motor_diagnostic_session.py', 'review-motor-session.py', 'stage5m-calibration.json',
+             'navigation_diagnostics.py', 'analyze-stage7-navigation.py', 'inspect-stage7-bag.py',
+             'bmi270_bias_calibrator.py'):
+    copy('tools/ros/' + name, 'tools/diagnostics/' + name)
+copy('tools/ros/flash-stage5m-calibration.py', 'tools/flash/legacy_flash_reference.py')
+
+# Record source licenses, without assigning a new license to imported code.
+for package in ('chassis_driver', 'chassis_bringup', 'robot_navigation'):
+    path = P / 'ros_ws/src' / package / 'package.xml'
+    text = path.read_text(encoding='utf-8').replace('<license>Proprietary</license>', '<license>TODO</license>')
+    if package == 'robot_navigation':
+        text = text.replace('</package>', '  <depend>move_base_msgs</depend>\n</package>')
+    path.write_text(text, encoding='utf-8', newline='\n')
+
+put('dependencies/README.md', '''# 固定依赖
+
+`ros_ws/src/ldlidar` 是当前 prepare-stage5 流程生成的驱动，含关闭线程竞态修复和整圈中点时间近似；不是未修改的厂家副本。
+`ros_ws/src/base_local_planner` 来自 navigation 1.17.3，提交 f13af47ee2bca6c3bf99db2965e46e55303f6e66，含空速度区间修复。
+对应补丁、上游哈希见 `docs/migration/dependency-evidence/`。
+BMI270 官方 API 已随固件纳入 `firmware/components/bmi270_vendor`，保留其 LICENSE。
+其他 ROS 系统包通过 package.xml/rosdep 和 Dockerfile 声明。
+这些已准备好的依赖源码直接参与构建，构建时无需再访问旧工程或执行补丁生成器。
+''')
+
+put('.gitignore', '''__pycache__/
+*.pyc
+ros_ws/build/
+ros_ws/devel/
+ros_ws/install/
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+outputs/
+data/
+''')
+put('docker/Dockerfile.noetic', '''FROM ros:noetic-ros-base-focal
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \\
+    build-essential python3-setuptools python3-numpy python3-yaml python3-rosdep \\
+    ros-noetic-tf ros-noetic-tf2-ros ros-noetic-rviz ros-noetic-joint-state-publisher \\
+    ros-noetic-robot-state-publisher ros-noetic-robot-localization ros-noetic-gmapping \\
+    ros-noetic-navigation ros-noetic-map-server ros-noetic-xacro && rm -rf /var/lib/apt/lists/*
+ENV DISABLE_ROS1_EOL_WARNINGS=1
+WORKDIR /project
+''')
+put('docker/README.md', '''# 构建环境
+
+ROS: `docker build -f docker/Dockerfile.noetic -t roswork:noetic .`
+ESP-IDF: 使用 `espressif/idf:v5.1.4`。构建脚本支持 ROSWORK_ROS_IMAGE 和 ROSWORK_IDF_IMAGE。
+开发环境使用 Ubuntu 20.04/ROS Noetic；Windows 可通过 WSL2 与 Docker 运行脚本。
+本项目不要求固定盘符、用户名、旧 /course 目录或旧 Docker volume。
+实车网络连接和 RViz 显示转发需要宿主机配置；离线构建不需要这些条件。
+''')
+
+# Native Linux/WSL entry points. No device access or output motion.
+put('tools/build/build_ros.sh', '''#!/usr/bin/env bash
+set -Eeuo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+source /opt/ros/noetic/setup.bash
+cd "$project_dir/ros_ws"
+catkin_make "$@"
+''')
+put('tools/build/build_firmware.sh', '''#!/usr/bin/env bash
+set -Eeuo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+source "${IDF_PATH:?Source ESP-IDF 5.1.4 first}/export.sh"
+cd "$project_dir/firmware"
+idf.py set-target esp32s3
+idf.py build
+''')
+put('tools/build/verify_in_containers.sh', '''#!/usr/bin/env bash
+set -Eeuo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+out="$project_dir/outputs/verification/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out/ros" "$out/firmware"
+ros_image="${ROSWORK_ROS_IMAGE:-roswork:noetic}"
+idf_image="${ROSWORK_IDF_IMAGE:-espressif/idf:v5.1.4}"
+docker image inspect "$ros_image" --format '{{.Id}}' > "$out/ros-image.txt"
+docker image inspect "$idf_image" --format '{{.Id}}' > "$out/idf-image.txt"
+docker run --rm --network none --env HOME=/tmp --env PYTHONDONTWRITEBYTECODE=1 \\
+  --mount "type=bind,source=$project_dir,target=/project,readonly" \\
+  --mount "type=bind,source=$out/ros,target=/evidence" "$ros_image" \\
+  bash /project/tools/build/verify_ros_container.sh 2>&1 | tee "$out/ros.log"
+docker run --rm --network none --env HOME=/tmp \\
+  --mount "type=bind,source=$project_dir,target=/project,readonly" \\
+  --mount "type=bind,source=$out/firmware,target=/evidence" "$idf_image" \\
+  bash /project/tools/build/verify_firmware_container.sh 2>&1 | tee "$out/firmware.log"
+printf 'Verification artifacts: %s\\n' "$out"
+''')
+put('tools/build/verify_ros_container.sh', '''#!/usr/bin/env bash
+set -Eeuo pipefail
+source /opt/ros/noetic/setup.bash
+mkdir -p /tmp/roswork_ws
+cp -a /project/ros_ws/src /tmp/roswork_ws/src
+find /tmp/roswork_ws/src -path '*/scripts/*.py' -exec chmod +x {} +
+cd /tmp/roswork_ws
+catkin_make -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/evidence/install -j2 -l2
+catkin_make install -j2 -l2
+source /evidence/install/setup.bash
+cd /tmp
+python3 -m unittest discover -s /project/tests/ros -p 'test_*.py' -v
+roslaunch --dump-params robot_navigation mapping.launch open_rviz:=false > /evidence/mapping-params.yaml
+roslaunch --dump-params robot_navigation navigation.launch map_file:=/tmp/map.yaml open_rviz:=false > /evidence/navigation-params.yaml
+roslaunch --dump-params chassis_bringup bringup.launch use_ekf:=true > /evidence/ekf-params.yaml
+python3 /project/tests/check_launch.py /evidence
+python3 /project/tests/smoke_ros.py /evidence
+echo PASS_ROSWORK_ROS_BUILD_INSTALL_AND_OFFLINE_CHECKS
+''')
+put('tools/build/verify_firmware_container.sh', '''#!/usr/bin/env bash
+set -Eeuo pipefail
+source /opt/esp/idf/export.sh
+cp -a /project/firmware /tmp/roswork_firmware
+inc=(-I /project/firmware/components/control/include -I /project/firmware/components/protocol/include
+     -I /project/firmware/components/board/include -I /project/firmware/components/diagnostics/include
+     -I /project/firmware/components/transport/include -I /project/tests/firmware)
+for name in closed-loop speed-pid motor-diagnostics wheel-tracking tcp-tx; do
+  gcc -std=c99 -Wall -Wextra -Werror "${inc[@]}" "/project/tests/firmware/test-stage5m-$name.c" -lm -o "/tmp/test-$name"
+  "/tmp/test-$name"
+done
+gcc -std=c99 -Wall -Wextra -Werror "${inc[@]}" /project/tests/firmware/test-stage5i5-protocol.c \\
+  /project/firmware/components/protocol/imu_protocol.c -o /tmp/test-imu
+/tmp/test-imu
+cd /tmp/roswork_firmware
+idf.py set-target esp32s3
+idf.py build
+cp build/ros_car.bin build/flasher_args.json /evidence/
+cp build/partition_table/partition-table.bin build/bootloader/bootloader.bin /evidence/
+sha256sum /evidence/*.bin > /evidence/SHA256SUMS
+echo PASS_ROSWORK_FIRMWARE_BUILD_AND_REGRESSIONS_NOT_FLASHED
+''')
+
+# Expand source provenance to every shipped source/artifact. This inventory can
+# be refreshed after fixes without changing the original source-map hashes.
+put('tools/build/update_inventory.py', '''#!/usr/bin/env python3
+from pathlib import Path
+import hashlib,json
+root=Path(__file__).resolve().parents[2]
+files={}
+for p in sorted(root.rglob('*')):
+    if not p.is_file() or any(s in p.relative_to(root).parts for s in ('outputs','__pycache__','.git')):
+        continue
+    key=p.relative_to(root).as_posix()
+    if key != 'docs/migration/inventory.json': files[key]=hashlib.sha256(p.read_bytes()).hexdigest()
+(root/'docs/migration/inventory.json').write_text(json.dumps(files,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+print('Inventoried',len(files),'files')
+''')
+print('Imported regressions and portable build tools')

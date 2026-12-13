@@ -1,0 +1,2335 @@
+--- vendor-original/CMakeLists.txt
++++ working/ldlidar/CMakeLists.txt
+@@ -1,213 +1,216 @@
+-cmake_minimum_required(VERSION 2.8.3)
+-project(ldlidar)
+-
+-## Compile as C++11, supported in ROS Kinetic and newer
+-## Compile as C++11, supported in ROS Kinetic and newer
+-set (IS_WARLL "ON") # "ON" or "OFF"
+-if(${IS_WARLL} MATCHES "OFF")
+-  set(CMAKE_CXX_FLAGS "-std=c++11 ${CMAKE_CXX_FLAGS}")
+-  message(STATUS "optional:-std=c++11")
+-else()
+-  set(CMAKE_CXX_FLAGS "-std=c++11 -Wall -Wextra ${CMAKE_CXX_FLAGS}")
+-  message(STATUS "optional:-std=c++11 -Wall -Wextra")
+-endif()
+-
+-## Find catkin macros and libraries
+-## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
+-## is used, also find other catkin packages
+-find_package(catkin REQUIRED COMPONENTS
+-  roscpp
+-  sensor_msgs
+-)
+-
+-## System dependencies are found with CMake's conventions
+-# find_package(Boost REQUIRED COMPONENTS system)
+-
+-
+-## Uncomment this if the package has a setup.py. This macro ensures
+-## modules and global scripts declared therein get installed
+-## See http://ros.org/doc/api/catkin/html/user_guide/setup_dot_py.html
+-# catkin_python_setup()
+-
+-################################################
+-## Declare ROS messages, services and actions ##
+-################################################
+-
+-## To declare and build messages, services or actions from within this
+-## package, follow these steps:
+-## * Let MSG_DEP_SET be the set of packages whose message types you use in
+-##   your messages/services/actions (e.g. std_msgs, actionlib_msgs, ...).
+-## * In the file package.xml:
+-##   * add a build_depend tag for "message_generation"
+-##   * add a build_depend and a exec_depend tag for each package in MSG_DEP_SET
+-##   * If MSG_DEP_SET isn't empty the following dependency has been pulled in
+-##     but can be declared for certainty nonetheless:
+-##     * add a exec_depend tag for "message_runtime"
+-## * In this file (CMakeLists.txt):
+-##   * add "message_generation" and every package in MSG_DEP_SET to
+-##     find_package(catkin REQUIRED COMPONENTS ...)
+-##   * add "message_runtime" and every package in MSG_DEP_SET to
+-##     catkin_package(CATKIN_DEPENDS ...)
+-##   * uncomment the add_*_files sections below as needed
+-##     and list every .msg/.srv/.action file to be processed
+-##   * uncomment the generate_messages entry below
+-##   * add every package in MSG_DEP_SET to generate_messages(DEPENDENCIES ...)
+-
+-## Generate messages in the 'msg' folder
+-# add_message_files(
+-#   FILES
+-#   Message1.msg
+-#   Message2.msg
+-# )
+-
+-## Generate services in the 'srv' folder
+-# add_service_files(
+-#   FILES
+-#   Service1.srv
+-#   Service2.srv
+-# )
+-
+-## Generate actions in the 'action' folder
+-# add_action_files(
+-#   FILES
+-#   Action1.action
+-#   Action2.action
+-# )
+-
+-## Generate added messages and services with any dependencies listed here
+-# generate_messages(
+-#   DEPENDENCIES
+-#   std_msgs  # Or other packages containing msgs
+-# )
+-
+-################################################
+-## Declare ROS dynamic reconfigure parameters ##
+-################################################
+-
+-## To declare and build dynamic reconfigure parameters within this
+-## package, follow these steps:
+-## * In the file package.xml:
+-##   * add a build_depend and a exec_depend tag for "dynamic_reconfigure"
+-## * In this file (CMakeLists.txt):
+-##   * add "dynamic_reconfigure" to
+-##     find_package(catkin REQUIRED COMPONENTS ...)
+-##   * uncomment the "generate_dynamic_reconfigure_options" section below
+-##     and list every .cfg file to be processed
+-
+-## Generate dynamic reconfigure parameters in the 'cfg' folder
+-# generate_dynamic_reconfigure_options(
+-#   cfg/DynReconf1.cfg
+-#   cfg/DynReconf2.cfg
+-# )
+-
+-###################################
+-## catkin specific configuration ##
+-###################################
+-## The catkin_package macro generates cmake config files for your package
+-## Declare things to be passed to dependent projects
+-## INCLUDE_DIRS: uncomment this if your package contains header files
+-## LIBRARIES: libraries you create in this project that dependent projects also need
+-## CATKIN_DEPENDS: catkin_packages dependent projects also need
+-## DEPENDS: system dependencies of this project that dependent projects also need
+-catkin_package(
+-#  INCLUDE_DIRS include
+-#  LIBRARIES ldlidar
+-#  CATKIN_DEPENDS other_catkin_pkg
+-#  DEPENDS system_lib
+-)
+-
+-###########
+-## Build ##
+-###########
+-
+-## Specify additional locations of header files
+-## Your package locations should be listed before other locations
+-## include header file path
+-include_directories(
+-${CMAKE_CURRENT_SOURCE_DIR}/include
+-${catkin_INCLUDE_DIRS}
+-)
+-## get source file
+-file(GLOB  MAIN_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+-file(GLOB  LDLIDAR_DRIVER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/../../../ldlidar_driver/*.cpp)
+-## generate binary file and link
+-add_executable(${PROJECT_NAME} ${MAIN_SRC} ${LDLIDAR_DRIVER_SRC})
+-target_link_libraries(${PROJECT_NAME} pthread ${catkin_LIBRARIES})
+-
+-## Declare a C++ library
+-# add_library(${PROJECT_NAME}
+-#   src/${PROJECT_NAME}/ldlidar.cpp
+-# )
+-
+-## Add cmake target dependencies of the library
+-## as an example, code may need to be generated before libraries
+-## either from message generation or dynamic reconfigure
+-# add_dependencies(${PROJECT_NAME} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+-
+-## Declare a C++ executable
+-## With catkin_make all packages are built within a single CMake context
+-## The recommended prefix ensures that target names across packages don't collide
+-# add_executable(${PROJECT_NAME}_node src/ldlidar_node.cpp)
+-
+-## Rename C++ executable without prefix
+-## The above recommended prefix causes long target names, the following renames the
+-## target back to the shorter version for ease of user use
+-## e.g. "rosrun someones_pkg node" instead of "rosrun someones_pkg someones_pkg_node"
+-# set_target_properties(${PROJECT_NAME}_node PROPERTIES OUTPUT_NAME node PREFIX "")
+-
+-## Add cmake target dependencies of the executable
+-## same as for the library above
+-# add_dependencies(${PROJECT_NAME}_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+-
+-## Specify libraries to link a library or executable target against
+-# target_link_libraries(${PROJECT_NAME}_node
+-#   ${catkin_LIBRARIES}
+-# )
+-
+-#############
+-## Install ##
+-#############
+-
+-# all install targets should use catkin DESTINATION variables
+-# See http://ros.org/doc/api/catkin/html/adv_user_guide/variables.html
+-
+-## Mark executable scripts (Python etc.) for installation
+-## in contrast to setup.py, you can choose the destination
+-# install(PROGRAMS
+-#   scripts/my_python_script
+-#   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+-# )
+-
+-## Mark executables and/or libraries for installation
+-# install(TARGETS ${PROJECT_NAME} ${PROJECT_NAME}_node
+-#   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+-#   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+-#   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+-# )
+-
+-## Mark cpp header files for installation
+-# install(DIRECTORY include/${PROJECT_NAME}/
+-#   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
+-#   FILES_MATCHING PATTERN "*.h"
+-#   PATTERN ".svn" EXCLUDE
+-# )
+-
+-## Mark other files for installation (e.g. launch and bag files, etc.)
+-# install(FILES
+-#   # myfile1
+-#   # myfile2
+-#   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
+-# )
+-
+-#############
+-## Testing ##
+-#############
+-
+-## Add gtest based cpp test target and link libraries
+-# catkin_add_gtest(${PROJECT_NAME}-test test/test_ldlidar.cpp)
+-# if(TARGET ${PROJECT_NAME}-test)
+-#   target_link_libraries(${PROJECT_NAME}-test ${PROJECT_NAME})
+-# endif()
+-
+-## Add folders to be run by python nosetests
+-# catkin_add_nosetests(test)
++cmake_minimum_required(VERSION 2.8.3)
++project(ldlidar)
++
++## Compile as C++11, supported in ROS Kinetic and newer
++## Compile as C++11, supported in ROS Kinetic and newer
++set (IS_WARLL "ON") # "ON" or "OFF"
++if(${IS_WARLL} MATCHES "OFF")
++  set(CMAKE_CXX_FLAGS "-std=c++11 ${CMAKE_CXX_FLAGS}")
++  message(STATUS "optional:-std=c++11")
++else()
++  set(CMAKE_CXX_FLAGS "-std=c++11 -Wall -Wextra ${CMAKE_CXX_FLAGS}")
++  message(STATUS "optional:-std=c++11 -Wall -Wextra")
++endif()
++
++## Find catkin macros and libraries
++## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
++## is used, also find other catkin packages
++find_package(catkin REQUIRED COMPONENTS
++  roscpp
++  sensor_msgs
++)
++
++## System dependencies are found with CMake's conventions
++# find_package(Boost REQUIRED COMPONENTS system)
++
++
++## Uncomment this if the package has a setup.py. This macro ensures
++## modules and global scripts declared therein get installed
++## See http://ros.org/doc/api/catkin/html/user_guide/setup_dot_py.html
++# catkin_python_setup()
++
++################################################
++## Declare ROS messages, services and actions ##
++################################################
++
++## To declare and build messages, services or actions from within this
++## package, follow these steps:
++## * Let MSG_DEP_SET be the set of packages whose message types you use in
++##   your messages/services/actions (e.g. std_msgs, actionlib_msgs, ...).
++## * In the file package.xml:
++##   * add a build_depend tag for "message_generation"
++##   * add a build_depend and a exec_depend tag for each package in MSG_DEP_SET
++##   * If MSG_DEP_SET isn't empty the following dependency has been pulled in
++##     but can be declared for certainty nonetheless:
++##     * add a exec_depend tag for "message_runtime"
++## * In this file (CMakeLists.txt):
++##   * add "message_generation" and every package in MSG_DEP_SET to
++##     find_package(catkin REQUIRED COMPONENTS ...)
++##   * add "message_runtime" and every package in MSG_DEP_SET to
++##     catkin_package(CATKIN_DEPENDS ...)
++##   * uncomment the add_*_files sections below as needed
++##     and list every .msg/.srv/.action file to be processed
++##   * uncomment the generate_messages entry below
++##   * add every package in MSG_DEP_SET to generate_messages(DEPENDENCIES ...)
++
++## Generate messages in the 'msg' folder
++# add_message_files(
++#   FILES
++#   Message1.msg
++#   Message2.msg
++# )
++
++## Generate services in the 'srv' folder
++# add_service_files(
++#   FILES
++#   Service1.srv
++#   Service2.srv
++# )
++
++## Generate actions in the 'action' folder
++# add_action_files(
++#   FILES
++#   Action1.action
++#   Action2.action
++# )
++
++## Generate added messages and services with any dependencies listed here
++# generate_messages(
++#   DEPENDENCIES
++#   std_msgs  # Or other packages containing msgs
++# )
++
++################################################
++## Declare ROS dynamic reconfigure parameters ##
++################################################
++
++## To declare and build dynamic reconfigure parameters within this
++## package, follow these steps:
++## * In the file package.xml:
++##   * add a build_depend and a exec_depend tag for "dynamic_reconfigure"
++## * In this file (CMakeLists.txt):
++##   * add "dynamic_reconfigure" to
++##     find_package(catkin REQUIRED COMPONENTS ...)
++##   * uncomment the "generate_dynamic_reconfigure_options" section below
++##     and list every .cfg file to be processed
++
++## Generate dynamic reconfigure parameters in the 'cfg' folder
++# generate_dynamic_reconfigure_options(
++#   cfg/DynReconf1.cfg
++#   cfg/DynReconf2.cfg
++# )
++
++###################################
++## catkin specific configuration ##
++###################################
++## The catkin_package macro generates cmake config files for your package
++## Declare things to be passed to dependent projects
++## INCLUDE_DIRS: uncomment this if your package contains header files
++## LIBRARIES: libraries you create in this project that dependent projects also need
++## CATKIN_DEPENDS: catkin_packages dependent projects also need
++## DEPENDS: system dependencies of this project that dependent projects also need
++catkin_package(
++#  INCLUDE_DIRS include
++#  LIBRARIES ldlidar
++#  CATKIN_DEPENDS other_catkin_pkg
++#  DEPENDS system_lib
++)
++
++###########
++## Build ##
++###########
++
++## Specify additional locations of header files
++## Your package locations should be listed before other locations
++## include header file path
++include_directories(
++${CMAKE_CURRENT_SOURCE_DIR}/include
++${catkin_INCLUDE_DIRS}
++)
++## get source file
++file(GLOB  MAIN_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
++file(GLOB  LDLIDAR_DRIVER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/../../../ldlidar_driver/*.cpp)
++## generate binary file and link
++add_executable(${PROJECT_NAME} ${MAIN_SRC} ${LDLIDAR_DRIVER_SRC})
++target_link_libraries(${PROJECT_NAME} pthread ${catkin_LIBRARIES})
++
++## Declare a C++ library
++# add_library(${PROJECT_NAME}
++#   src/${PROJECT_NAME}/ldlidar.cpp
++# )
++
++## Add cmake target dependencies of the library
++## as an example, code may need to be generated before libraries
++## either from message generation or dynamic reconfigure
++# add_dependencies(${PROJECT_NAME} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
++
++## Declare a C++ executable
++## With catkin_make all packages are built within a single CMake context
++## The recommended prefix ensures that target names across packages don't collide
++# add_executable(${PROJECT_NAME}_node src/ldlidar_node.cpp)
++
++## Rename C++ executable without prefix
++## The above recommended prefix causes long target names, the following renames the
++## target back to the shorter version for ease of user use
++## e.g. "rosrun someones_pkg node" instead of "rosrun someones_pkg someones_pkg_node"
++# set_target_properties(${PROJECT_NAME}_node PROPERTIES OUTPUT_NAME node PREFIX "")
++
++## Add cmake target dependencies of the executable
++## same as for the library above
++# add_dependencies(${PROJECT_NAME}_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
++
++## Specify libraries to link a library or executable target against
++# target_link_libraries(${PROJECT_NAME}_node
++#   ${catkin_LIBRARIES}
++# )
++
++#############
++## Install ##
++#############
++
++# all install targets should use catkin DESTINATION variables
++# See http://ros.org/doc/api/catkin/html/adv_user_guide/variables.html
++
++## Mark executable scripts (Python etc.) for installation
++## in contrast to setup.py, you can choose the destination
++# install(PROGRAMS
++#   scripts/my_python_script
++#   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
++# )
++
++## Mark executables and/or libraries for installation
++# install(TARGETS ${PROJECT_NAME} ${PROJECT_NAME}_node
++#   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
++#   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
++#   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
++# )
++
++## Mark cpp header files for installation
++# install(DIRECTORY include/${PROJECT_NAME}/
++#   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
++#   FILES_MATCHING PATTERN "*.h"
++#   PATTERN ".svn" EXCLUDE
++# )
++
++## Mark other files for installation (e.g. launch and bag files, etc.)
++# install(FILES
++#   # myfile1
++#   # myfile2
++#   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
++# )
++
++#############
++## Testing ##
++#############
++
++## Add gtest based cpp test target and link libraries
++# catkin_add_gtest(${PROJECT_NAME}-test test/test_ldlidar.cpp)
++# if(TARGET ${PROJECT_NAME}-test)
++#   target_link_libraries(${PROJECT_NAME}-test ${PROJECT_NAME})
++# endif()
++
++## Add folders to be run by python nosetests
++# catkin_add_nosetests(test)
++
++install(TARGETS ldlidar RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
++install(DIRECTORY launch rviz DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+--- vendor-original/launch/ld14p.launch
++++ working/ldlidar/launch/ld14p.launch
+@@ -1,22 +1,16 @@
+-<launch>
+-<!-- LDROBOT LiDAR message publisher node -->
+-  <!-- <node name='LD14P_scan_fre' pkg="ldlidar" type="LD14P_scan_fre.py"/> --><!--调节雷达扫描频率，scan_fre扫描频率与雷达串口号请在LD14P_scan_fre.py文件中修改-->
+- <node name="ldlidar_publisher_ld14p" pkg="ldlidar" type="ldlidar" output="screen">
+-  <param name="product_name" value="LDLiDAR_LD14P"/>
+-  <param name="topic_name" value="scan"/>
+-  <param name="port_name" value ="/dev/wheeltec_lidar"/>
+-  <param name="frame_id" value="laser"/>
+-
+-  <!--乐动LD-14雷达参数-->
+-  <!--angle1_start：屏蔽角度起始值 angle1_end：屏蔽角度结束值 
+-  角度顺时针方向
+-  注意：二者均不可为0，不开启角度屏蔽默认扫描角度为0°~360° -->
+-  <!-- <param name="flag_parted" type="bool" value="false"/> -->   <!--false:不屏蔽角度 true:屏蔽角度-->
+-  <!--Example: disable_min=[40,90]  disable_max=[50,120] 表示雷达扫描时屏蔽40°~50°,90°~120°的区间-->
+-
+-  <!-- <rosparam param="disable_min">[120]</rosparam>  --><!--角度左值-->
+-  <!-- <rosparam param="disable_max">[240]</rosparam> --> <!--角度右值-->
+-
+- </node>
+-
+-</launch>
++<launch>
++  <arg name="port_name"/>
++  <arg name="frame_id" default="laser_link"/>
++  <arg name="topic_name" default="scan"/>
++  <arg name="data_timeout_ms" default="3000"/>
++  <node pkg="ldlidar" type="ldlidar" name="ld14p" output="screen" required="true">
++    <param name="product_name" value="LDLiDAR_LD14P"/>
++    <param name="port_name" value="$(arg port_name)"/>
++    <param name="frame_id" value="$(arg frame_id)"/>
++    <param name="topic_name" value="$(arg topic_name)"/>
++    <param name="data_timeout_ms" value="$(arg data_timeout_ms)"/>
++    <param name="laser_scan_dir" value="true"/>
++    <param name="flag_parted" value="false"/>
++    <param name="enable_angle_crop_func" value="false"/>
++  </node>
++</launch>
+--- vendor-original/package.xml
++++ working/ldlidar/package.xml
+@@ -1,72 +1,61 @@
+-<?xml version="1.0"?>
+-<package format="2">
+-  <name>ldlidar</name>
+-  <version>0.0.0</version>
+-  <description>The ldlidar package</description>
+-
+-  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+-  <!-- Example:  -->
+-  <!-- <maintainer email="jane.doe@example.com">Jane Doe</maintainer> -->
+-  <maintainer email="support@ldrobot.com">support</maintainer>
+-
+-
+-  <!-- One license tag required, multiple allowed, one license per tag -->
+-  <!-- Commonly used license strings: -->
+-  <!--   BSD, MIT, Boost Software License, GPLv2, GPLv3, LGPLv2.1, LGPLv3 -->
+-  <license>TODO</license>
+-
+-
+-  <!-- Url tags are optional, but multiple are allowed, one per tag -->
+-  <!-- Optional attribute type can be: website, bugtracker, or repository -->
+-  <!-- Example: -->
+-  <!-- <url type="website">http://wiki.ros.org/ldlidar</url> -->
+-
+-
+-  <!-- Author tags are optional, multiple are allowed, one per tag -->
+-  <!-- Authors do not have to be maintainers, but could be -->
+-  <!-- Example: -->
+-  <!-- <author email="jane.doe@example.com">Jane Doe</author> -->
+-
+-
+-  <!-- The *depend tags are used to specify dependencies -->
+-  <!-- Dependencies can be catkin packages or system dependencies -->
+-  <!-- Examples: -->
+-  <!-- Use depend as a shortcut for packages that are both build and exec dependencies -->
+-  <!--   <depend>roscpp</depend> -->
+-  <!--   Note that this is equivalent to the following: -->
+-  <!--   <build_depend>roscpp</build_depend> -->
+-  <!--   <exec_depend>roscpp</exec_depend> -->
+-  <!-- Use build_depend for packages you need at compile time: -->
+-  <!--   <build_depend>message_generation</build_depend> -->
+-  <!-- Use build_export_depend for packages you need in order to build against this package: -->
+-  <!--   <build_export_depend>message_generation</build_export_depend> -->
+-  <!-- Use buildtool_depend for build tool packages: -->
+-  <!--   <buildtool_depend>catkin</buildtool_depend> -->
+-  <!-- Use exec_depend for packages you need at runtime: -->
+-  <!--   <exec_depend>message_runtime</exec_depend> -->
+-  <!-- Use test_depend for packages you need only for testing: -->
+-  <!--   <test_depend>gtest</test_depend> -->
+-  <!-- Use doc_depend for packages you need only for building documentation: -->
+-  <!--   <doc_depend>doxygen</doc_depend> -->
+-  <buildtool_depend>catkin</buildtool_depend>
+-  <build_depend>pcl_conversions</build_depend>
+-  <build_depend>pcl_ros</build_depend>
+-  <build_depend>roscpp</build_depend>
+-  <build_depend>sensor_msgs</build_depend>
+-  <build_export_depend>pcl_conversions</build_export_depend>
+-  <build_export_depend>pcl_ros</build_export_depend>
+-  <build_export_depend>roscpp</build_export_depend>
+-  <build_export_depend>sensor_msgs</build_export_depend>
+-  <exec_depend>pcl_conversions</exec_depend>
+-  <exec_depend>pcl_ros</exec_depend>
+-  <exec_depend>roscpp</exec_depend>
+-  <exec_depend>sensor_msgs</exec_depend>
+-  <build_depend>libpcl-all-dev</build_depend>
+-  <exec_depend>libpcl-all</exec_depend>
+-
+-  <!-- The export tag contains other, unspecified, tags -->
+-  <export>
+-    <!-- Other tools can request additional information be placed here -->
+-
+-  </export>
+-</package>
++<package format="2">
++  <name>ldlidar</name>
++  <version>0.0.0</version>
++  <description>The ldlidar package</description>
++
++  
++  
++  
++  <maintainer email="support@ldrobot.com">support</maintainer>
++
++
++  
++  
++  
++  <license>TODO</license>
++
++
++  
++  
++  
++  
++
++
++  
++  
++  
++  
++
++
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  <buildtool_depend>catkin</buildtool_depend>
++  <build_depend>roscpp</build_depend>
++  <build_depend>sensor_msgs</build_depend>
++  <build_export_depend>roscpp</build_export_depend>
++  <build_export_depend>sensor_msgs</build_export_depend>
++  <exec_depend>roscpp</exec_depend>
++  <exec_depend>sensor_msgs</exec_depend>
++  <export>
++    
++
++  </export>
++</package>
+--- vendor-original/src/cmd_interface_linux.cpp
++++ working/ldlidar/src/cmd_interface_linux.cpp
+@@ -1,184 +1,187 @@
+-/**
+- * @file cmd_interface_linux.cpp
+- * @author LDRobot (support@ldrobot.com)
+- * @brief  linux serial port App
+- * @version 0.1
+- * @date 2021-10-28
+- *
+- * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
+- * reserved.
+- * Licensed under the MIT License (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License in the file LICENSE
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-
+-#include "cmd_interface_linux.h"
+-
+-
+-namespace ldlidar {
+-
+-#define MAX_ACK_BUF_LEN 4096
+-
+-CmdInterfaceLinux::CmdInterfaceLinux()
+-    : rx_thread_(nullptr), rx_count_(0), read_callback_(nullptr) {
+-  com_handle_ = -1;
+-  com_baudrate_ = 0;
+-}
+-
+-CmdInterfaceLinux::~CmdInterfaceLinux() { Close(); }
+-
+-bool CmdInterfaceLinux::Open(std::string &port_name, uint32_t com_baudrate) {
+-  int flags = (O_RDWR | O_NOCTTY | O_NONBLOCK);
+-
+-  com_handle_ = open(port_name.c_str(), flags);
+-  if (-1 == com_handle_) {
+-    std::cout << "[ldrobot] CmdInterfaceLinux::Open open error! errno:" << errno << std::endl;
+-    return false;
+-  }
+-
+-  com_baudrate_ = com_baudrate;
+-
+-  struct asmtermios::termios2 options;
+-  if (ioctl(com_handle_, _IOC(_IOC_READ, 'T', 0x2A, sizeof(struct asmtermios::termios2)), &options)) {
+-    std::cout << "[ldrobot] TCGETS2 first error! errno:" << errno << std::endl;
+-    if (com_handle_ != -1) {
+-      close(com_handle_);
+-      com_handle_ = -1;
+-    }
+-    return false;
+-  }
+-
+-  options.c_cflag |= (tcflag_t)(CLOCAL | CREAD | CS8);
+-  options.c_cflag &= (tcflag_t) ~(CSTOPB | PARENB);
+-  options.c_lflag &= (tcflag_t) ~(ICANON | ECHO | ECHOE | ECHOK | ECHONL |
+-                                  ISIG | IEXTEN);  //|ECHOPRT
+-  options.c_oflag &= (tcflag_t) ~(OPOST);
+-  options.c_iflag &= (tcflag_t) ~(IXON | IXOFF | INLCR | IGNCR | ICRNL | IGNBRK);
+-
+-  options.c_cflag &= ~CBAUD;
+-  options.c_cflag |= BOTHER;
+-  options.c_ispeed = this->com_baudrate_;
+-  options.c_ospeed = this->com_baudrate_;
+-
+-  options.c_cc[VMIN] = 0;
+-  options.c_cc[VTIME] = 0;
+-
+-  if (ioctl(com_handle_, _IOC(_IOC_WRITE, 'T', 0x2B, sizeof(struct asmtermios::termios2)), &options)) {
+-    std::cout << "[ldrobot] TCSETS2 error! errno:" << errno << std::endl;
+-    if (com_handle_ != -1) {
+-      close(com_handle_);
+-      com_handle_ = -1;
+-    }
+-    return false;
+-  }
+-
+-  if (ioctl(com_handle_, _IOC(_IOC_READ, 'T', 0x2A, sizeof(struct asmtermios::termios2)), &options)) {
+-    std::cout << "[ldrobot] TCGETS2 second error! errno:" << errno << std::endl;
+-    if (com_handle_ != -1) {
+-      close(com_handle_);
+-      com_handle_ = -1;
+-    }
+-    return false;
+-  }
+-
+-  std::cout << "[ldrobot] actual BaudRate reported: " << options.c_ospeed << std::endl;
+-
+-  tcflush(com_handle_, TCIFLUSH);
+-
+-  rx_thread_exit_flag_ = false;
+-  rx_thread_ = new std::thread(RxThreadProc, this);
+-  is_cmd_opened_ = true;
+-
+-  return true;
+-}
+-
+-bool CmdInterfaceLinux::Close() {
+-  if (is_cmd_opened_ == false) {
+-    return true;
+-  }
+-
+-  rx_thread_exit_flag_ = true;
+-
+-  if (com_handle_ != -1) {
+-    close(com_handle_);
+-    com_handle_ = -1;
+-  }
+-
+-  if ((rx_thread_ != nullptr) && rx_thread_->joinable()) {
+-    rx_thread_->join();
+-    delete rx_thread_;
+-    rx_thread_ = NULL;
+-  }
+-
+-  is_cmd_opened_ = false;
+-
+-  return true;
+-}
+-
+-bool CmdInterfaceLinux::ReadFromIO(uint8_t *rx_buf, uint32_t rx_buf_len,
+-                                   uint32_t *rx_len) {
+-  static timespec timeout = {0, (long)(100 * 1e6)};
+-  int32_t len = -1;
+-
+-  if (IsOpened()) {
+-    fd_set read_fds;
+-    FD_ZERO(&read_fds);
+-    FD_SET(com_handle_, &read_fds);
+-    int r = pselect(com_handle_ + 1, &read_fds, NULL, NULL, &timeout, NULL);
+-    if (r < 0) {
+-      // Select was interrupted
+-      if (errno == EINTR) {
+-        return false;
+-      }
+-    } else if (r == 0) {  // timeout
+-      return false;
+-    }
+-
+-    if (FD_ISSET(com_handle_, &read_fds)) {
+-      len = (int32_t)read(com_handle_, rx_buf, rx_buf_len);
+-      if ((len != -1) && rx_len) {
+-        *rx_len = len;
+-      }
+-    }
+-  }
+-  return len == -1 ? false : true;
+-}
+-
+-bool CmdInterfaceLinux::WriteToIo(const uint8_t *tx_buf, uint32_t tx_buf_len,
+-                                  uint32_t *tx_len) {
+-  int32_t len = -1;
+-
+-  if (IsOpened()) {
+-    len = (int32_t)write(com_handle_, tx_buf, tx_buf_len);
+-    if ((len != -1) && tx_len) {
+-      *tx_len = len;
+-    }
+-  }
+-  return len == -1 ? false : true;
+-}
+-
+-void CmdInterfaceLinux::RxThreadProc(void *param) {
+-  CmdInterfaceLinux *cmd_if = (CmdInterfaceLinux *)param;
+-  char *rx_buf = new char[MAX_ACK_BUF_LEN + 1];
+-  while (!cmd_if->rx_thread_exit_flag_.load()) {
+-    uint32_t readed = 0;
+-    bool res = cmd_if->ReadFromIO((uint8_t *)rx_buf, MAX_ACK_BUF_LEN, &readed);
+-    if (res && readed) {
+-      cmd_if->rx_count_ += readed;
+-      if (cmd_if->read_callback_ != nullptr) {
+-        cmd_if->read_callback_(rx_buf, readed);
+-      }
+-    }
+-  }
+-
+-  delete[] rx_buf;
+-}
+-
+-} // namespace ldlidar
+-/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
++/**
++ * @file cmd_interface_linux.cpp
++ * @author LDRobot (support@ldrobot.com)
++ * @brief  linux serial port App
++ * @version 0.1
++ * @date 2021-10-28
++ *
++ * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
++ * reserved.
++ * Licensed under the MIT License (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License in the file LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "cmd_interface_linux.h"
++
++
++namespace ldlidar {
++
++#define MAX_ACK_BUF_LEN 4096
++
++CmdInterfaceLinux::CmdInterfaceLinux()
++    : rx_thread_(nullptr), rx_count_(0), read_callback_(nullptr) {
++  com_handle_ = -1;
++  com_baudrate_ = 0;
++  is_cmd_opened_ = false;
++  rx_thread_exit_flag_ = true;
++}
++
++CmdInterfaceLinux::~CmdInterfaceLinux() { Close(); }
++
++bool CmdInterfaceLinux::Open(std::string &port_name, uint32_t com_baudrate) {
++  int flags = (O_RDWR | O_NOCTTY | O_NONBLOCK);
++
++  com_handle_ = open(port_name.c_str(), flags);
++  if (-1 == com_handle_) {
++    std::cout << "[ldrobot] CmdInterfaceLinux::Open open error! errno:" << errno << std::endl;
++    return false;
++  }
++
++  com_baudrate_ = com_baudrate;
++
++  struct asmtermios::termios2 options;
++  if (ioctl(com_handle_, _IOC(_IOC_READ, 'T', 0x2A, sizeof(struct asmtermios::termios2)), &options)) {
++    std::cout << "[ldrobot] TCGETS2 first error! errno:" << errno << std::endl;
++    if (com_handle_ != -1) {
++      close(com_handle_);
++      com_handle_ = -1;
++    }
++    return false;
++  }
++
++  options.c_cflag |= (tcflag_t)(CLOCAL | CREAD | CS8);
++  options.c_cflag &= (tcflag_t) ~(CSTOPB | PARENB);
++  options.c_lflag &= (tcflag_t) ~(ICANON | ECHO | ECHOE | ECHOK | ECHONL |
++                                  ISIG | IEXTEN);  //|ECHOPRT
++  options.c_oflag &= (tcflag_t) ~(OPOST);
++  options.c_iflag &= (tcflag_t) ~(IXON | IXOFF | INLCR | IGNCR | ICRNL | IGNBRK);
++
++  options.c_cflag &= ~CBAUD;
++  options.c_cflag |= BOTHER;
++  options.c_ispeed = this->com_baudrate_;
++  options.c_ospeed = this->com_baudrate_;
++
++  options.c_cc[VMIN] = 0;
++  options.c_cc[VTIME] = 0;
++
++  if (ioctl(com_handle_, _IOC(_IOC_WRITE, 'T', 0x2B, sizeof(struct asmtermios::termios2)), &options)) {
++    std::cout << "[ldrobot] TCSETS2 error! errno:" << errno << std::endl;
++    if (com_handle_ != -1) {
++      close(com_handle_);
++      com_handle_ = -1;
++    }
++    return false;
++  }
++
++  if (ioctl(com_handle_, _IOC(_IOC_READ, 'T', 0x2A, sizeof(struct asmtermios::termios2)), &options)) {
++    std::cout << "[ldrobot] TCGETS2 second error! errno:" << errno << std::endl;
++    if (com_handle_ != -1) {
++      close(com_handle_);
++      com_handle_ = -1;
++    }
++    return false;
++  }
++
++  std::cout << "[ldrobot] actual BaudRate reported: " << options.c_ospeed << std::endl;
++
++  tcflush(com_handle_, TCIFLUSH);
++
++  rx_thread_exit_flag_ = false;
++  is_cmd_opened_ = true;
++  rx_thread_ = new std::thread(RxThreadProc, this);
++
++  return true;
++}
++
++bool CmdInterfaceLinux::Close() {
++  if (is_cmd_opened_ == false) {
++    return true;
++  }
++
++  // Prevent new reads, wait for an in-flight pselect/read to finish, then close.
++  // Closing first races ReadFromIO between IsOpened() and FD_SET().
++  is_cmd_opened_ = false;
++  rx_thread_exit_flag_ = true;
++
++  if ((rx_thread_ != nullptr) && rx_thread_->joinable()) {
++    rx_thread_->join();
++    delete rx_thread_;
++    rx_thread_ = NULL;
++  }
++
++  if (com_handle_ != -1) {
++    close(com_handle_);
++    com_handle_ = -1;
++  }
++
++  return true;
++}
++
++bool CmdInterfaceLinux::ReadFromIO(uint8_t *rx_buf, uint32_t rx_buf_len,
++                                   uint32_t *rx_len) {
++  static timespec timeout = {0, (long)(100 * 1e6)};
++  int32_t len = -1;
++
++  if (IsOpened()) {
++    fd_set read_fds;
++    FD_ZERO(&read_fds);
++    FD_SET(com_handle_, &read_fds);
++    int r = pselect(com_handle_ + 1, &read_fds, NULL, NULL, &timeout, NULL);
++    if (r < 0) {
++      // Select was interrupted
++      if (errno == EINTR) {
++        return false;
++      }
++    } else if (r == 0) {  // timeout
++      return false;
++    }
++
++    if (FD_ISSET(com_handle_, &read_fds)) {
++      len = (int32_t)read(com_handle_, rx_buf, rx_buf_len);
++      if ((len != -1) && rx_len) {
++        *rx_len = len;
++      }
++    }
++  }
++  return len == -1 ? false : true;
++}
++
++bool CmdInterfaceLinux::WriteToIo(const uint8_t *tx_buf, uint32_t tx_buf_len,
++                                  uint32_t *tx_len) {
++  int32_t len = -1;
++
++  if (IsOpened()) {
++    len = (int32_t)write(com_handle_, tx_buf, tx_buf_len);
++    if ((len != -1) && tx_len) {
++      *tx_len = len;
++    }
++  }
++  return len == -1 ? false : true;
++}
++
++void CmdInterfaceLinux::RxThreadProc(void *param) {
++  CmdInterfaceLinux *cmd_if = (CmdInterfaceLinux *)param;
++  char *rx_buf = new char[MAX_ACK_BUF_LEN + 1];
++  while (!cmd_if->rx_thread_exit_flag_.load()) {
++    uint32_t readed = 0;
++    bool res = cmd_if->ReadFromIO((uint8_t *)rx_buf, MAX_ACK_BUF_LEN, &readed);
++    if (res && readed) {
++      cmd_if->rx_count_ += readed;
++      if (cmd_if->read_callback_ != nullptr) {
++        cmd_if->read_callback_(rx_buf, readed);
++      }
++    }
++  }
++
++  delete[] rx_buf;
++}
++
++} // namespace ldlidar
++/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
+  * FILE ********/--- vendor-original/src/lipkg.cpp
++++ working/ldlidar/src/lipkg.cpp
+@@ -1,283 +1,283 @@
+-/**
+- * @file lipkg.cpp
+- * @author LDRobot (support@ldrobot.com)
+- * @brief  LiDAR data protocol processing App
+- *         This code is only applicable to LDROBOT LiDAR LD00 LD03 LD08 LD14
+- * products sold by Shenzhen LDROBOT Co., LTD
+- * @version 0.1
+- * @date 2021-11-10
+- *
+- * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
+- * reserved.
+- * Licensed under the MIT License (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License in the file LICENSE
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-
+-#include "lipkg.h"
+-
+-namespace ldlidar {
+-
+-static const uint8_t CrcTable[256] = {
+-    0x00, 0x4d, 0x9a, 0xd7, 0x79, 0x34, 0xe3, 0xae, 0xf2, 0xbf, 0x68, 0x25,
+-    0x8b, 0xc6, 0x11, 0x5c, 0xa9, 0xe4, 0x33, 0x7e, 0xd0, 0x9d, 0x4a, 0x07,
+-    0x5b, 0x16, 0xc1, 0x8c, 0x22, 0x6f, 0xb8, 0xf5, 0x1f, 0x52, 0x85, 0xc8,
+-    0x66, 0x2b, 0xfc, 0xb1, 0xed, 0xa0, 0x77, 0x3a, 0x94, 0xd9, 0x0e, 0x43,
+-    0xb6, 0xfb, 0x2c, 0x61, 0xcf, 0x82, 0x55, 0x18, 0x44, 0x09, 0xde, 0x93,
+-    0x3d, 0x70, 0xa7, 0xea, 0x3e, 0x73, 0xa4, 0xe9, 0x47, 0x0a, 0xdd, 0x90,
+-    0xcc, 0x81, 0x56, 0x1b, 0xb5, 0xf8, 0x2f, 0x62, 0x97, 0xda, 0x0d, 0x40,
+-    0xee, 0xa3, 0x74, 0x39, 0x65, 0x28, 0xff, 0xb2, 0x1c, 0x51, 0x86, 0xcb,
+-    0x21, 0x6c, 0xbb, 0xf6, 0x58, 0x15, 0xc2, 0x8f, 0xd3, 0x9e, 0x49, 0x04,
+-    0xaa, 0xe7, 0x30, 0x7d, 0x88, 0xc5, 0x12, 0x5f, 0xf1, 0xbc, 0x6b, 0x26,
+-    0x7a, 0x37, 0xe0, 0xad, 0x03, 0x4e, 0x99, 0xd4, 0x7c, 0x31, 0xe6, 0xab,
+-    0x05, 0x48, 0x9f, 0xd2, 0x8e, 0xc3, 0x14, 0x59, 0xf7, 0xba, 0x6d, 0x20,
+-    0xd5, 0x98, 0x4f, 0x02, 0xac, 0xe1, 0x36, 0x7b, 0x27, 0x6a, 0xbd, 0xf0,
+-    0x5e, 0x13, 0xc4, 0x89, 0x63, 0x2e, 0xf9, 0xb4, 0x1a, 0x57, 0x80, 0xcd,
+-    0x91, 0xdc, 0x0b, 0x46, 0xe8, 0xa5, 0x72, 0x3f, 0xca, 0x87, 0x50, 0x1d,
+-    0xb3, 0xfe, 0x29, 0x64, 0x38, 0x75, 0xa2, 0xef, 0x41, 0x0c, 0xdb, 0x96,
+-    0x42, 0x0f, 0xd8, 0x95, 0x3b, 0x76, 0xa1, 0xec, 0xb0, 0xfd, 0x2a, 0x67,
+-    0xc9, 0x84, 0x53, 0x1e, 0xeb, 0xa6, 0x71, 0x3c, 0x92, 0xdf, 0x08, 0x45,
+-    0x19, 0x54, 0x83, 0xce, 0x60, 0x2d, 0xfa, 0xb7, 0x5d, 0x10, 0xc7, 0x8a,
+-    0x24, 0x69, 0xbe, 0xf3, 0xaf, 0xe2, 0x35, 0x78, 0xd6, 0x9b, 0x4c, 0x01,
+-    0xf4, 0xb9, 0x6e, 0x23, 0x8d, 0xc0, 0x17, 0x5a, 0x06, 0x4b, 0x9c, 0xd1,
+-    0x7f, 0x32, 0xe5, 0xa8};
+-
+-uint8_t CalCRC8(const uint8_t *data, uint16_t data_len) {
+-  uint8_t crc = 0;
+-  while (data_len--) {
+-    crc = CrcTable[(crc ^ *data) & 0xff];
+-    data++;
+-  }
+-  return crc;
+-}
+-
+-LiPkg::LiPkg() : ld_product_type_(LDType::NO_VER),
+-  sdk_pack_verison_("v2.2.1"),
+-  laser_scan_dir_(false),
+-  is_frame_ready_(false),
+-  timestamp_(0),
+-  speed_(0),
+-  point_frequence_(2300) {
+-  
+-}
+-
+-LiPkg::~LiPkg() {
+-
+-}
+-
+-bool LiPkg::AnalysisOne(uint8_t byte) {
+-  static enum {
+-    HEADER,
+-    VER_LEN,
+-    DATA,
+-  } state = HEADER;
+-  static uint16_t count = 0;
+-  static uint8_t tmp[128] = {0};
+-  static uint16_t pkg_count = sizeof(LiDARFrameTypeDef);
+-
+-  switch (state) {
+-    case HEADER:
+-      if (byte == PKG_HEADER) {
+-        tmp[count++] = byte;
+-        state = VER_LEN;
+-      }
+-      break;
+-    case VER_LEN:
+-      if (byte == PKG_VER_LEN) {
+-        tmp[count++] = byte;
+-        state = DATA;
+-      } else {
+-        state = HEADER;
+-        count = 0;
+-        return false;
+-      }
+-      break;
+-    case DATA:
+-      tmp[count++] = byte;
+-      if (count >= pkg_count) {
+-        memcpy((uint8_t *)&pkg, tmp, pkg_count);
+-        uint8_t crc = CalCRC8((uint8_t *)&pkg, pkg_count - 1);
+-        state = HEADER;
+-        count = 0;
+-        if (crc == pkg.crc8) {
+-          return true;
+-        } else {
+-          return false;
+-        }
+-      }
+-      break;
+-    default:
+-      break;
+-  }
+-
+-  return false;  
+-}
+-
+-bool LiPkg::Parse(const uint8_t *data, long len) {
+-  for (int i = 0; i < len; i++) {
+-    if (AnalysisOne(data[i])) {
+-      // parse a package is success
+-      double diff = (pkg.end_angle / 100 - pkg.start_angle / 100 + 360) % 360;
+-      if (diff <= ((double)pkg.speed * POINT_PER_PACK / point_frequence_ * 1.5)) {
+-        speed_ = pkg.speed;
+-        timestamp_ = pkg.timestamp;
+-        uint32_t diff = ((uint32_t)pkg.end_angle + 36000 - (uint32_t)pkg.start_angle) % 36000;
+-        float step = diff / (POINT_PER_PACK - 1) / 100.0;
+-        float start = (double)pkg.start_angle / 100.0;
+-        PointData data;
+-        for (int i = 0; i < POINT_PER_PACK; i++) {
+-          data.distance = pkg.point[i].distance;
+-          data.angle = start + i * step;
+-          if (data.angle >= 360.0) {
+-            data.angle -= 360.0;
+-          }
+-          data.intensity = pkg.point[i].intensity;
+-          frame_tmp_.push_back(PointData(data.angle, data.distance, data.intensity));
+-        }
+-      }
+-    }
+-  }
+-
+-  return true;
+-}
+-
+-bool LiPkg::AssemblePacket() {
+-  float last_angle = 0;
+-  Points2D tmp, data;
+-  int count = 0;
+-
+-  if (speed_ <= 0) {
+-    frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.end());
+-    return false;
+-  }
+-
+-  for (auto n : frame_tmp_) {
+-    // wait for enough data, need enough data to show a circle
+-    // enough data has been obtained
+-    if ((n.angle < 20.0) && (last_angle > 340.0)) {
+-      if ((count * GetSpeed()) > (point_frequence_ * 1.4)) {
+-        if (count >= (int)frame_tmp_.size()) {
+-          frame_tmp_.clear();
+-        } else {
+-          frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.begin() + count);
+-        }
+-        return false;
+-      }
+-      data.insert(data.begin(), frame_tmp_.begin(), frame_tmp_.begin() + count);
+-
+-      // Lidar coordinate system changed from left hand (counterclockwise) to right hand (clockwise)
+-      SlTransform trans(ld_product_type_, laser_scan_dir_); 
+-      // transform raw data to stantard data
+-      data = trans.Transform(data); 
+-
+-      if (LDType::LD_14P == ld_product_type_) {
+-        tmp = data;
+-      } else {
+-        Slbf sb(speed_);
+-        tmp = sb.NearFilter(data);
+-      }
+-      
+-      std::sort(tmp.begin(), tmp.end(), [](PointData a, PointData b) { return a.angle < b.angle; });
+-      if (tmp.size() > 0) {
+-        SetLaserScanData(tmp);
+-        SetFrameReady();
+-
+-        if (count >= (int)frame_tmp_.size()) {
+-          frame_tmp_.clear();
+-        } else {
+-          frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.begin() + count);
+-        }
+-        return true;
+-      }
+-    }
+-    count++;
+-
+-    if ((count * GetSpeed()) > (point_frequence_ * 2)) {
+-      if (count >= (int)frame_tmp_.size()) {
+-        frame_tmp_.clear();
+-      } else {
+-        frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.begin() + count);
+-      }
+-      return false;
+-    }
+-
+-    last_angle = n.angle;
+-  }
+-
+-  return false;
+-}
+-
+-void LiPkg::CommReadCallback(const char *byte, size_t len) {
+-  if (this->Parse((uint8_t *)byte, len)) {
+-    this->AssemblePacket();
+-  }
+-}
+-
+-std::string LiPkg::GetSdkVersionNumber(void) {
+-  return sdk_pack_verison_;
+-}
+-
+-void LiPkg::SetProductType(LDType type_number) {
+-  ld_product_type_ = type_number;
+-  switch (type_number) {
+-    case LDType::LD_14P:
+-      point_frequence_ = 4000;
+-      break;
+-    default:
+-      point_frequence_ = 2300;
+-      break;
+-  }
+-}
+-
+-void LiPkg::SetLaserScanDir(bool dir) {
+-  laser_scan_dir_ = dir;
+-}
+-
+-double LiPkg::GetSpeed(void) { 
+-  return (speed_ / 360.0);  // unit is hz 
+-}
+-
+-uint16_t LiPkg::GetSpeedOrigin(void) {
+-  return speed_;
+-}
+-
+-uint16_t LiPkg::GetTimestamp(void) {
+-  return timestamp_;
+-}
+-
+-bool LiPkg::IsFrameReady(void) {
+-  std::lock_guard<std::mutex> lg(mutex_lock1_);
+-  return is_frame_ready_;
+-}
+-
+-
+-void LiPkg::ResetFrameReady(void) {
+-  std::lock_guard<std::mutex> lg(mutex_lock1_);
+-  is_frame_ready_ = false;
+-}
+-
+-void LiPkg::SetFrameReady(void) {
+-  std::lock_guard<std::mutex> lg(mutex_lock1_);
+-  is_frame_ready_ = true;
+-}
+-
+-Points2D LiPkg::GetLaserScanData(void) {
+-  std::lock_guard<std::mutex> lg(mutex_lock2_);
+-  return laser_scan_data_;
+-}
+-
+-void LiPkg::SetLaserScanData(Points2D& src) {
+-  std::lock_guard<std::mutex> lg(mutex_lock2_);
+-  laser_scan_data_ = src;
+-}
+-
+-
+-} // namespace ldlidar 
+-
+-/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
++/**
++ * @file lipkg.cpp
++ * @author LDRobot (support@ldrobot.com)
++ * @brief  LiDAR data protocol processing App
++ *         This code is only applicable to LDROBOT LiDAR LD00 LD03 LD08 LD14
++ * products sold by Shenzhen LDROBOT Co., LTD
++ * @version 0.1
++ * @date 2021-11-10
++ *
++ * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
++ * reserved.
++ * Licensed under the MIT License (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License in the file LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "lipkg.h"
++
++namespace ldlidar {
++
++static const uint8_t CrcTable[256] = {
++    0x00, 0x4d, 0x9a, 0xd7, 0x79, 0x34, 0xe3, 0xae, 0xf2, 0xbf, 0x68, 0x25,
++    0x8b, 0xc6, 0x11, 0x5c, 0xa9, 0xe4, 0x33, 0x7e, 0xd0, 0x9d, 0x4a, 0x07,
++    0x5b, 0x16, 0xc1, 0x8c, 0x22, 0x6f, 0xb8, 0xf5, 0x1f, 0x52, 0x85, 0xc8,
++    0x66, 0x2b, 0xfc, 0xb1, 0xed, 0xa0, 0x77, 0x3a, 0x94, 0xd9, 0x0e, 0x43,
++    0xb6, 0xfb, 0x2c, 0x61, 0xcf, 0x82, 0x55, 0x18, 0x44, 0x09, 0xde, 0x93,
++    0x3d, 0x70, 0xa7, 0xea, 0x3e, 0x73, 0xa4, 0xe9, 0x47, 0x0a, 0xdd, 0x90,
++    0xcc, 0x81, 0x56, 0x1b, 0xb5, 0xf8, 0x2f, 0x62, 0x97, 0xda, 0x0d, 0x40,
++    0xee, 0xa3, 0x74, 0x39, 0x65, 0x28, 0xff, 0xb2, 0x1c, 0x51, 0x86, 0xcb,
++    0x21, 0x6c, 0xbb, 0xf6, 0x58, 0x15, 0xc2, 0x8f, 0xd3, 0x9e, 0x49, 0x04,
++    0xaa, 0xe7, 0x30, 0x7d, 0x88, 0xc5, 0x12, 0x5f, 0xf1, 0xbc, 0x6b, 0x26,
++    0x7a, 0x37, 0xe0, 0xad, 0x03, 0x4e, 0x99, 0xd4, 0x7c, 0x31, 0xe6, 0xab,
++    0x05, 0x48, 0x9f, 0xd2, 0x8e, 0xc3, 0x14, 0x59, 0xf7, 0xba, 0x6d, 0x20,
++    0xd5, 0x98, 0x4f, 0x02, 0xac, 0xe1, 0x36, 0x7b, 0x27, 0x6a, 0xbd, 0xf0,
++    0x5e, 0x13, 0xc4, 0x89, 0x63, 0x2e, 0xf9, 0xb4, 0x1a, 0x57, 0x80, 0xcd,
++    0x91, 0xdc, 0x0b, 0x46, 0xe8, 0xa5, 0x72, 0x3f, 0xca, 0x87, 0x50, 0x1d,
++    0xb3, 0xfe, 0x29, 0x64, 0x38, 0x75, 0xa2, 0xef, 0x41, 0x0c, 0xdb, 0x96,
++    0x42, 0x0f, 0xd8, 0x95, 0x3b, 0x76, 0xa1, 0xec, 0xb0, 0xfd, 0x2a, 0x67,
++    0xc9, 0x84, 0x53, 0x1e, 0xeb, 0xa6, 0x71, 0x3c, 0x92, 0xdf, 0x08, 0x45,
++    0x19, 0x54, 0x83, 0xce, 0x60, 0x2d, 0xfa, 0xb7, 0x5d, 0x10, 0xc7, 0x8a,
++    0x24, 0x69, 0xbe, 0xf3, 0xaf, 0xe2, 0x35, 0x78, 0xd6, 0x9b, 0x4c, 0x01,
++    0xf4, 0xb9, 0x6e, 0x23, 0x8d, 0xc0, 0x17, 0x5a, 0x06, 0x4b, 0x9c, 0xd1,
++    0x7f, 0x32, 0xe5, 0xa8};
++
++uint8_t CalCRC8(const uint8_t *data, uint16_t data_len) {
++  uint8_t crc = 0;
++  while (data_len--) {
++    crc = CrcTable[(crc ^ *data) & 0xff];
++    data++;
++  }
++  return crc;
++}
++
++LiPkg::LiPkg() : ld_product_type_(LDType::NO_VER),
++  sdk_pack_verison_("v2.2.1"),
++  laser_scan_dir_(false),
++  is_frame_ready_(false),
++  timestamp_(0),
++  speed_(0),
++  point_frequence_(2300) {
++  
++}
++
++LiPkg::~LiPkg() {
++
++}
++
++bool LiPkg::AnalysisOne(uint8_t byte) {
++  static enum {
++    HEADER,
++    VER_LEN,
++    DATA,
++  } state = HEADER;
++  static uint16_t count = 0;
++  static uint8_t tmp[128] = {0};
++  static uint16_t pkg_count = sizeof(LiDARFrameTypeDef);
++
++  switch (state) {
++    case HEADER:
++      if (byte == PKG_HEADER) {
++        tmp[count++] = byte;
++        state = VER_LEN;
++      }
++      break;
++    case VER_LEN:
++      if (byte == PKG_VER_LEN) {
++        tmp[count++] = byte;
++        state = DATA;
++      } else {
++        state = HEADER;
++        count = 0;
++        return false;
++      }
++      break;
++    case DATA:
++      tmp[count++] = byte;
++      if (count >= pkg_count) {
++        memcpy((uint8_t *)&pkg, tmp, pkg_count);
++        uint8_t crc = CalCRC8((uint8_t *)&pkg, pkg_count - 1);
++        state = HEADER;
++        count = 0;
++        if (crc == pkg.crc8) {
++          return true;
++        } else {
++          return false;
++        }
++      }
++      break;
++    default:
++      break;
++  }
++
++  return false;  
++}
++
++bool LiPkg::Parse(const uint8_t *data, long len) {
++  for (int i = 0; i < len; i++) {
++    if (AnalysisOne(data[i])) {
++      // parse a package is success
++      double diff = (pkg.end_angle / 100 - pkg.start_angle / 100 + 360) % 360;
++      if (diff <= ((double)pkg.speed * POINT_PER_PACK / point_frequence_ * 1.5)) {
++        speed_ = pkg.speed;
++        timestamp_ = pkg.timestamp;
++        uint32_t diff = ((uint32_t)pkg.end_angle + 36000 - (uint32_t)pkg.start_angle) % 36000;
++        float step = static_cast<float>(diff) / (POINT_PER_PACK - 1) / 100.0f;
++        float start = (double)pkg.start_angle / 100.0;
++        PointData data;
++        for (int i = 0; i < POINT_PER_PACK; i++) {
++          data.distance = pkg.point[i].distance;
++          data.angle = start + i * step;
++          if (data.angle >= 360.0) {
++            data.angle -= 360.0;
++          }
++          data.intensity = pkg.point[i].intensity;
++          frame_tmp_.push_back(PointData(data.angle, data.distance, data.intensity));
++        }
++      }
++    }
++  }
++
++  return true;
++}
++
++bool LiPkg::AssemblePacket() {
++  float last_angle = 0;
++  Points2D tmp, data;
++  int count = 0;
++
++  if (speed_ <= 0) {
++    frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.end());
++    return false;
++  }
++
++  for (auto n : frame_tmp_) {
++    // wait for enough data, need enough data to show a circle
++    // enough data has been obtained
++    if ((n.angle < 20.0) && (last_angle > 340.0)) {
++      if ((count * GetSpeed()) > (point_frequence_ * 1.4)) {
++        if (count >= (int)frame_tmp_.size()) {
++          frame_tmp_.clear();
++        } else {
++          frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.begin() + count);
++        }
++        return false;
++      }
++      data.insert(data.begin(), frame_tmp_.begin(), frame_tmp_.begin() + count);
++
++      // Lidar coordinate system changed from left hand (counterclockwise) to right hand (clockwise)
++      SlTransform trans(ld_product_type_, laser_scan_dir_); 
++      // transform raw data to stantard data
++      data = trans.Transform(data); 
++
++      if (LDType::LD_14P == ld_product_type_) {
++        tmp = data;
++      } else {
++        Slbf sb(speed_);
++        tmp = sb.NearFilter(data);
++      }
++      
++      std::sort(tmp.begin(), tmp.end(), [](PointData a, PointData b) { return a.angle < b.angle; });
++      if (tmp.size() > 0) {
++        SetLaserScanData(tmp);
++        SetFrameReady();
++
++        if (count >= (int)frame_tmp_.size()) {
++          frame_tmp_.clear();
++        } else {
++          frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.begin() + count);
++        }
++        return true;
++      }
++    }
++    count++;
++
++    if ((count * GetSpeed()) > (point_frequence_ * 2)) {
++      if (count >= (int)frame_tmp_.size()) {
++        frame_tmp_.clear();
++      } else {
++        frame_tmp_.erase(frame_tmp_.begin(), frame_tmp_.begin() + count);
++      }
++      return false;
++    }
++
++    last_angle = n.angle;
++  }
++
++  return false;
++}
++
++void LiPkg::CommReadCallback(const char *byte, size_t len) {
++  if (this->Parse((uint8_t *)byte, len)) {
++    this->AssemblePacket();
++  }
++}
++
++std::string LiPkg::GetSdkVersionNumber(void) {
++  return sdk_pack_verison_;
++}
++
++void LiPkg::SetProductType(LDType type_number) {
++  ld_product_type_ = type_number;
++  switch (type_number) {
++    case LDType::LD_14P:
++      point_frequence_ = 4000;
++      break;
++    default:
++      point_frequence_ = 2300;
++      break;
++  }
++}
++
++void LiPkg::SetLaserScanDir(bool dir) {
++  laser_scan_dir_ = dir;
++}
++
++double LiPkg::GetSpeed(void) { 
++  return (speed_ / 360.0);  // unit is hz 
++}
++
++uint16_t LiPkg::GetSpeedOrigin(void) {
++  return speed_;
++}
++
++uint16_t LiPkg::GetTimestamp(void) {
++  return timestamp_;
++}
++
++bool LiPkg::IsFrameReady(void) {
++  std::lock_guard<std::mutex> lg(mutex_lock1_);
++  return is_frame_ready_;
++}
++
++
++void LiPkg::ResetFrameReady(void) {
++  std::lock_guard<std::mutex> lg(mutex_lock1_);
++  is_frame_ready_ = false;
++}
++
++void LiPkg::SetFrameReady(void) {
++  std::lock_guard<std::mutex> lg(mutex_lock1_);
++  is_frame_ready_ = true;
++}
++
++Points2D LiPkg::GetLaserScanData(void) {
++  std::lock_guard<std::mutex> lg(mutex_lock2_);
++  return laser_scan_data_;
++}
++
++void LiPkg::SetLaserScanData(Points2D& src) {
++  std::lock_guard<std::mutex> lg(mutex_lock2_);
++  laser_scan_data_ = src;
++}
++
++
++} // namespace ldlidar 
++
++/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
+  * FILE ********/--- vendor-original/src/main.cpp
++++ working/ldlidar/src/main.cpp
+@@ -1,254 +1,260 @@
+-/**
+- * @file main.cpp
+- * @author LDRobot (support@ldrobot.com)
+- * @brief  main process App
+- *         This code is only applicable to LDROBOT LiDAR LD00 LD03 LD08 LD14
+- * products sold by Shenzhen LDROBOT Co., LTD
+- * @version 0.1
+- * @date 2021-11-10
+- *
+- * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
+- * reserved.
+- * Licensed under the MIT License (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License in the file LICENSE
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-#include "lipkg.h"
+-#include "ros_api.h"
+-
+-bool flag_parted=false;
+-std::vector<int> disable_angle_min_range={0};
+-std::vector<int> disable_angle_max_range={0};
+-
+-void  ToLaserscanMessagePublish(ldlidar::Points2D& src, ldlidar::LiPkg* commpkg, LaserScanSetting& setting, ros::Publisher& lidarpub);
+-
+-int main(int argc, char **argv) {
+-  ros::init(argc, argv, "ldlidar_publiser");
+-  ros::NodeHandle nh; // create a ROS Node
+-  ros::NodeHandle nh_private("~");
+-
+-  std::string product_name;
+-	std::string topic_name;
+-	std::string port_name;
+-  LaserScanSetting setting;
+-
+-  nh_private.getParam("product_name", product_name);
+-	nh_private.param("topic_name", topic_name, std::string("scan"));
+-	nh_private.param("frame_id", setting.frame_id, std::string("base_laser"));
+-  nh_private.param("port_name", port_name, std::string("/dev/ttyUSB0"));
+-  nh_private.param("laser_scan_dir", setting.laser_scan_dir, bool(true));
+-  nh_private.param("enable_angle_crop_func", setting.enable_angle_crop_func, bool(false));
+-  nh_private.param("angle_crop_min", setting.angle_crop_min, double(0.0));
+-  nh_private.param("angle_crop_max", setting.angle_crop_max, double(0.0));
+-  nh_private.getParam("flag_parted", flag_parted);
+-  nh_private.param<std::vector<int>>("disable_min", disable_angle_min_range, {0});
+-  nh_private.param<std::vector<int>>("disable_max", disable_angle_max_range, {0});
+-  for(int j=0;j<disable_angle_min_range.size();++j)
+-  {
+-    int change_angle=360-disable_angle_min_range[j];
+-    disable_angle_min_range[j]=360-disable_angle_max_range[j];
+-    disable_angle_max_range[j]=change_angle;
+-    
+-  }
+-
+-  
+-  ROS_INFO(" [ldrobot] <product_name>: %s,<topic_name>: %s,<port_name>: %s,<frame_id>: %s", 
+-    product_name.c_str(), topic_name.c_str(), port_name.c_str(), setting.frame_id.c_str());
+-
+-  ROS_INFO(" [ldrobot] <laser_scan_dir>: %s,<enable_angle_crop_func>: %s,<angle_crop_min>: %f,<angle_crop_max>: %f",
+-    (setting.laser_scan_dir?"Counterclockwise":"Clockwise"), (setting.enable_angle_crop_func?"true":"false"), setting.angle_crop_min, setting.angle_crop_max);
+-
+-  ldlidar::LiPkg *lidar_pkg = new ldlidar::LiPkg();
+-  ldlidar::CmdInterfaceLinux *cmd_port = new ldlidar::CmdInterfaceLinux();
+-  uint32_t baudrate = 0;
+-  ROS_INFO_STREAM(" [ldrobot] SDK Pack Version is " << lidar_pkg->GetSdkVersionNumber());
+-  if(product_name == "LDLiDAR_LD14") {
+-    baudrate = 115200;
+-    lidar_pkg->SetProductType(ldlidar::LDType::LD_14);
+-    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
+-  } else if (product_name == "LDLiDAR_LD14P") {
+-    baudrate = 230400;
+-    lidar_pkg->SetProductType(ldlidar::LDType::LD_14P);
+-    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
+-  } else if (product_name == "LDLiDAR_LD00") {
+-    baudrate = 115200;
+-    lidar_pkg->SetProductType(ldlidar::LDType::LD_00);
+-    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
+-  } else if (product_name == "LDLiDAR_LD03") {
+-    baudrate = 115200;
+-    lidar_pkg->SetProductType(ldlidar::LDType::LD_03);
+-    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
+-  } else if (product_name == "LDLiDAR_LD08") {
+-    baudrate = 115200;
+-    lidar_pkg->SetProductType(ldlidar::LDType::LD_08);
+-    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
+-  } else{
+-    ROS_ERROR(" [ldrobot] Error, input param <product_name> is fail!!");
+-    exit(EXIT_FAILURE);
+-  }
+-
+-  if (topic_name.empty()) {
+-    ROS_ERROR(" [ldrobot] fail, topic_name is empty!");
+-    exit(EXIT_FAILURE);
+-  }
+-  
+-  if (port_name.empty()) {
+-    ROS_ERROR(" [ldrobot] fail, input param <port_name> is empty!");
+-    exit(EXIT_FAILURE);
+-  }
+-  
+-  cmd_port->SetReadCallback(std::bind(&ldlidar::LiPkg::CommReadCallback, lidar_pkg, std::placeholders::_1, std::placeholders::_2));
+-
+-  if (cmd_port->Open(port_name, baudrate)) {
+-    ROS_INFO(" [ldrobot] open device %s success", port_name.c_str());
+-  } else {
+-    ROS_ERROR(" [ldrobot] open device %s fail", port_name.c_str());
+-    exit(EXIT_FAILURE);
+-  }
+-
+-  ros::Publisher lidar_pub = 
+-    nh.advertise<sensor_msgs::LaserScan>(topic_name, 10); // create a ROS topic 
+-
+-  ros::Rate r(6); //Hz
+-  auto last_time = std::chrono::steady_clock::now();
+-  ROS_INFO("[ldrobot] pub lidar data");
+-  
+-  while (ros::ok()) {
+-    if (lidar_pkg->IsFrameReady()) {
+-      lidar_pkg->ResetFrameReady();
+-      last_time = std::chrono::steady_clock::now();
+-      ldlidar::Points2D laserscandata = lidar_pkg->GetLaserScanData();
+-      ToLaserscanMessagePublish(laserscandata, lidar_pkg, setting, lidar_pub);
+-    }
+-
+-    if (std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-last_time).count() > 1000) { 
+-			ROS_ERROR("[ldrobot] lidar pub data is time out, please check lidar device");
+-			exit(EXIT_FAILURE);
+-		}
+-
+-    r.sleep();
+-  }
+-
+-  cmd_port->Close();
+-
+-  delete lidar_pkg;
+-  lidar_pkg = nullptr;
+-  delete cmd_port;
+-  cmd_port = nullptr;
+-  
+-  return 0;
+-}
+-
+-
+-void  ToLaserscanMessagePublish(ldlidar::Points2D& src, ldlidar::LiPkg* commpkg, LaserScanSetting& setting, ros::Publisher& lidarpub) {
+-  float angle_min, angle_max, range_min, range_max, angle_increment;
+-  float scan_time;
+-  ros::Time start_scan_time;
+-  static ros::Time end_scan_time;
+-  static bool first_scan = true;
+-
+-  start_scan_time = ros::Time::now();
+-  scan_time = (start_scan_time - end_scan_time).toSec();
+-
+-  if (first_scan) {
+-    first_scan = false;
+-    end_scan_time = start_scan_time;
+-    return;
+-  }
+-
+-  // Adjust the parameters according to the demand
+-  angle_min = 0;
+-  angle_max = (2 * M_PI);
+-  range_min = 0.02;
+-  range_max = 12;
+-  int beam_size = static_cast<int>(src.size());
+-  angle_increment = (angle_max - angle_min) / (float)(beam_size -1);
+-
+-  // Calculate the number of scanning points
+-  if (commpkg->GetSpeedOrigin() > 0) {
+-    sensor_msgs::LaserScan output;
+-    output.header.stamp = start_scan_time;
+-    output.header.frame_id = setting.frame_id;
+-    output.angle_min = angle_min;
+-    output.angle_max = angle_max;
+-    output.range_min = range_min;
+-    output.range_max = range_max;
+-    output.angle_increment = angle_increment;
+-    if (beam_size <= 1) {
+-      output.time_increment = 0;
+-    } else {
+-      output.time_increment = scan_time / (beam_size - 1);
+-    }
+-    output.scan_time = scan_time;
+-    // First fill all the data with Nan
+-    output.ranges.assign(beam_size, std::numeric_limits<float>::quiet_NaN());
+-    output.intensities.assign(beam_size, std::numeric_limits<float>::quiet_NaN());
+-
+-    for (auto point : src) {
+-      float range = point.distance / 1000.f;  // distance unit transform to meters
+-      float intensity = point.intensity;      // laser receive intensity 
+-      float dir_angle = point.angle;;
+-
+-      if ((point.distance == 0) && (point.intensity == 0)) { // filter is handled to  0, Nan will be assigned variable.
+-        range = std::numeric_limits<float>::quiet_NaN(); 
+-        intensity = std::numeric_limits<float>::quiet_NaN();
+-      }
+-
+-      if (setting.enable_angle_crop_func) { // Angle crop setting, Mask data within the set angle range
+-        if ((dir_angle >= setting.angle_crop_min) && (dir_angle <= setting.angle_crop_max)) {
+-          range = std::numeric_limits<float>::quiet_NaN();
+-          intensity = std::numeric_limits<float>::quiet_NaN();
+-        }
+-      }
+-      if(flag_parted){
+-            if(disable_angle_min_range.size()==disable_angle_max_range.size())
+-              {
+-              for(int j=0;j<disable_angle_min_range.size();++j)
+-              {
+-                  if(disable_angle_min_range[j]>disable_angle_max_range[j]){
+-                  if((dir_angle<(disable_angle_max_range[j]))||(dir_angle>=(disable_angle_min_range[j]))){
+-                    range = std::numeric_limits<float>::infinity();  // 如果不在角度不在扫描范围内，将该角度对应的目标距离置为无穷大
+-                    intensity = 0;
+-                    }
+-                  }
+-                else{
+-                  if((dir_angle>(disable_angle_min_range[j]))&&(dir_angle<=(disable_angle_max_range[j]))){
+-                    range = std::numeric_limits<float>::infinity();  // 如果不在角度不在扫描范围内，将该角度对应的目标距离置为无穷大
+-                    intensity = 0;
+-                    }
+-                  }
+-              }
+-            }
+-      }
+-
+-      float angle = ANGLE_TO_RADIAN(dir_angle); // Lidar angle unit form degree transform to radian
+-      int index = (int)((angle - angle_min) / angle_increment);
+-      if (index < beam_size) {
+-        if (index < 0) {
+-          ROS_ERROR("[ldrobot] error index: %d, beam_size: %d, angle: %f, angle_min: %f, angle_increment: %f", 
+-                    index, beam_size, angle, angle_min, angle_increment);
+-        }
+-        // If the current content is Nan, it is assigned directly
+-        if (std::isnan(output.ranges[index])) {
+-          output.ranges[index] = range;
+-        } else { // Otherwise, only when the distance is less than the current
+-                //   value, it can be re assigned
+-          if (range < output.ranges[index]) {
+-            output.ranges[index] = range;
+-          }
+-        }
+-        output.intensities[index] = intensity;
+-      }
+-    }
+-    lidarpub.publish(output);
+-    end_scan_time = start_scan_time;
+-  } 
+-}
+-
+-/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
+- * FILE ********/
++/**
++ * @file main.cpp
++ * @author LDRobot (support@ldrobot.com)
++ * @brief  main process App
++ *         This code is only applicable to LDROBOT LiDAR LD00 LD03 LD08 LD14
++ * products sold by Shenzhen LDROBOT Co., LTD
++ * @version 0.1
++ * @date 2021-11-10
++ *
++ * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
++ * reserved.
++ * Licensed under the MIT License (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License in the file LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++#include "lipkg.h"
++#include "ros_api.h"
++
++bool flag_parted=false;
++std::vector<int> disable_angle_min_range={0};
++std::vector<int> disable_angle_max_range={0};
++
++void  ToLaserscanMessagePublish(ldlidar::Points2D& src, ldlidar::LiPkg* commpkg, LaserScanSetting& setting, ros::Publisher& lidarpub);
++
++int main(int argc, char **argv) {
++  ros::init(argc, argv, "ldlidar_publiser");
++  ros::NodeHandle nh; // create a ROS Node
++  ros::NodeHandle nh_private("~");
++
++  std::string product_name;
++	std::string topic_name;
++	std::string port_name;
++  LaserScanSetting setting;
++
++  nh_private.getParam("product_name", product_name);
++	nh_private.param("topic_name", topic_name, std::string("scan"));
++	nh_private.param("frame_id", setting.frame_id, std::string("base_laser"));
++  nh_private.param("port_name", port_name, std::string("/dev/ttyUSB0"));
++  nh_private.param("laser_scan_dir", setting.laser_scan_dir, bool(true));
++  nh_private.param("enable_angle_crop_func", setting.enable_angle_crop_func, bool(false));
++  nh_private.param("angle_crop_min", setting.angle_crop_min, double(0.0));
++  nh_private.param("angle_crop_max", setting.angle_crop_max, double(0.0));
++  nh_private.getParam("flag_parted", flag_parted);
++  int data_timeout_ms = 3000;
++  nh_private.param("data_timeout_ms", data_timeout_ms, 3000);
++  if (data_timeout_ms < 1000) data_timeout_ms = 1000;
++  nh_private.param<std::vector<int>>("disable_min", disable_angle_min_range, {0});
++  nh_private.param<std::vector<int>>("disable_max", disable_angle_max_range, {0});
++  for (std::size_t j = 0; j < disable_angle_min_range.size(); ++j)
++  {
++    int change_angle=360-disable_angle_min_range[j];
++    disable_angle_min_range[j]=360-disable_angle_max_range[j];
++    disable_angle_max_range[j]=change_angle;
++    
++  }
++
++  
++  ROS_INFO(" [ldrobot] <product_name>: %s,<topic_name>: %s,<port_name>: %s,<frame_id>: %s", 
++    product_name.c_str(), topic_name.c_str(), port_name.c_str(), setting.frame_id.c_str());
++
++  ROS_INFO(" [ldrobot] <laser_scan_dir>: %s,<enable_angle_crop_func>: %s,<angle_crop_min>: %f,<angle_crop_max>: %f",
++    (setting.laser_scan_dir?"Counterclockwise":"Clockwise"), (setting.enable_angle_crop_func?"true":"false"), setting.angle_crop_min, setting.angle_crop_max);
++
++  ldlidar::LiPkg *lidar_pkg = new ldlidar::LiPkg();
++  ldlidar::CmdInterfaceLinux *cmd_port = new ldlidar::CmdInterfaceLinux();
++  uint32_t baudrate = 0;
++  ROS_INFO_STREAM(" [ldrobot] SDK Pack Version is " << lidar_pkg->GetSdkVersionNumber());
++  if(product_name == "LDLiDAR_LD14") {
++    baudrate = 115200;
++    lidar_pkg->SetProductType(ldlidar::LDType::LD_14);
++    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
++  } else if (product_name == "LDLiDAR_LD14P") {
++    baudrate = 230400;
++    lidar_pkg->SetProductType(ldlidar::LDType::LD_14P);
++    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
++  } else if (product_name == "LDLiDAR_LD00") {
++    baudrate = 115200;
++    lidar_pkg->SetProductType(ldlidar::LDType::LD_00);
++    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
++  } else if (product_name == "LDLiDAR_LD03") {
++    baudrate = 115200;
++    lidar_pkg->SetProductType(ldlidar::LDType::LD_03);
++    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
++  } else if (product_name == "LDLiDAR_LD08") {
++    baudrate = 115200;
++    lidar_pkg->SetProductType(ldlidar::LDType::LD_08);
++    lidar_pkg->SetLaserScanDir(setting.laser_scan_dir);
++  } else{
++    ROS_ERROR(" [ldrobot] Error, input param <product_name> is fail!!");
++    exit(EXIT_FAILURE);
++  }
++
++  if (topic_name.empty()) {
++    ROS_ERROR(" [ldrobot] fail, topic_name is empty!");
++    exit(EXIT_FAILURE);
++  }
++  
++  if (port_name.empty()) {
++    ROS_ERROR(" [ldrobot] fail, input param <port_name> is empty!");
++    exit(EXIT_FAILURE);
++  }
++  
++  cmd_port->SetReadCallback(std::bind(&ldlidar::LiPkg::CommReadCallback, lidar_pkg, std::placeholders::_1, std::placeholders::_2));
++
++  if (cmd_port->Open(port_name, baudrate)) {
++    ROS_INFO(" [ldrobot] open device %s success", port_name.c_str());
++  } else {
++    ROS_ERROR(" [ldrobot] open device %s fail", port_name.c_str());
++    exit(EXIT_FAILURE);
++  }
++
++  ros::Publisher lidar_pub = 
++    nh.advertise<sensor_msgs::LaserScan>(topic_name, 10); // create a ROS topic 
++
++  ros::Rate r(6); //Hz
++  auto last_time = std::chrono::steady_clock::now();
++  ROS_INFO("[ldrobot] pub lidar data");
++  
++  while (ros::ok()) {
++    if (lidar_pkg->IsFrameReady()) {
++      lidar_pkg->ResetFrameReady();
++      last_time = std::chrono::steady_clock::now();
++      ldlidar::Points2D laserscandata = lidar_pkg->GetLaserScanData();
++      ToLaserscanMessagePublish(laserscandata, lidar_pkg, setting, lidar_pub);
++    }
++
++    if (std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-last_time).count() > data_timeout_ms) { 
++			ROS_ERROR("[ldrobot] lidar pub data is time out, please check lidar device");
++			exit(EXIT_FAILURE);
++		}
++
++    r.sleep();
++  }
++
++  cmd_port->Close();
++
++  delete lidar_pkg;
++  lidar_pkg = nullptr;
++  delete cmd_port;
++  cmd_port = nullptr;
++  
++  return 0;
++}
++
++
++void  ToLaserscanMessagePublish(ldlidar::Points2D& src, ldlidar::LiPkg* commpkg, LaserScanSetting& setting, ros::Publisher& lidarpub) {
++  float angle_min, angle_max, range_min, range_max, angle_increment;
++  float scan_time;
++  ros::Time start_scan_time;
++  static ros::Time end_scan_time;
++  static bool first_scan = true;
++
++  start_scan_time = ros::Time::now();
++  scan_time = (start_scan_time - end_scan_time).toSec();
++
++  if (first_scan) {
++    first_scan = false;
++    end_scan_time = start_scan_time;
++    return;
++  }
++
++  // Adjust the parameters according to the demand
++  angle_min = 0;
++  angle_max = (2 * M_PI);
++  range_min = 0.02;
++  range_max = 12;
++  int beam_size = static_cast<int>(src.size());
++  if (beam_size <= 1) return;
++  angle_increment = (angle_max - angle_min) / (float)(beam_size -1);
++
++  // Calculate the number of scanning points
++  if (commpkg->GetSpeedOrigin() > 0) {
++    sensor_msgs::LaserScan output;
++    scan_time = 1.0f / commpkg->GetSpeed();
++    output.header.stamp = start_scan_time - ros::Duration(0.5 * scan_time);
++    output.header.frame_id = setting.frame_id;
++    output.angle_min = angle_min;
++    output.angle_max = angle_max;
++    output.range_min = range_min;
++    output.range_max = range_max;
++    output.angle_increment = angle_increment;
++    if (beam_size <= 1) {
++      output.time_increment = 0;
++    } else {
++      // Sorted angular bins have no trustworthy per-ray chronology.
++      output.time_increment = 0.0f;
++    }
++    output.scan_time = scan_time;
++    // First fill all the data with Nan
++    output.ranges.assign(beam_size, std::numeric_limits<float>::quiet_NaN());
++    output.intensities.assign(beam_size, std::numeric_limits<float>::quiet_NaN());
++
++    for (auto point : src) {
++      float range = point.distance / 1000.f;  // distance unit transform to meters
++      float intensity = point.intensity;      // laser receive intensity 
++      float dir_angle = point.angle;;
++
++      if ((point.distance == 0) && (point.intensity == 0)) { // filter is handled to  0, Nan will be assigned variable.
++        range = std::numeric_limits<float>::quiet_NaN(); 
++        intensity = std::numeric_limits<float>::quiet_NaN();
++      }
++
++      if (setting.enable_angle_crop_func) { // Angle crop setting, Mask data within the set angle range
++        if ((dir_angle >= setting.angle_crop_min) && (dir_angle <= setting.angle_crop_max)) {
++          range = std::numeric_limits<float>::quiet_NaN();
++          intensity = std::numeric_limits<float>::quiet_NaN();
++        }
++      }
++      if(flag_parted){
++            if(disable_angle_min_range.size()==disable_angle_max_range.size())
++              {
++              for (std::size_t j = 0; j < disable_angle_min_range.size(); ++j)
++              {
++                  if(disable_angle_min_range[j]>disable_angle_max_range[j]){
++                  if((dir_angle<(disable_angle_max_range[j]))||(dir_angle>=(disable_angle_min_range[j]))){
++                    range = std::numeric_limits<float>::infinity();  // 如果不在角度不在扫描范围内，将该角度对应的目标距离置为无穷大
++                    intensity = 0;
++                    }
++                  }
++                else{
++                  if((dir_angle>(disable_angle_min_range[j]))&&(dir_angle<=(disable_angle_max_range[j]))){
++                    range = std::numeric_limits<float>::infinity();  // 如果不在角度不在扫描范围内，将该角度对应的目标距离置为无穷大
++                    intensity = 0;
++                    }
++                  }
++              }
++            }
++      }
++
++      float angle = ANGLE_TO_RADIAN(dir_angle); // Lidar angle unit form degree transform to radian
++      int index = (int)((angle - angle_min) / angle_increment);
++      if (index >= 0 && index < beam_size) {
++        if (index < 0) {
++          ROS_ERROR("[ldrobot] error index: %d, beam_size: %d, angle: %f, angle_min: %f, angle_increment: %f", 
++                    index, beam_size, angle, angle_min, angle_increment);
++        }
++        // If the current content is Nan, it is assigned directly
++        if (std::isnan(output.ranges[index])) {
++          output.ranges[index] = range;
++        } else { // Otherwise, only when the distance is less than the current
++                //   value, it can be re assigned
++          if (range < output.ranges[index]) {
++            output.ranges[index] = range;
++          }
++        }
++        output.intensities[index] = intensity;
++      }
++    }
++    lidarpub.publish(output);
++    end_scan_time = start_scan_time;
++  } 
++}
++
++/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
++ * FILE ********/
+--- vendor-original/src/sl_transform.cpp
++++ working/ldlidar/src/sl_transform.cpp
+@@ -1,134 +1,134 @@
+-/**
+- * @file transform.cpp
+- * @author LDRobot (support@ldrobot.com)
+- * @brief  Ranging center conversion with left and right hand system changes App
+- *         This code is only applicable to LDROBOT LiDAR LD00 LD03 LD08 LD14
+- * products sold by Shenzhen LDROBOT Co., LTD
+- * @version 0.1
+- * @date 2021-11-09
+- *
+- * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
+- * reserved.
+- * Licensed under the MIT License (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License in the file LICENSE
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-
+-#include "sl_transform.h"
+-
+-namespace ldlidar {
+-
+-/*!
+-        \brief     transfer the origin to the center of lidar circle
+-        \param[in]
+-          \arg  version  lidar version, different versions have different
+-   parameter settings \arg  data     lidar raw data \arg  to_right_hand_  a flag
+-   whether convert to right-hand coordinate system
+-
+-        \param[out]  data
+-        \retval      Data after coordinate conversion
+-*/
+-SlTransform::SlTransform(LDType version, bool to_right_hand) {
+-  switch (version) {
+-    case LDType::LD_00:
+-      offset_tan_ = 0.11923;
+-      offset_x_ = 8.1;
+-      offset_y_ = -22.5156;
+-      break;
+-    case LDType::LD_03:
+-    case LDType::LD_08:
+-      offset_tan_ = 0.11923;
+-      offset_x_ = 5.9;
+-      offset_y_ = -20.14;
+-      break;
+-    case LDType::LD_14:
+-    case LDType::LD_14P:
+-      offset_tan_ = 0.11923;
+-      offset_x_ = 5.9;
+-      offset_y_ = -18.975571;
+-      break;
+-    default:
+-      offset_tan_ = 0.11923;
+-      offset_x_ = 5.9;
+-      offset_y_ = -20.14;
+-      break;
+-  }
+-  to_right_hand_ = to_right_hand;
+-  version_ = version;
+-}
+-
+-Points2D SlTransform::Transform(const Points2D &data) {
+-  Points2D tmp2;
+-  static double last_shift_delta = 0;
+-  for (auto n : data) {
+-    // transfer the origin to the center of lidar circle
+-    // The default direction of radar rotation is clockwise
+-    // transfer to the right-hand coordinate system
+-    double angle;
+-    double d;
+-    if (n.distance > 0) {
+-      double x = n.distance + offset_x_;
+-      double y = n.distance * offset_tan_ + offset_y_;
+-      d = sqrt(x * x + y * y);
+-      double shift = atan(y / x) * 180.f / 3.14159;
+-      // Choose whether to use the right-hand system according to the flag
+-      if (to_right_hand_) {
+-        float right_hand = (360.f - n.angle);
+-        angle = right_hand + shift;
+-      } else {
+-        angle = n.angle - shift;
+-      }
+-      last_shift_delta = shift;
+-    } else {
+-      if (to_right_hand_) {
+-        float right_hand = (360.f - n.angle);
+-        angle = right_hand + last_shift_delta;
+-      } else {
+-        angle = n.angle - last_shift_delta;
+-      }
+-    }
+-    
+-    if (angle > 360) {
+-      angle -= 360;
+-    }
+-    if (angle < 0) {
+-      angle += 360;
+-    }
+-    
+-    switch (version_) {
+-      case LDType::LD_14:
+-      case LDType::LD_14P:
+-        if (n.distance == 0) {
+-          tmp2.push_back(PointData(angle, n.distance, 0));
+-        } else {
+-          tmp2.push_back(PointData(angle, n.distance, n.intensity));
+-        }
+-        break;
+-      case LDType::LD_00:
+-      case LDType::LD_03:
+-      case LDType::LD_08:
+-        if (n.distance == 0) {
+-          tmp2.push_back(PointData(angle, d, 0));
+-        } else {
+-          tmp2.push_back(PointData(angle, d, n.intensity));
+-        }
+-        break;
+-      default:
+-        tmp2.push_back(PointData(n.angle, n.distance, n.intensity)); // don't transt
+-        break;
+-    }
+-  }
+-
+-  return tmp2;
+-}
+-
+-SlTransform::~SlTransform() {}
+-
+-} // namespace ldlidar 
+-/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
++/**
++ * @file transform.cpp
++ * @author LDRobot (support@ldrobot.com)
++ * @brief  Ranging center conversion with left and right hand system changes App
++ *         This code is only applicable to LDROBOT LiDAR LD00 LD03 LD08 LD14
++ * products sold by Shenzhen LDROBOT Co., LTD
++ * @version 0.1
++ * @date 2021-11-09
++ *
++ * @copyright Copyright (c) 2021  SHENZHEN LDROBOT CO., LTD. All rights
++ * reserved.
++ * Licensed under the MIT License (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License in the file LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "sl_transform.h"
++
++namespace ldlidar {
++
++/*!
++        \brief     transfer the origin to the center of lidar circle
++        \param[in]
++          \arg  version  lidar version, different versions have different
++   parameter settings \arg  data     lidar raw data \arg  to_right_hand_  a flag
++   whether convert to right-hand coordinate system
++
++        \param[out]  data
++        \retval      Data after coordinate conversion
++*/
++SlTransform::SlTransform(LDType version, bool to_right_hand) {
++  switch (version) {
++    case LDType::LD_00:
++      offset_tan_ = 0.11923;
++      offset_x_ = 8.1;
++      offset_y_ = -22.5156;
++      break;
++    case LDType::LD_03:
++    case LDType::LD_08:
++      offset_tan_ = 0.11923;
++      offset_x_ = 5.9;
++      offset_y_ = -20.14;
++      break;
++    case LDType::LD_14:
++    case LDType::LD_14P:
++      offset_tan_ = 0.11923;
++      offset_x_ = 5.9;
++      offset_y_ = -18.975571;
++      break;
++    default:
++      offset_tan_ = 0.11923;
++      offset_x_ = 5.9;
++      offset_y_ = -20.14;
++      break;
++  }
++  to_right_hand_ = to_right_hand;
++  version_ = version;
++}
++
++Points2D SlTransform::Transform(const Points2D &data) {
++  Points2D tmp2;
++  static double last_shift_delta = 0;
++  for (auto n : data) {
++    // transfer the origin to the center of lidar circle
++    // The default direction of radar rotation is clockwise
++    // transfer to the right-hand coordinate system
++    double angle;
++    double d = n.distance;
++    if (n.distance > 0) {
++      double x = n.distance + offset_x_;
++      double y = n.distance * offset_tan_ + offset_y_;
++      d = sqrt(x * x + y * y);
++      double shift = atan(y / x) * 180.f / 3.14159;
++      // Choose whether to use the right-hand system according to the flag
++      if (to_right_hand_) {
++        float right_hand = (360.f - n.angle);
++        angle = right_hand + shift;
++      } else {
++        angle = n.angle - shift;
++      }
++      last_shift_delta = shift;
++    } else {
++      if (to_right_hand_) {
++        float right_hand = (360.f - n.angle);
++        angle = right_hand + last_shift_delta;
++      } else {
++        angle = n.angle - last_shift_delta;
++      }
++    }
++    
++    if (angle > 360) {
++      angle -= 360;
++    }
++    if (angle < 0) {
++      angle += 360;
++    }
++    
++    switch (version_) {
++      case LDType::LD_14:
++      case LDType::LD_14P:
++        if (n.distance == 0) {
++          tmp2.push_back(PointData(angle, n.distance, 0));
++        } else {
++          tmp2.push_back(PointData(angle, n.distance, n.intensity));
++        }
++        break;
++      case LDType::LD_00:
++      case LDType::LD_03:
++      case LDType::LD_08:
++        if (n.distance == 0) {
++          tmp2.push_back(PointData(angle, d, 0));
++        } else {
++          tmp2.push_back(PointData(angle, d, n.intensity));
++        }
++        break;
++      default:
++        tmp2.push_back(PointData(n.angle, n.distance, n.intensity)); // don't transt
++        break;
++    }
++  }
++
++  return tmp2;
++}
++
++SlTransform::~SlTransform() {}
++
++} // namespace ldlidar 
++/********************* (C) COPYRIGHT SHENZHEN LDROBOT CO., LTD *******END OF
+  * FILE ********/

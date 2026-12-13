@@ -1,0 +1,5 @@
+host: 192.168.102.140
+control_port: 8086
+lidar_port: 8082
+imu_port: 8084
+

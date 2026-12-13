@@ -1,0 +1,7 @@
+wheel_diameter: 0.0443
+# User-measured wheel contact-center spacing, 2026-11-27; ground validation pending.
+wheel_track: 0.103
+right_counts_per_revolution: 1476
+left_counts_per_revolution: 1473
+command_timeout: 0.25
+velocity_window: 0.30
