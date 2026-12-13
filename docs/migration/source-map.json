@@ -1,0 +1,1017 @@
+[
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/CMakeLists.txt",
+    "destination": "ros_ws/src/ldlidar/CMakeLists.txt",
+    "source_sha256": "75e82ebffd7d40caed00e7ce822c98232fe251502a108a58560b6888966c2e02"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/package.xml",
+    "destination": "ros_ws/src/ldlidar/package.xml",
+    "source_sha256": "cb71bdd09c7931e4bbb04e6fadfb80c3e4fedab747197446f97508b0c9e43b92"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/include/cmd_interface_linux.h",
+    "destination": "ros_ws/src/ldlidar/include/cmd_interface_linux.h",
+    "source_sha256": "f53ae3b5642683faefdf5f441410ca7c3ec51224b15f591539730962f9ae0b79"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/include/lipkg.h",
+    "destination": "ros_ws/src/ldlidar/include/lipkg.h",
+    "source_sha256": "4e7890443ce84f33f5e192e1c970814be6c79e03b85074937c784177e1c70237"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/include/pointdata.h",
+    "destination": "ros_ws/src/ldlidar/include/pointdata.h",
+    "source_sha256": "4dbd08d1a4255f05d4a217fb02c1b4430eaa3a11e83d374e42b49af067169a56"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/include/ros_api.h",
+    "destination": "ros_ws/src/ldlidar/include/ros_api.h",
+    "source_sha256": "ced84ccc72514cbf0a2a82b9763bddf1b915c96af6a72d27f67302b1af9f1d6d"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/include/slbf.h",
+    "destination": "ros_ws/src/ldlidar/include/slbf.h",
+    "source_sha256": "c9e9232cd36384ed980604ae834028dc41163314a1ca6076f4111fa9faa10a0b"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/include/sl_transform.h",
+    "destination": "ros_ws/src/ldlidar/include/sl_transform.h",
+    "source_sha256": "231f19e3400d9ac6fce41c22133b2dbf05b39ceda4d0664e9772aa7844d9ffe6"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/launch/ld14p.launch",
+    "destination": "ros_ws/src/ldlidar/launch/ld14p.launch",
+    "source_sha256": "abb02f87a1f8eef8af389db62d7939fd7a497f3460f50a87e798194fd3e1f7c0"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/rviz/ldlidar_kinetic_melodic.rviz",
+    "destination": "ros_ws/src/ldlidar/rviz/ldlidar_kinetic_melodic.rviz",
+    "source_sha256": "c9b7e5c2c5b013862b04a7582064b85e7a36ce30a239831d009db8d403219932"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/rviz/ldlidar_noetic.rviz",
+    "destination": "ros_ws/src/ldlidar/rviz/ldlidar_noetic.rviz",
+    "source_sha256": "862899adcd3decdb64f34630775b494bcb97b30565f63ec4c250bee664679ec8"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/scripts/LD14P_scan_fre.py",
+    "destination": "ros_ws/src/ldlidar/scripts/LD14P_scan_fre.py",
+    "source_sha256": "315362a565b46eaa44944d132e90abe1c94e26b64ef61a2f7e13514983ff20a8"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/scripts/ldlidar14p_udev.sh",
+    "destination": "ros_ws/src/ldlidar/scripts/ldlidar14p_udev.sh",
+    "source_sha256": "9da6db3b5a397f5b6929687c909c26dc9c2c46c1465f3603f70354861f34d6dd"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/src/cmd_interface_linux.cpp",
+    "destination": "ros_ws/src/ldlidar/src/cmd_interface_linux.cpp",
+    "source_sha256": "5ac2f2d6aa82bf6a7e20a4f38019660a52a14f952407b88150501cb745e2fd50"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/src/lipkg.cpp",
+    "destination": "ros_ws/src/ldlidar/src/lipkg.cpp",
+    "source_sha256": "c7ff5a3bb4617060441f7a49f8ab80fc81411963bd4eaa4ce5d3362e43e30617"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/src/main.cpp",
+    "destination": "ros_ws/src/ldlidar/src/main.cpp",
+    "source_sha256": "11aa82cbb4757fe5c40c569e97dd12f3d9a84eded1a69fecf1164c9048313441"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/src/slbf.cpp",
+    "destination": "ros_ws/src/ldlidar/src/slbf.cpp",
+    "source_sha256": "e9aafdd23b004ed88d95a02d35f4fc962ff463414dcdd18fcf6ea5d7c144cbd3"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/ldlidar/src/sl_transform.cpp",
+    "destination": "ros_ws/src/ldlidar/src/sl_transform.cpp",
+    "source_sha256": "6b24801d6567fff25d33de0aa02ac2b7c185575274e21f122930fd3321ab2dbe"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/blp_plugin.xml",
+    "destination": "ros_ws/src/base_local_planner/blp_plugin.xml",
+    "source_sha256": "1a2dc6033581c569d6fc2559c16e6e5356b51f41b1ab8261443512b7de5b4fd1"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/CHANGELOG.rst",
+    "destination": "ros_ws/src/base_local_planner/CHANGELOG.rst",
+    "source_sha256": "d7e696d0cfbb8c4115f383b69cb65ab82ab0115e1baa795e9dcaea9a6d8a410a"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/CMakeLists.txt",
+    "destination": "ros_ws/src/base_local_planner/CMakeLists.txt",
+    "source_sha256": "9c2f7756ce06f19bdf27c7586c1d6017b4fe47dbb02466e1990480e4f362f333"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/package.xml",
+    "destination": "ros_ws/src/base_local_planner/package.xml",
+    "source_sha256": "88cf92b0aa7c8e5ce08c5fe8ebd218a8e0889bfbd17a446de3b293f7ec77f2fb"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/setup.py",
+    "destination": "ros_ws/src/base_local_planner/setup.py",
+    "source_sha256": "23909d50d5bd745c8f000d49ffd4dbcec19c07d69287bef26ad9d63145b38060"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/cfg/BaseLocalPlanner.cfg",
+    "destination": "ros_ws/src/base_local_planner/cfg/BaseLocalPlanner.cfg",
+    "source_sha256": "5fffa93cfc657244785b43200ae1190bcf843a4e7fa8b439084758fe9f839a3b"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/cfg/LocalPlannerLimits.cfg",
+    "destination": "ros_ws/src/base_local_planner/cfg/LocalPlannerLimits.cfg",
+    "source_sha256": "9242a328a345692dc25845c9bc20cc04f43aa6179d9e09c30aa429e334b98a39"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/msg/Position2DInt.msg",
+    "destination": "ros_ws/src/base_local_planner/msg/Position2DInt.msg",
+    "source_sha256": "f13ae5ad19da73e11f62190a7d9b4e80ccf030dc095e024130d9a62fb3b32a2e"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/costmap_model.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/costmap_model.cpp",
+    "source_sha256": "afd5e27d9d4d6e6373eef6f8af6169916c38f580fb37b11910e130d5b3c20de8"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/footprint_helper.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/footprint_helper.cpp",
+    "source_sha256": "ab55a35c356cf49959178720cbbe6ae14e41485934ee4a4e39a3517587ba4783"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/goal_functions.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/goal_functions.cpp",
+    "source_sha256": "f5a70494941609acb048611c41991b1c205b2bfdb4200091d1c974169b3e95a8"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/latched_stop_rotate_controller.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/latched_stop_rotate_controller.cpp",
+    "source_sha256": "40be0483fe6d6cf456c05d27a1428c15380cef5099205f7f85154ab140179ab7"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/local_planner_util.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/local_planner_util.cpp",
+    "source_sha256": "c4f969d0a2550cb08f2067a4695854b937b4b26674680a9c84d288a49a62315f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/map_cell.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/map_cell.cpp",
+    "source_sha256": "444df4713ab71b15c9c3e614bed00cf69b949338b60a6842561b9e27c2b2db2e"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/map_grid.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/map_grid.cpp",
+    "source_sha256": "66aa7fddc694940abaffa9a44bf6e56cbfcd45997d3db9ff5a6e9adbd72f8c33"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/map_grid_cost_function.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/map_grid_cost_function.cpp",
+    "source_sha256": "66f8544e33412164c76166250f8c2ea8fac9e5c1d7856135019f83c43e5589dc"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/map_grid_visualizer.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/map_grid_visualizer.cpp",
+    "source_sha256": "52af82c2b8af49d164c88c4b3f3cbb69d76caf4f9b6f2b02dffda9247630cced"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/obstacle_cost_function.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/obstacle_cost_function.cpp",
+    "source_sha256": "9410461d0348e0f7eafdd27e214006e4da7eddbe5d3e1a523d4dcae2ed7c80b9"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/odometry_helper_ros.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/odometry_helper_ros.cpp",
+    "source_sha256": "857613213fc9be73e63b240cb9678b5584db377d02c402d91f64172b107b8577"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/oscillation_cost_function.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/oscillation_cost_function.cpp",
+    "source_sha256": "3bc1d154b203b75cdaae36426bd80559cc40e8358fd0b8e4e8119b1eabdc4c41"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/point_grid.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/point_grid.cpp",
+    "source_sha256": "a29afd0b26bf8b43eb7e3955e2717d9dd97fa697268a97d205c517060b38ec18"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/point_grid_node.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/point_grid_node.cpp",
+    "source_sha256": "4da3b780ab90e44710be1df914ca58324ebd21b8ca688d3b58f3c6e975ffadbc"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/prefer_forward_cost_function.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/prefer_forward_cost_function.cpp",
+    "source_sha256": "b745681afb008cd776b880079f97d98af98d7e5a7a04a0a1a410d547ac0ad308"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/simple_scored_sampling_planner.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/simple_scored_sampling_planner.cpp",
+    "source_sha256": "c4e229d80ce5970222dc1700f94fe2edf2b8c5bbf75c639693fa8d14c9f9c8e2"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/simple_trajectory_generator.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/simple_trajectory_generator.cpp",
+    "source_sha256": "584e776487561956f6fb678c034d9c4f9dc5799452943e1bcd79bf1b8d080860"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/trajectory.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/trajectory.cpp",
+    "source_sha256": "d144c9e84ae571e143d6591c753906df5d8c7546b96aeb1a70936ceb0ef127e3"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/trajectory_planner.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/trajectory_planner.cpp",
+    "source_sha256": "4b9aabd688bee76f1453c8e39bc6e172d7793722884118defdaaeae68934964e"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/trajectory_planner_ros.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/trajectory_planner_ros.cpp",
+    "source_sha256": "7f374f7c7f370c9d086a1637aaee85e838182bfa4ffcde2593afd15857762a40"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/twirling_cost_function.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/twirling_cost_function.cpp",
+    "source_sha256": "d8d39cc9ddfa68ea50862ce509074a73acc60a4cb099aec19c5569a23346c095"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/voxel_grid_model.cpp",
+    "destination": "ros_ws/src/base_local_planner/src/voxel_grid_model.cpp",
+    "source_sha256": "de6b66fdfaf59092e514fdffb671672825b8479c9594e31d93dac616f6844253"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/footprint_helper_test.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/footprint_helper_test.cpp",
+    "source_sha256": "1b826cdbc0d1ada695299f913f86a0f5a207cbcb977591368b6ac6c237825690"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/gtest_main.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/gtest_main.cpp",
+    "source_sha256": "316b6be9d097f1a661924321c138a4a46098107ac21b4ebbe87f022fe7e5af33"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/line_iterator_test.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/line_iterator_test.cpp",
+    "source_sha256": "c52762c1096f9dfb096f7744e39d90d2b1b99a413f6f102b93ee8761c5c42a34"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/map_grid_test.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/map_grid_test.cpp",
+    "source_sha256": "2d4d4fbc5a3c88555d3c37d686b540b9f0b6bb3af619acbaf98f895e35bb4c97"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/trajectory_generator_test.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/trajectory_generator_test.cpp",
+    "source_sha256": "1458cf3814287b1810fe195ce10deda20d49807b1fbac2c1e976d376b67f3f6d"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/utest.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/utest.cpp",
+    "source_sha256": "313c885c5ec3779cfafe8c6c7b09172cb9e118efbc069e922f7f9b0b1d80b35c"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/velocity_iterator_test.cpp",
+    "destination": "ros_ws/src/base_local_planner/test/velocity_iterator_test.cpp",
+    "source_sha256": "bd5d130ea0a5f57941d794d7298e93558fecdfcccc0646aa83409b152eb97d16"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/test/wavefront_map_accessor.h",
+    "destination": "ros_ws/src/base_local_planner/test/wavefront_map_accessor.h",
+    "source_sha256": "f57dd34a0b26c1b6801399dfffa8073030846c059ca3ff5a2ea95ae2ed16b0aa"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/local_planner_limits/.gitignore",
+    "destination": "ros_ws/src/base_local_planner/src/local_planner_limits/.gitignore",
+    "source_sha256": "094c25031dcfe5c288666671bc2012866293b3797ea53c796af798bda4c32f01"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/src/local_planner_limits/__init__.py",
+    "destination": "ros_ws/src/base_local_planner/src/local_planner_limits/__init__.py",
+    "source_sha256": "75ecf8fff826e3c7b167edd4892c0c082563adbb95095dcba53c1b8d5afe5be3"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/costmap_model.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/costmap_model.h",
+    "source_sha256": "a2eb31771aae66c13279d496d3f5aeb4f3cdec35dff9813991b9e3d7326bf28d"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/footprint_helper.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/footprint_helper.h",
+    "source_sha256": "db7f590bff781fa9415e9d7b97923a249e608763cf25b8ca605493497a26d0f6"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/goal_functions.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/goal_functions.h",
+    "source_sha256": "90ac3b59e97d827d58101f4fa6f1d85e2784c0ee97a2729837e9725adff22ef4"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/latched_stop_rotate_controller.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/latched_stop_rotate_controller.h",
+    "source_sha256": "734cb5d14c2e209ab78429f5d79ec029c816f0360fca8936b96901b0c745eb95"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/line_iterator.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/line_iterator.h",
+    "source_sha256": "609304f8030f3e81c298c339e264c89c605408289d2c8adb2663a619d57900c6"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/local_planner_limits.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/local_planner_limits.h",
+    "source_sha256": "8a4b620e81ec4c2437c621de4fcfdb8066b6f71b9c25d3e5a3a6130a561a441f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/local_planner_util.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/local_planner_util.h",
+    "source_sha256": "85c6c236065cf6f3b31001d7ab2bb8513a5c8d236d1c3f59630891acdb12ac5b"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/map_cell.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/map_cell.h",
+    "source_sha256": "6608493dd77860c39c7cd9fac4df8a37e7985dbb7ee86bdf5769cd6eef963432"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/map_grid.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/map_grid.h",
+    "source_sha256": "e58aa2e87b6fc7542238d328dccd4f9a6542b2e32fd98f0defcb13d188e2ee51"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/map_grid_cost_function.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/map_grid_cost_function.h",
+    "source_sha256": "22b48dbcdc9eb6c2b9987147413bed51f45ebdb3ea716f620052e6ed911cf94f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/map_grid_visualizer.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/map_grid_visualizer.h",
+    "source_sha256": "83acb6e65626ca97ad09ac50c05ac955dcac2636c4385a1cd28cc84b418fd1b6"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/obstacle_cost_function.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/obstacle_cost_function.h",
+    "source_sha256": "26c46a31e5fc501b6f4a575a5d9646292010091f0e0a61e015dc23cd1f5c5ce5"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/odometry_helper_ros.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/odometry_helper_ros.h",
+    "source_sha256": "7f2770537f813356f953efd2fb02b2adaed2fd5927338b85ce7eb77acb257916"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/oscillation_cost_function.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/oscillation_cost_function.h",
+    "source_sha256": "f295547382958a381512d8ce4cf7f18534cec9b68b4d826c2715e335acc375d5"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/planar_laser_scan.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/planar_laser_scan.h",
+    "source_sha256": "ec3d8c553ad2feea6ae318d5fa96f6b6eeb67e506210e7d626f5a80caf7b552f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/point_grid.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/point_grid.h",
+    "source_sha256": "0f1c1b469f411c52c36e628952eeed3a7b03e799818defa0c85a067550040046"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/prefer_forward_cost_function.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/prefer_forward_cost_function.h",
+    "source_sha256": "96a8479ffc5d0acbf7cf4149e327fd4efd72cdc4deb32f298bb869f156578e0d"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/simple_scored_sampling_planner.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/simple_scored_sampling_planner.h",
+    "source_sha256": "50db42e8328ef2c48d2fbea679cf0c43cd998a2682e0717b4ef4d9cc8574fd2f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/simple_trajectory_generator.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/simple_trajectory_generator.h",
+    "source_sha256": "73fa3282f4f913316bb86717c2b820b31dd4279fda6ffe85654888b5a73346be"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory.h",
+    "source_sha256": "cd14a154df4458b180440ffab40eaf9f1be66bac3b449b9c4837ed09ed5986d0"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory_cost_function.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory_cost_function.h",
+    "source_sha256": "84bc35777d51c60009bf27b96ed27f9da4049d21929fe8dc8fc5c056ecd004fb"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory_inc.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory_inc.h",
+    "source_sha256": "d02a9d291285eefe114f85b7f2ee6f682b86ddf80429b2f21a329166a85f13ed"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory_planner.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory_planner.h",
+    "source_sha256": "bc8343de934ab2c0a234c5ca77d3f31a50b64fecf4aca48d6c9c78cf23524d25"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory_planner_ros.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory_planner_ros.h",
+    "source_sha256": "c6b94b54de0b3085e7bd3fcc2865bedbe203a3558617eb904c6e5670e0fbf9f9"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory_sample_generator.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory_sample_generator.h",
+    "source_sha256": "d218a2784e0d5ee49d8479620585ff3f4fb31c3b63b5c73c2e853af0f7b859e6"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/trajectory_search.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/trajectory_search.h",
+    "source_sha256": "517d600cc83083dbfbfb0fc436eaef635e4babe9e4c41676d50d179c889199d2"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/twirling_cost_function.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/twirling_cost_function.h",
+    "source_sha256": "2cec37462c90385a0c65f4584a21967a51cfa7963c0c1cd0c46682201301d026"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/velocity_iterator.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/velocity_iterator.h",
+    "source_sha256": "dc20643e76b72a0e71b91e9dbf0f40c55367f7b5f227f4113d564cd50593c7a5"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/voxel_grid_model.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/voxel_grid_model.h",
+    "source_sha256": "54a105f29d0f71aaecb47602c8446912170db2d0ab627df586c19f4fa9a01eca"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/base_local_planner/include/base_local_planner/world_model.h",
+    "destination": "ros_ws/src/base_local_planner/include/base_local_planner/world_model.h",
+    "source_sha256": "9c76e45ce181cbd018d53ece4a552f067bf9a108a02466356cb4e458a77edba3"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/CMakeLists.txt",
+    "destination": "ros_ws/src/robot_description/CMakeLists.txt",
+    "source_sha256": "41844880ee86c3a07a687ce05e9fed941659f0388130ad6e3ff00f77e3f453da"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/export.log",
+    "destination": "ros_ws/src/robot_description/export.log",
+    "source_sha256": "b34cc614c20ec91a5e918800979a0a127929caafd03ba66b3c15791905b0254f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/package.xml",
+    "destination": "ros_ws/src/robot_description/package.xml",
+    "source_sha256": "f95c4642bf42fd1cc5de13cdfc6b02e827bbe8e41849d3081de56edec6d1dd56"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/urdf.rviz",
+    "destination": "ros_ws/src/robot_description/urdf.rviz",
+    "source_sha256": "469aae3f8b2381f6dd9804358ad43364b7ff19087c8d5e051a59b4e39d79aaa5"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/config/control.yaml",
+    "destination": "ros_ws/src/robot_description/config/control.yaml",
+    "source_sha256": "60686b3daade8b5138b406605c047ec9aa4f56be2479cfe8f0747530df23fd9c"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/config/joint_names_robot_description.yaml",
+    "destination": "ros_ws/src/robot_description/config/joint_names_robot_description.yaml",
+    "source_sha256": "f4f40677d124fd328ca792f2743cb4a6e2316f219685b97a9703b0aac6fa94f4"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/launch/display.launch",
+    "destination": "ros_ws/src/robot_description/launch/display.launch",
+    "source_sha256": "05ec2d0de1b9c200e16d2e31657e9680df965bf7cfa08b80f7e409d2247e869f"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/launch/gazebo.launch",
+    "destination": "ros_ws/src/robot_description/launch/gazebo.launch",
+    "source_sha256": "719a502c480a0fac3fd4b1131867650201f0c15740a7aa28f03c822dc54e57a8"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/launch/robot_model.launch",
+    "destination": "ros_ws/src/robot_description/launch/robot_model.launch",
+    "source_sha256": "7dc217841ad241632e95e6031759d9979a7dbaeef18e511dbda144881981f7b7"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/meshes/base_link.STL",
+    "destination": "ros_ws/src/robot_description/meshes/base_link.STL",
+    "source_sha256": "24700f32cd6c120306365dc0c8f37005aa26b41b3b6cec10bce0cf02287c4823"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/meshes/imu_Link.STL",
+    "destination": "ros_ws/src/robot_description/meshes/imu_Link.STL",
+    "source_sha256": "1ae54e4c870bda65ab37a578d92b7484cb256f7acd142abdb7ee48a3c806d259"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/meshes/laser_Link.STL",
+    "destination": "ros_ws/src/robot_description/meshes/laser_Link.STL",
+    "source_sha256": "18c0fb1e3974763493522de0a606d37440c23dc15dd247ee13c7c5d804dd14af"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/meshes/wheel_left_Link.STL",
+    "destination": "ros_ws/src/robot_description/meshes/wheel_left_Link.STL",
+    "source_sha256": "85f295d1b54039b4c608f5c82e76e11c9cd9bfd325b377ba7a9ba1eaf1064abb"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/meshes/wheel_right_Link.STL",
+    "destination": "ros_ws/src/robot_description/meshes/wheel_right_Link.STL",
+    "source_sha256": "ebb4300a4ce152665ccaf8180e5993dcf6a4c1918e8cdfb81a20abd8f4564791"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/meshes/wheel_universal_Link.STL",
+    "destination": "ros_ws/src/robot_description/meshes/wheel_universal_Link.STL",
+    "source_sha256": "068580e62ca8341d3f4a553d175c1dbcde3894eb0f09db781e0c4da04f8e844c"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/urdf/robot_description.csv",
+    "destination": "ros_ws/src/robot_description/urdf/robot_description.csv",
+    "source_sha256": "95d6a4988efc69d291a026cafefe09c6bfd06fcb0708ba086633cb4a0aeecf29"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/urdf/robot_description.gv",
+    "destination": "ros_ws/src/robot_description/urdf/robot_description.gv",
+    "source_sha256": "d93a3979c0984941096b7ff71f14bd8dc2660195c13ddc66baecb6d018763084"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/urdf/robot_description.pdf",
+    "destination": "ros_ws/src/robot_description/urdf/robot_description.pdf",
+    "source_sha256": "85e2a794fd9c71f6c913233fbaef84c8959463241fe8dc06cc6eb0e728517c66"
+  },
+  {
+    "source": "ROSWork/.migration/reference_ws/src/robot_description/urdf/robot_description.urdf",
+    "destination": "ros_ws/src/robot_description/urdf/robot_description.urdf",
+    "source_sha256": "61beb7ce947a2cb6d02753906073bd37134dd324bd3c5334f06fd5f44c359870"
+  },
+  {
+    "source": "tools/ros/stage5m_drive_ros.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/drive_node.py",
+    "source_sha256": "1b3bc8c328acf25b9bc9d891adfd9081f5f0729f4e18e25059fe2256daca3c5e"
+  },
+  {
+    "source": "tools/ros/diff_drive_kinematics.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/kinematics.py",
+    "source_sha256": "dda4e66c258b00a6561ca2f095ae3602d6d8d8e75a6eeb88c7ebb1b23d459373"
+  },
+  {
+    "source": "tools/ros/firmware_odometry.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/device_clock.py",
+    "source_sha256": "1253fee4078ea35c13fbd979b0e28856cd4c5899da6fe37bb8f057e373825ce6"
+  },
+  {
+    "source": "tools/ros/encoder_velocity.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/encoder_velocity.py",
+    "source_sha256": "ac031a515a6b1a6d5729d3556164f6f1ecd1061b22daae4a825d84688ac0b8dd"
+  },
+  {
+    "source": "tools/ros/bmi270_tcp_ros.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/imu_node.py",
+    "source_sha256": "f01e4254cb72a7c8f41e49283d4b59aac778df1ab0cf019c71a44972a48044c1"
+  },
+  {
+    "source": "tools/ros/bmi270_protocol.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/imu_protocol.py",
+    "source_sha256": "de976d0a4ab8fc03787ed608febfe8ab47a28a316049e6d89006a5674280c7bb"
+  },
+  {
+    "source": "tools/ros/ld14p_stream.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/lidar_parser.py",
+    "source_sha256": "08c9fbca65808f812ef8afb27d28dfa14cee65841753f7254ec2a8f422a21f07"
+  },
+  {
+    "source": "tools/ros/ld14p_packets.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/lidar_packets.py",
+    "source_sha256": "2ed9d512462e796a5d9cd33ff3b6bbb776ce189f755a8fc05e6bbffee617b1b8"
+  },
+  {
+    "source": "13-底盘启动功能包/code/chassis_bringup/param/ekf.yaml",
+    "destination": "ros_ws/src/chassis_bringup/config/ekf.yaml",
+    "source_sha256": "13bc0243977e8ea5ce0d1a0f82d36d0eca59360d5367cd8d0c232300d1b2e732"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/real_robot/costmap_common_params.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/costmap_common_params.yaml",
+    "source_sha256": "5e26dd5ba9c034835b2823999fa3a3dd7daad0e6bf01c0cb0b3430aaf4905736"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/real_robot/dwa_local_planner_params.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/dwa_local_planner_params.yaml",
+    "source_sha256": "8edc86f74caa24365deaf894aae53b4e4b79d1d3a0a25787d0a69b73b3acc784",
+    "superseded_during_migration": true
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/real_robot/global_costmap_params.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/global_costmap_params.yaml",
+    "source_sha256": "d5b03448b721de36d8aee899a1f6bf778e838865ac9ffaa18b2d33e08fbbc4dc"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/real_robot/local_costmap_params.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/local_costmap_params.yaml",
+    "source_sha256": "e0b8af02d3d8664b3d50cd2505036fd2ef163d161348259ed908d7554089c50c"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/real_robot/move_base_params.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/move_base_params.yaml",
+    "source_sha256": "5b22d9611ecf539aef6d0992f63f963404beeb66517af21359709056817aa506"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/params_nav_common/base_global_planner_param.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/base_global_planner_param.yaml",
+    "source_sha256": "b1b8de71d17664c8d466bc9e64e5eacc68df23cb77a2171cfd2a5ae0bb14145d"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/launch/include/gmapping.launch",
+    "destination": "ros_ws/src/robot_navigation/launch/include/gmapping.launch",
+    "source_sha256": "bd6394f8cbdd6bd87b8d82bc82e83aeba41925319b94bb15c502b9ddf0bfc208"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/rviz/slam.rviz",
+    "destination": "ros_ws/src/robot_navigation/rviz/slam.rviz",
+    "source_sha256": "0d814b078b3139fb6f3658a74ede8b3d8c17283525fb4b8438808f6d49cb1341",
+    "superseded_during_migration": true
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/rviz/navigation.rviz",
+    "destination": "ros_ws/src/robot_navigation/rviz/navigation.rviz",
+    "source_sha256": "103f04c11ecab46d4cd0ad9c3ccb80293b15658937e05dbcecce322e8e2faf12",
+    "superseded_during_migration": true
+  },
+  {
+    "source": "tools/ros/stage7-assets/real_localization.rviz",
+    "destination": "ros_ws/src/robot_navigation/rviz/localization.rviz",
+    "source_sha256": "e4b5ae23dc365083ced59a29894774a04b50a75ef30836a64b243dbb97dcb03c"
+  },
+  {
+    "source": "tools/ros/stage5m-calibration.json",
+    "destination": "docs/hardware/calibration.json",
+    "source_sha256": "7b2bed5e74e0f53c97103ffd7d11b53b02447f2b39b2f14e3d93818e1d02a837"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/closed_loop.c",
+    "destination": "firmware/components/control/closed_loop.c",
+    "source_sha256": "1f2396d600488eac1d3242bcdc6d81357e8a2f9d25dc51d524614a128a32e983"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/closed_loop.h",
+    "destination": "firmware/components/control/include/closed_loop.h",
+    "source_sha256": "b733de8db8138417abf618dda485c4443c4b33ee80d4305b90d69834ccfb546e"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/speed_pid.h",
+    "destination": "firmware/components/control/include/speed_pid.h",
+    "source_sha256": "fa22207cb0d68a5113a7c81ad62d36a382b569a89ad3e4abc24b9464061d79b4"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/wheel_tracking.h",
+    "destination": "firmware/components/control/include/wheel_tracking.h",
+    "source_sha256": "895d9db111f1bb93c5f0dca40ab1f77bda9e420e3a2f6e1825e11dd4d7ed7dfc"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/command.h",
+    "destination": "firmware/components/protocol/include/command.h",
+    "source_sha256": "fb409bb8650c136fec6b2667f1872a08ef6ba6c3879257738f2b1dbf7fe06564"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/tcp_tx.h",
+    "destination": "firmware/components/transport/include/tcp_tx.h",
+    "source_sha256": "fcce38afbaf7f4825c5e811e1f9fcf668b73fe02629d02108a8fa4ba0c92474f"
+  },
+  {
+    "source": "tools/ros/stage5m-closed-loop-overlay/motor_diagnostics.h",
+    "destination": "firmware/components/diagnostics/include/motor_diagnostics.h",
+    "source_sha256": "cc36e3176cce71f2ef78b252401c5db61b99e385a2eb2c124778b1ad29ef96cd"
+  },
+  {
+    "source": "tools/ros/stage5i5-integrated-firmware/main/ap_network.h",
+    "destination": "firmware/components/board/include/ap_network.h",
+    "source_sha256": "2a175e0e9400b11550c74603a2828e579187e520ba08e7b3d1c3eb5a8af62c94"
+  },
+  {
+    "source": "tools/ros/stage5i5-integrated-firmware/main/quadrature.h",
+    "destination": "firmware/components/board/include/quadrature.h",
+    "source_sha256": "aa50bd8a415a53301d6c273d22168066bfabcebc0502d1b66dca2d4423adbefb"
+  },
+  {
+    "source": "tools/ros/stage5i5-integrated-firmware/main/imu_protocol.c",
+    "destination": "firmware/components/protocol/imu_protocol.c",
+    "source_sha256": "7883bff1e423a38c1103deced8fd29ea2d051614d7e5194d16028d7e29e7a71d"
+  },
+  {
+    "source": "tools/ros/stage5i5-integrated-firmware/main/imu_protocol.h",
+    "destination": "firmware/components/protocol/include/imu_protocol.h",
+    "source_sha256": "4e62d33acebbbfc837aa674baa528c02c77237b2934992d4b62e3e018984cc59"
+  },
+  {
+    "source": "/bmi2.c",
+    "destination": "firmware/components/bmi270_vendor/bmi2.c",
+    "source_sha256": "8d42ba3281b8448f674a4df616a7e176a259ad3c38c53b6d2c49bfdbdb0a82db"
+  },
+  {
+    "source": "/bmi2.h",
+    "destination": "firmware/components/bmi270_vendor/bmi2.h",
+    "source_sha256": "a86c53c480974a0c56e24d9d4e736445c61ebc07addec6d3eaceddb8a2c97cd3"
+  },
+  {
+    "source": "/bmi2_defs.h",
+    "destination": "firmware/components/bmi270_vendor/bmi2_defs.h",
+    "source_sha256": "39c2cf19bfbf735cb0ed209efd975a731be50dff71b432b24a6a2625b2b14304"
+  },
+  {
+    "source": "/bmi270.c",
+    "destination": "firmware/components/bmi270_vendor/bmi270.c",
+    "source_sha256": "f6446867378bbcc90ea97ef6593555de8767ca20b799355c1b37c2cabb7b7b41"
+  },
+  {
+    "source": "/bmi270.h",
+    "destination": "firmware/components/bmi270_vendor/bmi270.h",
+    "source_sha256": "7979ec4c943e2825351bd9d3d267b63abc6f8314c1f13f1c37e95cabc3fc82c8"
+  },
+  {
+    "source": "/LICENSE",
+    "destination": "firmware/components/bmi270_vendor/LICENSE",
+    "source_sha256": "56df116398e0b72a12ae353d93002d29175583590283ced2c2510e3d8075546f"
+  },
+  {
+    "source": "tools/ros/stage5i5-integrated-firmware/sdkconfig.defaults",
+    "destination": "firmware/sdkconfig.defaults",
+    "source_sha256": "1c7c64704ad3c0ac3210215c3ce0d9bb368bc257cddf00f9ab88638567dfe6ce"
+  },
+  {
+    "source": "tools/ros/stage5i5-integrated-firmware/main/main.c",
+    "destination": "firmware/main/main.c + components/{motor,sensors,transport}",
+    "source_sha256": "05b005486310eb9523ccfb0a80bfbe7f69254aba233885b79f1f8ed8ba133fd1",
+    "operation": "split along existing function boundaries"
+  },
+  {
+    "source": "outputs/ros/stage6-real-driven-mapping-runs/run.keFEy7sP/stage6-real-driven-map.pgm",
+    "destination": "ros_ws/src/robot_navigation/maps/accepted_real_site/stage6-real-driven-map.pgm",
+    "source_sha256": "a97132dc2eade65eecc6cd3aaf2bd79f08b445f388624549eca47a8733a88a15"
+  },
+  {
+    "source": "outputs/ros/stage6-real-driven-mapping-runs/run.keFEy7sP/stage6-real-driven-map.yaml",
+    "destination": "ros_ws/src/robot_navigation/maps/accepted_real_site/stage6-real-driven-map.yaml",
+    "source_sha256": "6ca6fc7d06ea583e8c8ac9c8a8f0aa77dc3aa5118001193eb851e9d6037ab904"
+  },
+  {
+    "source": "tools/ros/check-stage5l-ros.py",
+    "destination": "ros_ws/src/chassis_driver/src/chassis_driver/lidar_bridge.py",
+    "source_sha256": "4c3ac4496c7bd9472f417b1a92f64456be5db3207b3f96a79d2aff7b40cbb969",
+    "operation": "extract current logic, adapt to standalone package; see migration notes"
+  },
+  {
+    "source": "tools/ros/stage7_navigation_safety.py",
+    "destination": "ros_ws/src/robot_navigation/src/robot_navigation/safety.py",
+    "source_sha256": "64f90194709b6efaeb586dffad06738c08ee37137d811304f20d1f38aa99e89a",
+    "operation": "extract current logic, adapt to standalone package; see migration notes"
+  },
+  {
+    "source": "tools/ros/check-stage7-real-navigation.py",
+    "destination": "ros_ws/src/robot_navigation/src/robot_navigation/goal_validation.py",
+    "source_sha256": "deca9b76dfbe8083cd87b7eda4fb288227c64b0d790bc754bde62b16a89cec65",
+    "operation": "extract current logic, adapt to standalone package; see migration notes"
+  },
+  {
+    "source": "tools/ros/check-stage7-real-navigation.py",
+    "destination": "ros_ws/src/robot_navigation/src/robot_navigation/supervisor.py",
+    "source_sha256": "deca9b76dfbe8083cd87b7eda4fb288227c64b0d790bc754bde62b16a89cec65",
+    "operation": "extract current logic, adapt to standalone package; see migration notes"
+  },
+  {
+    "source": "tools/ros/analyze-stage7-navigation.py",
+    "destination": "tools/diagnostics/analyze-stage7-navigation.py",
+    "source_sha256": "11dd1c1ca04c2de1ba00dc312d44d145ca1b8138e57234b23bfa85350b1807ff"
+  },
+  {
+    "source": "tools/ros/inspect-stage7-bag.py",
+    "destination": "tools/diagnostics/inspect-stage7-bag.py",
+    "source_sha256": "1c0c6ebcc987ff9801ee373d93ff8d3d4e14a8d5a0ccf80fd065c3183be477c9"
+  },
+  {
+    "source": "tools/ros/motor_diagnostic_session.py",
+    "destination": "tools/diagnostics/motor_diagnostic_session.py",
+    "source_sha256": "69e9a2313eb5de3f503e220175b640197e060165710e98585244b46e04d0d121"
+  },
+  {
+    "source": "tools/ros/navigation_diagnostics.py",
+    "destination": "tools/diagnostics/navigation_diagnostics.py",
+    "source_sha256": "4f2999b7407206945f6bea9a98958047127b7cf59f50736dc4b2e28e2476aeb0"
+  },
+  {
+    "source": "tools/ros/review-motor-session.py",
+    "destination": "tools/diagnostics/review-motor-session.py",
+    "source_sha256": "e336a209968015f92e495d24a4709f3dc17797d0292db319a613e001f962ac1f"
+  },
+  {
+    "source": "tools/ros/stage5m-calibration.json",
+    "destination": "tools/diagnostics/stage5m-calibration.json",
+    "source_sha256": "7b2bed5e74e0f53c97103ffd7d11b53b02447f2b39b2f14e3d93818e1d02a837"
+  },
+  {
+    "source": "tools/ros/stage5m-wheel-plant.h",
+    "destination": "tests/firmware/stage5m-wheel-plant.h",
+    "source_sha256": "d665aafadc10a76309b5ac2061d000acc913385f8379eed5dd3344636d847558"
+  },
+  {
+    "source": "tools/ros/test-stage5i5-protocol.c",
+    "destination": "tests/firmware/test-stage5i5-protocol.c",
+    "source_sha256": "3dc4afa0a8450750f69a4c4c1ef5aa9c7bed7ee7511b497292bb46d7cefae11c"
+  },
+  {
+    "source": "tools/ros/test-stage5m-closed-loop.c",
+    "destination": "tests/firmware/test-stage5m-closed-loop.c",
+    "source_sha256": "f9e1be4a5d70586fb84d397ce00ffd6cc5eaa35b81a803c01df62f5ed25c5457"
+  },
+  {
+    "source": "tools/ros/test-stage5m-motor-diagnostics.c",
+    "destination": "tests/firmware/test-stage5m-motor-diagnostics.c",
+    "source_sha256": "cb6b6e489cea60fafe4be75ce3c32cd0d6d5274878464fd1f9e792bdeda1a438"
+  },
+  {
+    "source": "tools/ros/test-stage5m-speed-pid.c",
+    "destination": "tests/firmware/test-stage5m-speed-pid.c",
+    "source_sha256": "5960e6064ae648e2c284c9588e02dc838664d200ae1021cbf20d1d98a318557f"
+  },
+  {
+    "source": "tools/ros/test-stage5m-tcp-tx.c",
+    "destination": "tests/firmware/test-stage5m-tcp-tx.c",
+    "source_sha256": "6168ead33a9c15a17caba11cce4f6132c7a31b5e1ffc1c96335d1267e6d0f707"
+  },
+  {
+    "source": "tools/ros/test-stage5m-wheel-tracking-plants.h",
+    "destination": "tests/firmware/test-stage5m-wheel-tracking-plants.h",
+    "source_sha256": "80ff50d434e90f50de82e8fe07638eed02162c4f1a9193ad831d8db5daae325b"
+  },
+  {
+    "source": "tools/ros/test-stage5m-wheel-tracking.c",
+    "destination": "tests/firmware/test-stage5m-wheel-tracking.c",
+    "source_sha256": "fef7e733eba00349f5a89b1de2c45ce2409664b36a408750c7bb14273b3df53d"
+  },
+  {
+    "source": "tools/ros/bmi270_bias_calibrator.py",
+    "destination": "tools/calibration/bmi270_bias_calibrator.py",
+    "source_sha256": "819ec70a3e623c8dfb2ac26ea8792341a79b3be4997c9f99b59aaad4c28b5d70"
+  },
+  {
+    "source": "tools/ros/stage7-assets/real_planning_preview.rviz",
+    "destination": "ros_ws/src/robot_navigation/rviz/navigation.rviz",
+    "source_sha256": "745c7bc643bd612a9ad48e7b69aec3eee1b09f5516a5747dd700e349b8cf5486"
+  },
+  {
+    "source": "tools/ros/stage6-assets/driven_mapping.rviz",
+    "destination": "ros_ws/src/robot_navigation/rviz/slam.rviz",
+    "source_sha256": "91251c86ad71b38047d30281ba3c436c545cddde11e67b2c4baeda776c43bb83"
+  },
+  {
+    "source": "15-自主导航/code/robot_navigation/param/real_robot/dwa_local_planner_params.yaml",
+    "destination": "ros_ws/src/robot_navigation/config/dwa_local_planner_params.yaml",
+    "source_sha256": "99e679a4307a82ff241c360e5d6bab74b51747ca026403e08176a7e09d18c956",
+    "operation": "resync source changed after initial import; preserve existing Stage launch override order"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/.qtcreator/RosCarApp.pro.user.6dad068",
+    "destination": "apps/RosCarApp/.qtcreator/RosCarApp.pro.user.6dad068",
+    "source_sha256": "867e86ed9c5f6fe084c954e7c7f8a932b37b4517e2a3abd8fac7bd36aff9cf67",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/joystickwidget.cpp",
+    "destination": "apps/RosCarApp/joystickwidget.cpp",
+    "source_sha256": "e246ff35f70af20ed30eb3676792e6c14907db700f6c7f0e19b9a545fcbb83ed",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/joystickwidget.h",
+    "destination": "apps/RosCarApp/joystickwidget.h",
+    "source_sha256": "db6a223b77f6d3ee01583096ca33aa383cabd539b0261bf35ddbf43a80a16186",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/main.cpp",
+    "destination": "apps/RosCarApp/main.cpp",
+    "source_sha256": "2169ca84b8a18fad44ef4d3eb1ff5de657d711df83c75174955dda404cfeec6c",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/mainwindow.cpp",
+    "destination": "apps/RosCarApp/mainwindow.cpp",
+    "source_sha256": "1698f51116fb7effa341ecf7a37ef70f8e1104848df195fec4a5daa61f17460d",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/mainwindow.h",
+    "destination": "apps/RosCarApp/mainwindow.h",
+    "source_sha256": "68a3f76d52a6811df4fe5426b0b53c2b5a4591d24261553a6a0dfe06e14ca9e6",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/mainwindow.ui",
+    "destination": "apps/RosCarApp/mainwindow.ui",
+    "source_sha256": "9ebd6fb0882340112b4395a23bcadbe0d9fa2f08032d5b5e6f86b0016419832e",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/mapwidget.cpp",
+    "destination": "apps/RosCarApp/mapwidget.cpp",
+    "source_sha256": "a4217fbbc08bebca45836dbd39c4b65ac98f5478c71501fd571911cb7a91d470",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/mapwidget.h",
+    "destination": "apps/RosCarApp/mapwidget.h",
+    "source_sha256": "b974437eb4576bcda93ee2f38aba490fe3514094a9b2f70ddedbda75b2033d41",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/rosbridgeclient.cpp",
+    "destination": "apps/RosCarApp/rosbridgeclient.cpp",
+    "source_sha256": "1bbfca733ad5639b7b4f4217a8b420df55a380e9a546a6f69488fe862e0591a3",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/rosbridgeclient.h",
+    "destination": "apps/RosCarApp/rosbridgeclient.h",
+    "source_sha256": "fd65f707cceea6cbaa135a27fe1825b781875de124f689db92b7a9ebd5921e2d",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarApp/RosCarApp.pro",
+    "destination": "apps/RosCarApp/RosCarApp.pro",
+    "source_sha256": "f0a567e78966e0927691a5534cf50ecf2a712545000e0d35b9f846d0776ccdb0",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/CMakeLists.txt",
+    "destination": "ros_ws/src/manager_msgs/CMakeLists.txt",
+    "source_sha256": "74cdff4a67096de011e4746e4b0b696c94d867243ffedec29f214465df889bf7",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/package.xml",
+    "destination": "ros_ws/src/manager_msgs/package.xml",
+    "source_sha256": "e7a2e8ad30164e2216f6f0e5ff8a55e1d20f49ea86504b710948492993bfdf75",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/srv/DeleteMap.srv",
+    "destination": "ros_ws/src/manager_msgs/srv/DeleteMap.srv",
+    "source_sha256": "550583d4dce8d86946e811380601146959751a5bbed5b67d6a08fa06edfea1d9",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/srv/ListMaps.srv",
+    "destination": "ros_ws/src/manager_msgs/srv/ListMaps.srv",
+    "source_sha256": "161863991daa36abbe9a6833d0b96fc7c55ce946eaf6143389e7b19f6e742b5e",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/srv/LoadMap.srv",
+    "destination": "ros_ws/src/manager_msgs/srv/LoadMap.srv",
+    "source_sha256": "550583d4dce8d86946e811380601146959751a5bbed5b67d6a08fa06edfea1d9",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/srv/SaveMap.srv",
+    "destination": "ros_ws/src/manager_msgs/srv/SaveMap.srv",
+    "source_sha256": "550583d4dce8d86946e811380601146959751a5bbed5b67d6a08fa06edfea1d9",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/srv/StartMapping.srv",
+    "destination": "ros_ws/src/manager_msgs/srv/StartMapping.srv",
+    "source_sha256": "1135c1c4c63f7eb6efe0e44b472dd5ebb46aeb2bd3a850f153071d6885acb271",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_msgs/srv/StopMapping.srv",
+    "destination": "ros_ws/src/manager_msgs/srv/StopMapping.srv",
+    "source_sha256": "1135c1c4c63f7eb6efe0e44b472dd5ebb46aeb2bd3a850f153071d6885acb271",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_pkg/CMakeLists.txt",
+    "destination": "ros_ws/src/manager_pkg/CMakeLists.txt",
+    "source_sha256": "8beb68fbf073534abe15085a324dec87f1eb63088f49d72ee4151c3b12a0b8fb",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_pkg/include/manager_pkg/map_manager.h",
+    "destination": "ros_ws/src/manager_pkg/include/manager_pkg/map_manager.h",
+    "source_sha256": "b10e78d3e58dd2bbe352dc6ee1ee3ef0e9404d39bc15ceb2525b4ffa7d976c02",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_pkg/launch/manager.launch",
+    "destination": "ros_ws/src/manager_pkg/launch/manager.launch",
+    "source_sha256": "047127cd2fa043afab72c00314874d58894da2261a5bf075182e507dd0e80968",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_pkg/package.xml",
+    "destination": "ros_ws/src/manager_pkg/package.xml",
+    "source_sha256": "4df5c26b9ef652b9d09839880fd9d05f66755fdffd239948ae4e5b5465744411",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_pkg/src/main.cpp",
+    "destination": "ros_ws/src/manager_pkg/src/main.cpp",
+    "source_sha256": "d58d7b527e99283415817ae807620c281cd91ffe35262d78fdd85a6d2d5818ae",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  },
+  {
+    "source": "TspRosCar-master/TspRosCar-master/2.Firmware/RosCarWs/src/manager_pkg/src/map_manager.cpp",
+    "destination": "ros_ws/src/manager_pkg/src/map_manager.cpp",
+    "source_sha256": "7878cd0af7a505fedaf635c87c7f5126242abe51e4a1a2e0c0e10a51d2f2e2e2",
+    "adaptation": "RosCarApp Noetic 2026-11-26; original reference retained; see docs/ROSCARAPP_NOETIC.md"
+  }
+]

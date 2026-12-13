@@ -1,0 +1,4 @@
+#pragma once
+
+#define STA_SSID "YOUR_WIFI_SSID"
+#define STA_PASSWORD "YOUR_WIFI_PASSWORD"

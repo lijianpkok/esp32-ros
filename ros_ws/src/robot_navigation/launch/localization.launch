@@ -1,0 +1,17 @@
+<launch>
+  <arg name="host" default=""/>
+  <arg name="connection_config" default="$(find chassis_bringup)/config/connection.yaml"/>
+  <arg name="robot_config" default="$(find chassis_bringup)/config/robots/my_car_v1.yaml"/>
+  <arg name="use_ekf" default="false"/>
+  <arg name="map_file"/>
+  <include file="$(find chassis_bringup)/launch/bringup.launch">
+    <arg name="host" value="$(arg host)"/>
+    <arg name="connection_config" value="$(arg connection_config)"/>
+    <arg name="robot_config" value="$(arg robot_config)"/>
+    <arg name="use_ekf" value="$(arg use_ekf)"/>
+    <arg name="manual_only" value="true"/>
+  </include>
+  <include file="$(find robot_navigation)/launch/include/amcl.launch">
+    <arg name="map_file" value="$(arg map_file)"/>
+  </include>
+</launch>

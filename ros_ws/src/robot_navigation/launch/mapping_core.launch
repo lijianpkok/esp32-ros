@@ -1,0 +1,8 @@
+<launch>
+  <include file="$(find robot_navigation)/launch/include/gmapping.launch">
+    <arg name="scan_topic" value="/scan"/>
+    <arg name="base_frame" value="base_footprint"/>
+    <arg name="odom_frame" value="odom"/>
+    <arg name="map_update_interval" value="2.0"/>
+  </include>
+</launch>

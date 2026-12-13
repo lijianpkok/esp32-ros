@@ -1,0 +1,6 @@
+<launch>
+  <arg name="map_directory" default="/userdata/ROSWork/maps"/>
+  <node pkg="manager_pkg" type="manager_node" name="manager_node" output="screen" required="true">
+    <param name="map_directory" value="$(arg map_directory)"/>
+  </node>
+</launch>
